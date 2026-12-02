@@ -17,7 +17,7 @@ const Cast = (() => {
     const h = app.host, base = { t: 'sync', music: Music.saved(), sound: Sound.on, lan: app.lanBase };
     if (!h || !/^host/.test(app.mode || '')) return { ...base, mode: 'idle' };
     return {
-      ...base, mode: app.mode, code: h.code, state: app.mode === 'host' ? app.state : null,
+      ...base, mode: app.mode, code: h.code, limit: h.limit, state: app.mode === 'host' ? app.state : null,
       seats: h.seats.map(x => ({ name: x.name, bot: x.bot, connected: x.connected })),
     };
   }
@@ -100,12 +100,12 @@ const Cast = (() => {
     if (!m || m.t !== 'sync') return;
     app.tvMusic = m.music; app.lanBase = m.lan; Sound.on = m.sound;
     if (m.mode === 'idle') { if (app.mode || !$('.tvwait')) idle(); return; }
-    const h = { peer: null, code: m.code, seats: m.seats, conns: new Map(), started: m.mode === 'host', status: 'ready' };
+    const h = { peer: null, code: m.code, limit: m.limit === undefined ? null : m.limit, seats: m.seats, conns: new Map(), started: m.mode === 'host', status: 'ready' };
     if (m.mode === 'host' && m.state) {
       if (app.mode !== 'host') { resetView(); app.mode = 'host'; }
       app.host = h; setState(m.state);
     } else {
-      const sig = JSON.stringify([m.code, m.seats, m.lan]);
+      const sig = JSON.stringify([m.code, m.seats, m.lan, m.limit]);
       if (app.mode === 'host-lobby' && sig === lobby) { app.host = h; Music.sync(); return; }
       lobby = sig;
       if (app.mode === 'host') resetView();

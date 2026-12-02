@@ -5,8 +5,8 @@
 const Results = (() => {
   const SRC = [
     { k: 't1', name: 'Seedlings', color: '#3987e5' },
-    { k: 't2', name: 'Moon Gardens', color: '#199e70' },
-    { k: 't3', name: 'Cosmic Groves', color: '#c98500' },
+    { k: 't2', name: 'Star Groves', color: '#199e70' },
+    { k: 't3', name: 'Planet Gardens', color: '#c98500' },
     { k: 'sp', name: 'Spirits', color: '#d55181' },
   ];
   const LINE = ['#e66767', '#3987e5', '#199e70', '#c98500'];

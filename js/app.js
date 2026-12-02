@@ -159,7 +159,7 @@ function toast(msg, kind = '') {
   const box = $('#toasts'); if (!box) return;
   const el = document.createElement('div'); el.className = 'toast ' + kind; el.innerHTML = msg;
   box.appendChild(el);
-  while (box.children.length > 3) box.firstChild.remove();
+  while (box.children.length > (compact() ? 1 : 3)) box.firstChild.remove();
   setTimeout(() => el.classList.add('out'), 2600);
   setTimeout(() => el.remove(), 3100);
 }
@@ -170,7 +170,11 @@ function banner(title, sub = '') {
   document.body.appendChild(el); setTimeout(() => el.remove(), 2100);
 }
 function openModal(html, info = {}) {
-  app.modal = info;
+  const was = app.modal, cur = $('#overlay .backdrop > .modal'); app.modal = info;
+  /* same pop-up, new numbers: update it in place so it does not blink or lose its scroll */
+  if (cur && was && ((info.kind === 'garden' && was.kind === 'garden' && was.i === info.i) || (info.kind === 'spiritInfo' && was.kind === 'spiritInfo' && was.id === info.id))) {
+    const t = document.createElement('template'); t.innerHTML = html.trim(); morph(cur, t.content.firstElementChild); return;
+  }
   $('#overlay').innerHTML = `<div class="backdrop" data-act="backdrop">${html}</div>`;
 }
 function closeModal() { app.modal = null; $('#overlay').innerHTML = ''; }
@@ -282,13 +286,13 @@ function panelHTML(s, i) {
   const active = s.current === i && s.phase !== 'over';
   const isMe = viewerSeat() === i;
   let conn = '';
-  if (app.mode === 'host' && app.host) { const seat = app.host.seats[i]; if (seat && !seat.bot && !seat.connected) conn = '<span class="tag off">offline</span>'; }
+  if (app.host) { const seat = app.host.seats[i]; if (seat && !seat.bot && !seat.connected) conn = '<span class="tag off">offline</span>'; }
   if (app.mode === 'phone' && app.client) { const seat = app.client.seats[i]; if (seat && !seat.on) conn = '<span class="tag off">offline</span>'; }
   const winner = s.phase === 'over' && s.winners?.includes(i);
   return `<div class="panel ${active ? 'active' : ''} ${isMe ? 'me' : ''} ${winner ? 'winner' : ''}" data-anim="player-${i}">
     <div class="ph">${avatarHTML(p.avatar, p.name)}
       <div class="pn"><div class="name">${esc(p.name)}${p.bot ? ' <span class="tag">bot</span>' : ''}${conn}${isMe && app.mode === 'phone' ? ' <span class="tag you">you</span>' : ''}</div>
-      <div class="sub">${p.cards.length} worlds · ${Engine.tokenTotal(p)}/10 seeds</div></div>
+      <div class="sub">${p.cards.length} worlds · ${Engine.tokenTotal(p)}${Engine.seedLimit(s) === Infinity ? "" : "/" + Engine.seedLimit(s)} seeds</div></div>
       <div class="pspirits">${p.spirits.map(id => `<span class="mini-spirit" data-c="${SPIRITS[id].primary}" title="${esc(SPIRITS[id].name)}">✦</span>`).join('')}</div>
       <div class="glory"><span>${pts}</span><small>★</small></div></div>
     <div class="pbody"><div class="res-row">${TOKENS.map(c => `<div class="res" data-c="${c}">
@@ -327,11 +331,23 @@ function statusHTML() {
 /* ======================================================================= */
 /* Screens                                                                   */
 /* ======================================================================= */
+/* A "party" is a room run by one of the players' phones, with no TV. That phone also plays, in seat 0. */
+const party = () => !!(app.host && app.host.party);
+const hosting = () => app.mode === 'host' || (party() && app.mode === 'phone');
+function clearJoinLink() { if (!app.tv && new URLSearchParams(location.search).has('join')) history.replaceState(null, '', location.pathname); }
+function saveParty() {
+  const h = app.host; if (!party() || !h.code) return;
+  const old = store.get('starbloom-party', null), live = h.started && app.state;
+  if (!live && old && old.state && old.state.phase !== 'over' && old.code !== h.code) return; // keep an unfinished game until a new one starts
+  store.set('starbloom-party', { code: h.code, seats: h.seats.filter((x, i) => live || x.bot || i === 0).map(x => ({ name: x.name, cid: x.cid, bot: x.bot })), limit: h.limit, state: live ? app.state : null });
+}
 function showTitle() {
+  if (party() && store.get('starbloom-party', null)?.code === app.host.code) store.del('starbloom-party');
+  clearJoinLink();
   cleanupNet(); clearTimeout(app.botTimer);
   Object.assign(app, { mode: null, state: null, seat: null, sel: [], prevBoard: null });
   closeModal();
-  const saved = store.get('starbloom-local', null);
+  const saved = store.get('starbloom-local', null), savedP = store.get('starbloom-party', null);
   $('#app').innerHTML = `<div class="screen title">${screenTools()}
     <div class="logo-wrap">
       <div class="orbit">${TOKENS.map((c, i) => `<div class="orb" style="--i:${i}" data-c="${c}">${Art.gem(c)}</div>`).join('')}</div>
@@ -340,10 +356,12 @@ function showTitle() {
     </div>
     <div class="menu">
       ${saved && saved.phase !== 'over' ? `<button class="btn big gold" data-act="resume"><span class="ic">↻</span><span><b>Resume game</b><small>${saved.players.map(p => esc(p.name)).join(' · ')}</small></span></button>` : ''}
-      <button class="btn big" data-act="local"><span class="ic">✿</span><span><b>Play on this device</b><small>Pass the tablet around</small></span></button>
+      ${savedP ? `<button class="btn big gold" data-act="partyResume"><span class="ic">↻</span><span><b>${savedP.state ? 'Back to our phone game' : 'Reopen my room'}</b><small>Room ${esc(savedP.code)} · ${savedP.seats.map(p => esc(p.name)).join(' · ')}</small></span></button>` : ''}
+      <button class="btn big" data-act="partySetup"><span class="ic">👥</span><span><b>Play together on phones</b><small>No TV needed: start a room on this phone</small></span></button>
+      <button class="btn big" data-act="join"><span class="ic">📱</span><span><b>Join a game</b><small>Enter the room code from the TV or a friend’s phone</small></span></button>
+      <button class="btn big" data-act="local"><span class="ic">✿</span><span><b>Share one device</b><small>Pass one phone or tablet around</small></span></button>
       <button class="btn big" data-act="host"><span class="ic">📺</span><span><b>Host on the TV</b><small>Everyone plays on their phone</small></span></button>
       ${Cast.supported() ? `<button class="btn big" data-act="cast"><span class="ic">📡</span><span><b>${Cast.label()}</b><small>Show the game on a Chromecast or Google TV</small></span></button>` : ''}
-      <button class="btn big" data-act="join"><span class="ic">📱</span><span><b>Join with my phone</b><small>Enter the room code shown on the TV</small></span></button>
       <button class="btn ghost" data-act="rules">How to play</button>
     </div>
     <footer>2–4 players · about 30 minutes</footer>
@@ -352,6 +370,13 @@ function showTitle() {
 
 const setup = { players: store.get('starbloom-setup', [
   { name: 'Player 1', kind: 'human' }, { name: 'Player 2', kind: 'human' }, { name: 'Player 3', kind: 'off' }, { name: 'Player 4', kind: 'off' }]) };
+/* ---------- seed limit: chosen before a game, remembered on this device, off by default ---------- */
+const okLimit = v => Engine.LIMITS.includes(v);
+function savedLimit() { const v = store.get('starbloom-limit', null); return okLimit(v) ? v : null; }
+const limitName = v => v === null ? 'No limit' : String(v);
+const limitHTML = (cur, act) => `<div class="optrow"><span>Seed limit</span><div class="seg">${Engine.LIMITS.map(v => `<button class="${v === cur ? 'on' : ''}" ${v === cur ? 'aria-pressed="true"' : ''} data-act="${act}" data-v="${v === null ? '' : v}">${limitName(v)}</button>`).join('')}</div></div>`;
+const limitOf = el => el.dataset.v === '' ? null : +el.dataset.v;
+function hostSetLimit(v) { const h = app.host; if (!h || h.started || !okLimit(v)) return; h.limit = v; store.set('starbloom-limit', v); hostRefresh(); }
 function showLocalSetup() {
   Cast.stop();
   $('#app').innerHTML = `<div class="screen setup"><button class="back" data-act="back">← Menu</button>${screenTools()}
@@ -359,7 +384,7 @@ function showLocalSetup() {
     <div class="setup-list glass">${setup.players.map((p, i) => `<div class="setup-row ${p.kind === 'off' ? 'off' : ''}">
       ${avatarHTML(i, p.name)}<input class="field" data-i="${i}" maxlength="14" value="${esc(p.name)}" ${p.kind === 'off' ? 'disabled' : ''} aria-label="Player ${i + 1} name">
       <div class="seg">${['human', 'bot', 'off'].map(k => `<button class="${p.kind === k ? 'on' : ''}" data-act="kind" data-i="${i}" data-k="${k}">${{ human: 'Player', bot: 'Bot', off: '—' }[k]}</button>`).join('')}</div>
-    </div>`).join('')}</div>
+    </div>`).join('')}${limitHTML(savedLimit(), 'limitLocal')}</div>
     <button class="btn gold xl" data-act="startLocal">Begin</button></div>`;
 }
 function startLocal() {
@@ -367,16 +392,18 @@ function startLocal() {
   if (ps.length < 2) { toast('You need at least 2 players', 'err'); Sound.error(); return; }
   store.set('starbloom-setup', setup.players);
   app.mode = 'local'; resetView(); keepAwake();
-  setState(Engine.newGame(ps.map(p => ({ name: p.name.trim() || 'Gardener', bot: p.kind === 'bot' }))));
+  setState(Engine.newGame(ps.map(p => ({ name: p.name.trim() || 'Gardener', bot: p.kind === 'bot' })), undefined, { maxSeeds: savedLimit() }));
 }
 function resumeLocal() {
   const s = store.get('starbloom-local', null); if (!s) return showTitle();
   Cast.stop();
   app.mode = 'local'; resetView(); keepAwake(); setState(s);
 }
-function resetView() { app.state = null; app.prevBoard = null; app.sel = []; app.turnKey = null; app.overShown = false; app.pending = false; closeModal(); }
+function resetView() { app.state = null; app.lastSeat = null; app.prevBoard = null; app.sel = []; app.turnKey = null; app.overShown = false; app.pending = false; closeModal(); }
 
 function rulesHTML() {
+  const cur = app.state ? Engine.seedLimit(app.state) : app.host ? app.host.limit : app.client && app.client.limit !== undefined ? app.client.limit : savedLimit();
+  const lim = cur === Infinity ? null : cur;
   return `<div class="modal rules"><button class="x" data-act="closeModal">✕</button>
     <h2>How to play</h2>
     <p class="lead">You are cosmic gardeners. Gather starseeds, grow worlds, and attract constellation spirits.
@@ -390,7 +417,7 @@ function rulesHTML() {
         <li><b>Grow a world</b> — pay its seed cost, from the table or your reserve.</li></ul></div>
       <div><h3>Worlds</h3><p>Each world you grow gives a <b>permanent seed</b> of its kind: a discount on every future world. Many give ★ Radiance too.</p>
         <h3>Constellation spirits</h3><p>When your worlds match a spirit's requirements, it visits you at the end of your turn: <b>+3 ★</b>.</p>
-        <h3>Limit</h3><p>Hold at most 10 seeds at the end of your turn.</p></div>
+        <h3>Seed limit</h3><p>${lim === null ? "There is no limit on how many seeds you can hold." : `Hold at most ${lim} seeds at the end of your turn.`} You can change this before a game starts.</p></div>
     </div></div>`;
 }
 
@@ -454,20 +481,9 @@ function fitStage() {
   document.documentElement.style.setProperty('--stage-scale', ((innerHeight - 1080 * app.scale) / 2 / 96 + app.scale).toFixed(3));
 }
 function renderCompact() {
-  const s = app.state; const vs = viewerSeat();
-  const order = vs == null ? s.players.map((_, i) => i) : [vs, ...s.players.map((_, i) => i).filter(i => i !== vs)];
-  const y = $('#app').scrollTop;
-  paint(`<div class="phone">
-    <div class="ph-top"><div class="brand sm">Starbloom</div>
-      <div class="scoreline">${s.players.map((p, i) => `<span class="sc ${s.current === i && s.phase !== 'over' ? 'on' : ''}">${avatarHTML(p.avatar, p.name, 'xs')}<b>${Engine.points(p)}</b></span>`).join('')}</div>
-      <div class="tools">${fsBtnHTML('iconbtn sm')}<button class="iconbtn sm" data-act="menu">☰</button></div></div>
-    <div class="board">${boardHTML(s)}</div>
-    <div class="bank">${bankHTML(s)}</div>
-    <div class="plist">${order.map(i => panelHTML(s, i)).join('')}</div>
-    <div class="actionbar ${isMyTurn() ? 'mine' : ''}">${statusHTML()}</div>
-    <div id="fx"></div>
-  </div>`);
-  if ($('#app').scrollTop !== y) $('#app').scrollTop = y;
+  const root = $('#app'), y = root.scrollTop;
+  paint(Phone.html(app.state));
+  if (root.scrollTop !== y) root.scrollTop = y;
   Gfx.check();
 }
 
@@ -486,12 +502,13 @@ function setState(ns) {
   const changed = !prev || !prev.last || !ns.last || prev.last.seq !== ns.last.seq;
   app.state = ns;
   if (app.sel.length && (Engine.validateTake(ns, app.sel) && app.sel.some(c => ns.bank[c] < app.sel.filter(x => x === c).length) || !isMyTurn() || ns.phase !== 'play')) app.sel = [];
-  if (changed && app.modal && !['rules', 'menu'].includes(app.modal.kind)) closeModal();
+  if (changed && app.modal && !['rules', 'menu', 'garden', 'spiritInfo'].includes(app.modal.kind)) closeModal();
   renderGame();
+  if (app.modal?.kind === 'garden') Phone.openGarden(app.modal.i); else if (app.modal?.kind === 'spiritInfo') Phone.openSpiritInfo(app.modal.id);
   if (prev && ns.last && changed) { if (snap) animateLast(ns, snap); soundFor(ns); }
   if (changed && ns.last && ns.log.length && ns.phase !== 'over' && !Cast.on()) toast(esc(ns.log[ns.log.length - 1]));
   if (app.mode === 'local') { if (ns.phase === 'over') store.del('starbloom-local'); else store.set('starbloom-local', ns); }
-  if (app.mode === 'host') hostBroadcast();
+  if (hosting()) { hostBroadcast(); saveParty(); }
   announceTurn(ns, !!prev);
   scheduleBot();
   phaseModals();
@@ -524,7 +541,7 @@ function scheduleBot() {
   clearTimeout(app.botTimer);
   if (app.tv) return; // the computer plays the bots
   const s = app.state; if (!s || s.phase === 'over') return;
-  if (app.mode !== 'local' && app.mode !== 'host') return;
+  if (app.mode !== 'local' && !hosting()) return;
   if (!s.players[s.current].bot) return;
   const seq = s.seq;
   app.botTimer = setTimeout(() => {
@@ -537,7 +554,8 @@ function scheduleBot() {
 }
 function act(a) {
   const s = app.state; if (!s) return;
-  if (app.mode === 'phone') {
+  if (party() && s.current !== app.seat) return;
+  if (app.mode === 'phone' && !party()) {
     if (app.pending) return;
     app.pending = true; app.sel = []; closeModal(); renderGame();
     clientSend({ t: 'action', action: a });
@@ -646,7 +664,7 @@ function openCardModal(ref) {
       ${saved ? `<div class="saved">Your worlds save you ${saved} seed${saved > 1 ? 's' : ''}</div>` : ''}</div>`;
   }
   openModal(`<div class="modal cardmodal"><button class="x" data-act="closeModal">✕</button>
-    <div class="mc-card">${cardHTML(card, { cls: 'big', noanim: true })}</div>
+    <div class="mc-card">${compact() ? `<div class="bigk">${Phone.card(card)}</div>` : cardHTML(card, { cls: 'big', noanim: true })}</div>
     <div class="mc-info"><div class="eyebrow">${TIER_NAMES[card.tier]} · Tier ${ROMAN[card.tier]}</div>
       <h2>${esc(card.name)}</h2>
       <p>Grows a permanent <b class="cc" data-c="${card.color}">${CINFO[card.color].name}</b> seed${card.points ? ` and <b class="gold">${card.points} ★ Radiance</b>` : ''}.</p>
@@ -680,7 +698,7 @@ function openDiscard() {
   if (!app.discard || app.discard.seq !== s.seq) app.discard = { seq: s.seq, t: {} };
   const p = s.players[s.current]; const d = app.discard.t;
   const chosen = TOKENS.reduce((n, c) => n + (d[c] || 0), 0); const left = s.discardNeed - chosen;
-  openModal(`<div class="modal discard"><h2>Too many seeds</h2><p>You can hold 10. Tap seeds to return <b>${s.discardNeed}</b> to the bank.</p>
+  openModal(`<div class="modal discard"><h2>Too many seeds</h2><p>You can hold ${Engine.seedLimit(s)}. Tap seeds to return <b>${s.discardNeed}</b> to the bank.</p>
     <div class="dz"><div class="dl">Keep</div><div class="drow">${TOKENS.map(c => { const n = p.tokens[c] - (d[c] || 0); return n > 0 ? `<button class="dtok" data-act="dAdd" data-c="${c}">${tokenHTML(c, n)}</button>` : ''; }).join('')}</div></div>
     <div class="dz ret"><div class="dl">Return</div><div class="drow">${TOKENS.map(c => d[c] ? `<button class="dtok" data-act="dSub" data-c="${c}">${tokenHTML(c, d[c])}</button>` : '').join('') || '<span class="muted">nothing yet</span>'}</div></div>
     <div class="mc-btns"><button class="btn gold" data-act="dGo" ${left === 0 ? '' : 'disabled'}>${left > 0 ? `Pick ${left} more` : 'Return seeds'}</button></div></div>`, { kind: 'discard' });
@@ -688,14 +706,14 @@ function openDiscard() {
 function openSpirit() {
   const s = app.state; if (s.phase !== 'spirit' || !isMyTurn()) return;
   openModal(`<div class="modal spiritpick"><h2>Spirits are drawn to your garden</h2><p>Choose one to welcome (+3 ★).</p>
-    <div class="spchoices">${s.spiritChoices.map(id => spiritHTML(SPIRITS[id], { pick: true, cls: 'big' })).join('')}</div></div>`, { kind: 'spirit' });
+    <div class="spchoices">${s.spiritChoices.map(id => compact() ? `<div class="bigsp" data-act="spiritPick" data-id="${id}">${Phone.spirit(SPIRITS[id], Engine.bonuses(s.players[s.current]))}<b>${esc(SPIRITS[id].name)}</b></div>` : spiritHTML(SPIRITS[id], { pick: true, cls: 'big' })).join('')}</div></div>`, { kind: 'spirit' });
 }
 function openGameOver() {
   const s = app.state; if (!s || s.phase !== 'over') return;
   const captain = app.mode === 'phone' && app.client && app.client.seats.findIndex(x => !x.bot) === app.seat;
   let btns = '';
   if (app.mode === 'local') btns = `<button class="btn gold" data-act="again">Play again</button><button class="btn" data-act="back">Main menu</button>`;
-  else if (app.mode === 'host') btns = `<button class="btn gold" data-act="rematch">Rematch</button><button class="btn" data-act="toLobby">Back to lobby</button>`;
+  else if (hosting()) btns = `<button class="btn gold" data-act="rematch">Rematch</button><button class="btn" data-act="toLobby">Back to lobby</button>`;
   else btns = captain ? `<button class="btn gold" data-act="phoneRematch">Rematch</button>` : `<p class="note">Waiting for the captain to start a rematch…</p>`;
   openModal(Results.html(s, btns), { kind: 'over' });
   Results.wire();
@@ -717,8 +735,8 @@ function openMenu() {
   items.push(`<button class="btn" data-act="gfx">Graphics: ${Gfx.label()}</button>`);
   if (fsSupported()) items.push(`<button class="btn" data-act="fullscreen">${isFs() ? 'Exit full screen' : 'Full screen'}</button>`);
   if (app.mode === 'local') items.push(`<button class="btn" data-act="again">Restart with same players</button>`);
-  if (app.mode === 'host') items.push(`<button class="btn" data-act="toLobby">End game · back to lobby</button>`);
-  items.push(`<button class="btn danger" data-act="quit">${app.mode === 'phone' ? 'Leave game' : 'Quit to main menu'}</button>`);
+  if (hosting()) items.push(`<button class="btn" data-act="toLobby">End game · back to lobby</button>`);
+  items.push(`<button class="btn danger" data-act="quit">${app.mode === 'phone' && !party() ? 'Leave game' : 'Quit to main menu'}</button>`);
   openModal(`<div class="modal menu-modal"><button class="x" data-act="closeModal">✕</button><h2>Menu</h2>${app.mode === 'local' ? '<p class="note">Your game is saved automatically.</p>' : ''}<div class="mlist">${items.join('')}</div></div>`, { kind: 'menu' });
 }
 
@@ -753,19 +771,19 @@ function cleanupNet() {
 function hostStart() {
   if (!netOK()) return;
   cleanupNet(); resetView(); app.mode = 'host-lobby'; keepAwake();
-  app.host = { peer: null, code: null, seats: [], conns: new Map(), started: false, status: 'connecting' };
+  app.host = { peer: null, code: null, seats: [], conns: new Map(), started: false, status: 'connecting', limit: savedLimit() };
   hostOpen(); renderHostLobby();
   if (isLocalHost()) findLanBase().then(b => { app.lanBase = b; if (app.mode === 'host-lobby') renderHostLobby(); });
 }
 function hostOpen() {
-  const h = app.host; const code = randCode();
+  const h = app.host; const code = h.code || randCode(); // once a room has a code it keeps it
   const peer = new Peer(PEER_PREFIX + code, { debug: 1 });
   h.peer = peer;
-  peer.on('open', () => { if (app.host !== h) return; h.code = code; h.status = 'ready'; if (!h.started) renderHostLobby(); });
+  peer.on('open', () => { if (app.host !== h) return; h.code = code; h.status = 'ready'; saveParty(); if (!h.started) renderHostLobby(); });
   peer.on('error', e => {
     if (app.host !== h) return;
-    if (e.type === 'unavailable-id') { try { peer.destroy(); } catch { } hostOpen(); return; }
-    if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) { toast('Connection trouble — retrying…', 'err'); setTimeout(() => { if (app.host === h && peer.disconnected && !peer.destroyed) peer.reconnect(); }, 2000); }
+    if (e.type === 'unavailable-id') { try { peer.destroy(); } catch { } if (h.code) setTimeout(() => { if (app.host === h && h.peer === peer) hostOpen(); }, 3000); else hostOpen(); return; }
+    if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) { toast('Connection trouble — retrying…', 'err'); setTimeout(() => { if (app.host !== h || h.peer !== peer) return; if (peer.destroyed) hostOpen(); else if (peer.disconnected) try { peer.reconnect(); } catch { } }, 2000); }
     console.warn('host peer error', e.type, e);
   });
   peer.on('disconnected', () => { if (app.host === h && !peer.destroyed) setTimeout(() => { try { peer.reconnect(); } catch { } }, 1500); });
@@ -778,8 +796,10 @@ function hostOpen() {
 function captainSeat(seats) { return seats.findIndex(x => !x.bot); }
 function hostOnMsg(conn, m) {
   const h = app.host; if (!h || !m || typeof m !== 'object') return;
+  if (m.t === 'ping') { try { conn.send({ t: 'pong' }); } catch { } return; }
   if (m.t === 'join') {
     const cid = String(m.cid || '').slice(0, 40); const name = String(m.name || 'Gardener').slice(0, 14);
+    if (h.party && cid === h.seats[0].cid) { conn.send({ t: 'full', msg: 'This phone is already running the room. Go back to its other tab.' }); return; }
     let seat = h.seats.findIndex(x => x.cid === cid);
     if (seat < 0) {
       if (h.started) { conn.send({ t: 'full', msg: 'A game is already in progress in this room.' }); return; }
@@ -797,6 +817,7 @@ function hostOnMsg(conn, m) {
     catch (e) { conn.send({ t: 'error', msg: e.game ? e.message : 'Something went wrong' }); hostBroadcast(); }
   } else if (m.t === 'start' && seat === captainSeat(h.seats)) hostBeginGame();
   else if (m.t === 'addbot' && seat === captainSeat(h.seats)) hostAddBot();
+  else if (m.t === 'limit' && seat === captainSeat(h.seats)) hostSetLimit(m.v);
   else if (m.t === 'rematch' && seat === captainSeat(h.seats) && app.state?.phase === 'over') hostBeginGame();
 }
 function hostOnClose(conn) {
@@ -804,10 +825,11 @@ function hostOnClose(conn) {
   if (h.conns.get(conn.cid) !== conn) return;
   h.conns.delete(conn.cid);
   const seat = h.seats.findIndex(x => x.cid === conn.cid); if (seat < 0) return;
+  if (h.party && seat === 0) return;
   if (!h.started) h.seats.splice(seat, 1); else h.seats[seat].connected = false;
   hostRefresh();
 }
-function hostRefresh() { const h = app.host; if (!h) return; if (h.started && app.state) { renderGame(); hostBroadcast(); } else { renderHostLobby(); hostBroadcast(); } }
+function hostRefresh() { const h = app.host; if (!h) return; if (h.started && app.state) { renderGame(); hostBroadcast(); saveParty(); } else { renderHostLobby(); hostBroadcast(); saveParty(); } }
 function hostBroadcast() {
   const h = app.host; if (!h) return;
   Cast.push();
@@ -815,7 +837,7 @@ function hostBroadcast() {
   for (const [cid, conn] of h.conns) {
     if (!conn.open) continue;
     const seat = h.seats.findIndex(x => x.cid === cid);
-    try { conn.send({ t: 'sync', code: h.code, started: h.started, seats, seat, state: h.started ? app.state : null }); } catch { }
+    try { conn.send({ t: 'sync', code: h.code, started: h.started, limit: h.limit, seats, seat, state: h.started ? app.state : null }); } catch { }
   }
 }
 function hostAddBot() {
@@ -826,20 +848,22 @@ function hostAddBot() {
 }
 function hostKick(i) {
   const h = app.host; if (!h || h.started) return;
-  const seat = h.seats[i]; if (!seat) return;
+  const seat = h.seats[i]; if (!seat || (h.party && i === 0)) return;
   const conn = h.conns.get(seat.cid); if (conn) { try { conn.send({ t: 'full', msg: 'You were removed from the room.' }); } catch { } h.conns.delete(seat.cid); setTimeout(() => { try { conn.close(); } catch { } }, 300); }
   h.seats.splice(i, 1); hostRefresh();
 }
 function hostBeginGame() {
   const h = app.host; if (!h) return;
   if (h.seats.length < 2) { toast('Need at least 2 players', 'err'); Sound.error(); return; }
-  h.started = true; app.mode = 'host'; resetView();
-  setState(Engine.newGame(h.seats.map(x => ({ name: x.name, bot: x.bot }))));
+  h.started = true; app.mode = h.party ? 'phone' : 'host'; resetView(); if (h.party) app.seat = 0;
+  setState(Engine.newGame(h.seats.map(x => ({ name: x.name, bot: x.bot })), undefined, { maxSeeds: h.limit }));
 }
-function hostToLobby() { const h = app.host; if (!h) return showTitle(); clearTimeout(app.botTimer); h.started = false; h.seats = h.seats.filter(x => x.bot || x.connected); app.mode = 'host-lobby'; resetView(); hostRefresh(); }
+function hostToLobby() { const h = app.host; if (!h) return showTitle(); clearTimeout(app.botTimer); h.started = false; h.seats = h.seats.filter((x, i) => x.bot || x.connected || (h.party && i === 0)); app.mode = h.party ? 'phone-host' : 'host-lobby'; resetView(); saveParty(); hostRefresh(); }
 
 function renderHostLobby() {
   const h = app.host; if (!h) return;
+  if (h.party) return renderPartyLobby();
+  const typed = $('#hname'), keep = typed && { v: typed.value, f: document.activeElement === typed };
   Cast.push(); Gfx.apply();
   const url = h.code ? joinURL(h.code) : null;
   const lanPending = isLocalHost() && app.lanBase === undefined;
@@ -867,11 +891,76 @@ function renderHostLobby() {
           if (!x) return `<div class="seat empty"><span class="avatar ghost">+</span><span>Waiting for a player…</span></div>`;
           return `<div class="seat">${avatarHTML(i, x.name)}<span class="nm">${esc(x.name)}</span>${x.bot ? '<span class="tag">bot</span>' : i === captainSeat(h.seats) ? '<span class="tag cap">captain</span>' : ''}${!x.bot && !x.connected ? '<span class="tag off">offline</span>' : ''}<button class="iconbtn sm" data-act="kick" data-i="${i}" title="Remove">✕</button></div>`;
         }).join('')}</div>
+        ${hostPlayHTML()}${limitHTML(h.limit, 'limitHost')}
         <div class="row"><button class="btn" data-act="hostAddBot" ${h.seats.length >= 4 ? 'disabled' : ''}>+ Add bot</button>
           <button class="btn gold" data-act="hostStartGame" ${h.seats.length < 2 ? 'disabled' : ''}>Start game</button></div>
         <p class="hint">The first phone to join is the <b>captain</b> and can start the game from their phone.</p>
       </div>
     </div></div>`;
+  if (keep && $('#hname')) { $('#hname').value = keep.v; if (keep.f) $('#hname').focus(); }
+}
+
+/* ---------- phones only: this phone runs the room and plays too ---------- */
+function showPartySetup() {
+  Cast.stop();
+  $('#app').innerHTML = `<div class="screen join party"><button class="back" data-act="back">← Menu</button>${screenTools()}
+    <div class="logo-wrap small"><h1 class="logo">Starbloom</h1></div>
+    <div class="glass joinform"><h2 class="h-title">Play together on phones</h2>
+      <p class="hint center">Start a room here. The others join on their own phones. Every phone needs internet.</p>
+      <label>Your name<input class="field" id="pname" maxlength="14" value="${esc(store.get('starbloom-name', ''))}" placeholder="e.g. Maya" autocomplete="nickname"></label>
+      <button class="btn gold xl" data-act="partyGo">Start a room</button></div></div>`;
+}
+function partyGo() {
+  const name = ($('#pname')?.value || '').trim();
+  if (!name) { toast('Enter your name', 'err'); return; }
+  if (!netOK()) return;
+  store.set('starbloom-name', name);
+  partyStart({ seats: [{ name, cid: getCid(), bot: false, connected: true }], limit: savedLimit() });
+}
+function partyStart(o) {
+  Cast.stop(); cleanupNet(); clearJoinLink(); resetView(); app.mode = 'phone-host'; app.seat = 0; keepAwake();
+  app.host = { peer: null, code: o.code || null, seats: o.seats, conns: new Map(), started: false, status: 'connecting', limit: o.limit, party: true };
+  if (o.state) {
+    app.host.started = true; app.mode = 'phone'; hostOpen(); setState(o.state);
+  } else { hostOpen(); renderPartyLobby(); }
+  if (isLocalHost()) findLanBase().then(b => { app.lanBase = b; if (app.mode === 'phone-host') renderPartyLobby(); });
+}
+function partyResume() {
+  const p = store.get('starbloom-party', null); if (!p) return showTitle();
+  if (!netOK()) return;
+  partyStart({ code: p.code, limit: p.limit, state: p.state, seats: p.seats.map((x, i) => ({ ...x, connected: x.bot || i === 0 })) });
+}
+/* Someone opened a TV room on a phone: let that phone play too. The room and everyone in it stay. */
+const canHostPlay = () => { const h = app.host; return !!h && !h.party && !h.started && !app.tv && !Cast.on() && h.seats.length < 4 && Math.min(screen.width, screen.height) < 900; };
+const hostPlayHTML = () => canHostPlay() ? `<div class="hostplay"><input class="field" id="hname" maxlength="14" value="${esc(store.get('starbloom-name', ''))}" placeholder="Your name" aria-label="Your name" autocomplete="nickname"><button class="btn gold" data-act="hostPlay">Play on this device too</button></div>` : '';
+function hostPlay() {
+  if (!canHostPlay()) return;
+  const name = ($('#hname')?.value || '').trim(), h = app.host;
+  if (!name) { toast('Enter your name', 'err'); $('#hname')?.focus(); return; }
+  store.set('starbloom-name', name);
+  h.party = true; app.mode = 'phone-host'; app.seat = 0;
+  h.seats.unshift({ name, cid: getCid(), bot: false, connected: true });
+  Gfx.apply(); hostRefresh();
+}
+function partyShare() {
+  const url = joinURL(app.host?.code); if (!url) return;
+  if (navigator.share) navigator.share({ title: 'Starbloom', text: 'Join my Starbloom game', url }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Link copied'), () => toast('Couldn’t copy the link', 'err'));
+}
+function renderPartyLobby() {
+  const h = app.host; if (!party() || app.mode !== 'phone-host') return;
+  const url = h.code ? joinURL(h.code) : null;
+  let qr = '<div class="spinner"></div>';
+  if (url && typeof qrcode !== 'undefined') { try { const q = qrcode(0, 'M'); q.addData(url); q.make(); qr = `<img alt="QR code to join" src="${q.createDataURL(8, 2)}">`; } catch { } }
+  $('#app').innerHTML = `<div class="screen plobby"><button class="back" data-act="back">← Close room</button>${screenTools()}
+    <div class="glass joinbox"><h2>Scan to join</h2><div class="qr">${qr}</div>
+      <div class="code-label">Room code</div><div class="code">${(h.code || '····').split('').map(ch => `<span>${ch}</span>`).join('')}</div>
+      ${url && (navigator.share || navigator.clipboard) ? '<button class="btn" data-act="partyShare">Send the link</button>' : ''}</div>
+    <div class="glass seats"><h2>Gardeners <small>${h.seats.length}/4</small></h2>
+      <div class="seatlist">${h.seats.map((x, i) => `<div class="seat ${i === 0 ? 'me' : ''}">${avatarHTML(i, x.name)}<span class="nm">${esc(x.name)}</span>${x.bot ? '<span class="tag">bot</span>' : ''}${i === 0 ? '<span class="tag you">you</span>' : `<button class="iconbtn sm" data-act="kick" data-i="${i}" title="Remove">✕</button>`}</div>`).join('')}</div>
+      ${limitHTML(h.limit, 'limitHost')}
+      <div class="row"><button class="btn" data-act="hostAddBot" ${h.seats.length >= 4 ? 'disabled' : ''}>+ Add bot</button><button class="btn gold" data-act="hostStartGame" ${h.seats.length < 2 ? 'disabled' : ''}>Start game</button></div>
+      <p class="hint center">Keep this page open and your phone unlocked while you play. It runs the game.</p></div></div>`;
 }
 
 /* ---------- phone client ---------- */
@@ -901,23 +990,35 @@ function clientStart(code, name) {
   cleanupNet(); resetView(); app.mode = 'phone-lobby'; keepAwake();
   const c = app.client = { code, name, cid: getCid(), peer: null, conn: null, seats: [], started: false, status: 'connecting', retry: null, tries: 0 };
   renderPhoneLobby();
+  clientPeer();
+}
+function clientPeer() {
+  const c = app.client; if (!c) return;
   const peer = new Peer({ debug: 1 }); c.peer = peer;
-  peer.on('open', () => clientConnect());
+  peer.on('open', () => { if (app.client === c && c.peer === peer) clientConnect(); });
   peer.on('error', e => {
-    if (app.client !== c) return;
+    if (app.client !== c || c.peer !== peer) return;
     if (e.type === 'peer-unavailable') { c.status = 'notfound'; if (!c.started) renderPhoneLobby(); clientRetry(4000); }
     else { console.warn('client peer error', e.type); clientRetry(2500); }
   });
   peer.on('disconnected', () => { if (app.client === c && !peer.destroyed) setTimeout(() => { try { peer.reconnect(); } catch { } }, 1200); });
 }
+/* If the room's phone was locked for a while, the link can look open but be dead. Check it and reconnect. */
+setInterval(() => {
+  const c = app.client; if (!c || !c.conn?.open || document.hidden) return;
+  if (c.pong && Date.now() - c.pong > 13000) { c.pong = 0; const old = c.conn; c.conn = null; try { old.close(); } catch { } c.status = 'reconnecting'; if (c.started) toast('Reconnecting…'); clientConnect(); return; }
+  try { c.conn.send({ t: 'ping' }); } catch { }
+}, 4000);
 function clientRetry(ms) { const c = app.client; if (!c) return; clearTimeout(c.retry); c.retry = setTimeout(clientConnect, ms); }
 function clientConnect() {
-  const c = app.client; if (!c || !c.peer || c.peer.destroyed) return;
+  const c = app.client; if (!c || !c.peer) return;
+  if (c.peer.destroyed) { clientPeer(); return; }
+  if (!c.peer.open && !c.peer.disconnected) return; // still connecting
   if (c.peer.disconnected) { try { c.peer.reconnect(); } catch { } clientRetry(1500); return; }
   if (c.conn?.open) return;
   try { c.conn?.close(); } catch { }
   const conn = c.peer.connect(PEER_PREFIX + c.code, { reliable: true }); c.conn = conn;
-  conn.on('open', () => { if (app.client !== c) return; c.status = 'connected'; c.tries = 0; conn.send({ t: 'join', name: c.name, cid: c.cid }); });
+  conn.on('open', () => { if (app.client !== c) return; c.status = 'connected'; c.tries = 0; c.pong = 0; conn.send({ t: 'join', name: c.name, cid: c.cid }); });
   conn.on('data', m => { if (app.client === c) clientOnMsg(m); });
   conn.on('close', () => { if (app.client !== c || c.conn !== conn) return; c.status = 'reconnecting'; if (!c.started) renderPhoneLobby(); else toast('Reconnecting…'); clientRetry(1500); });
   setTimeout(() => { if (app.client === c && c.conn === conn && !conn.open) { c.tries++; clientConnect(); } }, 12000);
@@ -925,8 +1026,9 @@ function clientConnect() {
 function clientSend(m) { const c = app.client; if (c?.conn?.open) c.conn.send(m); else { toast('Not connected — reconnecting…', 'err'); app.pending = false; clientConnect(); } }
 function clientOnMsg(m) {
   const c = app.client;
+  if (m.t === 'pong') { c.pong = Date.now(); return; }
   if (m.t === 'sync') {
-    c.seats = m.seats || []; c.started = m.started; app.seat = m.seat;
+    c.seats = m.seats || []; c.limit = m.limit; c.started = m.started; app.seat = m.seat;
     if (m.started && m.state) {
       if (app.mode !== 'phone') { app.mode = 'phone'; resetView(); }
       app.pending = false;
@@ -941,13 +1043,13 @@ function clientOnMsg(m) {
 function renderPhoneLobby() {
   const c = app.client; if (!c || app.mode !== 'phone-lobby') return;
   const captain = c.seats.length && captainSeat(c.seats) === app.seat;
-  const status = { connecting: 'Connecting to the room…', reconnecting: 'Reconnecting…', notfound: `Looking for room ${esc(c.code)}… make sure the TV is showing it.`, connected: '' }[c.status] || '';
+  const status = { connecting: 'Connecting to the room…', reconnecting: 'Reconnecting…', notfound: `Looking for room ${esc(c.code)}… make sure the room is open on the TV or the host’s phone.`, connected: '' }[c.status] || '';
   $('#app').innerHTML = `<div class="screen plobby"><button class="back" data-act="back">← Leave</button>${screenTools()}
     <div class="logo-wrap small"><h1 class="logo">Starbloom</h1><p class="tagline">Room ${esc(c.code)}</p></div>
     <div class="glass seats">
       ${status ? `<p class="hint center"><span class="spinner sm"></span> ${status}</p>` : `<h2>You're in, ${esc(c.name)}!</h2>`}
       <div class="seatlist">${c.seats.map((x, i) => `<div class="seat ${i === app.seat ? 'me' : ''}">${avatarHTML(i, x.name)}<span class="nm">${esc(x.name)}</span>${x.bot ? '<span class="tag">bot</span>' : ''}${i === app.seat ? '<span class="tag you">you</span>' : ''}</div>`).join('')}</div>
-      ${c.status === 'connected' ? (captain ? `<div class="row"><button class="btn" data-act="phoneAddBot" ${c.seats.length >= 4 ? 'disabled' : ''}>+ Add bot</button><button class="btn gold" data-act="phoneStart" ${c.seats.length < 2 ? 'disabled' : ''}>Start game</button></div><p class="hint">You're the captain — start when everyone has joined.</p>` : '<p class="hint center">Waiting for the captain to start…</p>') : ''}
+      ${c.status === 'connected' ? (captain ? `${c.limit === undefined ? '' : limitHTML(c.limit, 'limitPhone')}<div class="row"><button class="btn" data-act="phoneAddBot" ${c.seats.length >= 4 ? 'disabled' : ''}>+ Add bot</button><button class="btn gold" data-act="phoneStart" ${c.seats.length < 2 ? 'disabled' : ''}>Start game</button></div><p class="hint">You're the captain — start when everyone has joined.</p>` : `${c.limit === undefined ? '' : `<p class="hint center">Seed limit: ${limitName(c.limit).toLowerCase()}</p>`}<p class="hint center">Waiting for the captain to start…</p>`) : ''}
     </div></div>`;
 }
 
@@ -956,11 +1058,15 @@ function renderPhoneLobby() {
 /* ======================================================================= */
 const ACT = {
   backdrop(el, e) { if (e.target === el && !['discard', 'spirit', 'over'].includes(app.modal?.kind)) closeModal(); },
-  closeModal, back() { if ((app.mode === 'host' || app.mode === 'host-lobby') && app.host?.seats.some(x => !x.bot) && !confirm('Close the room? Phones will be disconnected.')) return; showTitle(); },
+  closeModal, back() { if (app.host && app.host.seats.some((x, i) => !x.bot && !(app.host.party && i === 0)) && !confirm('Close the room? Phones will be disconnected.')) return; showTitle(); },
+  hostPlay, partySetup: showPartySetup, partyGo, partyResume, partyShare,
   resume: resumeLocal, local: showLocalSetup, host: hostStart, join: () => showJoin(),
   rules() { openModal(rulesHTML(), { kind: 'rules' }); },
   kind(el) { const i = +el.dataset.i; setup.players[i].kind = el.dataset.k; showLocalSetup(); },
   startLocal,
+  limitLocal(el) { store.set('starbloom-limit', limitOf(el)); showLocalSetup(); },
+  limitHost(el) { hostSetLimit(limitOf(el)); },
+  limitPhone(el) { clientSend({ t: 'limit', v: limitOf(el) }); },
   bank(el) { tokenClick(el.dataset.color); },
   unsel(el) { app.sel.splice(+el.dataset.i, 1); renderGame(); },
   take() { act({ type: 'take', colors: app.sel.slice() }); },
@@ -982,10 +1088,11 @@ const ACT = {
   music: () => Music.toggle(),
   musicLevel() { Music.cycle(); openMenu(); },
   menu: openMenu,
+  garden(el) { Phone.openGarden(+el.dataset.i); }, spiritInfo(el) { Phone.openSpiritInfo(el.dataset.id); },
   fullscreen: toggleFullscreen,
   gfx() { Gfx.cycle(); if (app.state) renderGame(); openMenu(); },
-  quit() { if (app.mode === 'local' || confirm(app.mode === 'phone' ? 'Leave this game?' : 'End the game for everyone?')) showTitle(); },
-  again() { const s = app.state; if (!s) return; resetView(); setState(Engine.newGame(s.players.map(p => ({ name: p.name, bot: p.bot })))); },
+  quit() { if (app.mode === 'local' || confirm(app.mode === 'phone' && !party() ? 'Leave this game?' : 'End the game for everyone?')) showTitle(); },
+  again() { const s = app.state; if (!s) return; resetView(); setState(Engine.newGame(s.players.map(p => ({ name: p.name, bot: p.bot })), undefined, { maxSeeds: Engine.seedLimit(s) === Infinity ? null : Engine.seedLimit(s) })); },
   rematch: () => hostBeginGame(), toLobby: hostToLobby,
   hostAddBot, hostStartGame: () => hostBeginGame(), kick(el) { hostKick(+el.dataset.i); },
   joinGo, phoneStart() { clientSend({ t: 'start' }); }, phoneAddBot() { clientSend({ t: 'addbot' }); },
@@ -1005,11 +1112,12 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.target.id === 'jcode' || e.target.id === 'jname')) joinGo();
   if (e.key === 'Escape' && app.modal && !['discard', 'spirit'].includes(app.modal.kind)) closeModal();
 });
-addEventListener('resize', () => { if (!app.state) return; if (chooseLayout() !== app.layout) renderGame(); else fitStage(); });
+addEventListener('resize', () => { if (!app.state) return; if (chooseLayout() !== app.layout) renderGame(); else { fitStage(); Phone.fit(); } });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   app.wake = null; if (app.mode) keepAwake();
-  const c = app.client; if (c && !c.conn?.open) clientConnect();
+  const c = app.client; if (c) { if (c.pong) c.pong = Date.now(); if (!c.conn?.open) clientConnect(); }
+  const h = app.host; if (h && h.peer && !app.tv) { if (h.peer.destroyed) hostOpen(); else if (h.peer.disconnected) try { h.peer.reconnect(); } catch { } }
 });
 
 /* Keep the lobby's link current if the PC moves to another Wi-Fi. */

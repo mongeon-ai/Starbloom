@@ -3,7 +3,8 @@
 A 2–4 player engine-building card game for the living room. Gather starseeds, grow worlds, and attract constellation spirits.
 
 ## Ways to play
-- **Play on this device:** pass one tablet around. Bots can fill empty seats.
+- **Play together on phones:** no TV. One phone opens a room and plays too; the others join with the code, QR or link. Every phone needs internet.
+- **Share one device:** pass one phone or tablet around. Bots can fill empty seats.
 - **Host on the TV:** open the game on the TV (or cast a laptop/tablet tab). Everyone scans the QR code or types the 4-letter room code on their phone. The first phone to join is the captain and can start the game.
 
 Phones connect straight to the TV through WebRTC (PeerJS), so there's no game server to run, but the page has to be online at an address the phones can open.

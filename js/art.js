@@ -61,6 +61,7 @@ const Art = (() => {
       <linearGradient id="bg-${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04050f"/><stop offset=".55" stop-color="#0b0d22"/><stop offset="1" stop-color="${dark}"/></linearGradient>
       <linearGradient id="rib-${c}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${hex}" stop-opacity="0"/><stop offset=".5" stop-color="${light}" stop-opacity=".9"/><stop offset="1" stop-color="${hex}" stop-opacity="0"/></linearGradient>
       <radialGradient id="atm-${c}" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="${hex}" stop-opacity="0"/><stop offset=".93" stop-color="${hex}" stop-opacity=".55"/><stop offset="1" stop-color="${hex}" stop-opacity="0"/></radialGradient>
+      <radialGradient id="planet-${c}" cx="34%" cy="26%" r="80%"><stop offset="0" stop-color="${light}"/><stop offset=".38" stop-color="${hex}"/><stop offset="1" stop-color="${dark}"/></radialGradient>
       <radialGradient id="rock-${c}" cx="38%" cy="25%" r="85%"><stop offset="0" stop-color="#5a5f80"/><stop offset=".35" stop-color="#2a2e4a"/><stop offset=".8" stop-color="#11132a"/><stop offset="1" stop-color="${dark}"/></radialGradient>`;
     }
     defs += `<radialGradient id="gcore-nova" cx="40%" cy="35%"><stop offset="0" stop-color="#fff6d0"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#c2410c"/></radialGradient>
@@ -89,7 +90,7 @@ const Art = (() => {
   function stem(c, x0, y0, x1, y1, bend, size, rot) {
     const mx = (x0 + x1) / 2 + bend, my = (y0 + y1) / 2;
     return `<path d="M${f(x0)} ${f(y0)} Q${f(mx)} ${f(my)} ${f(x1)} ${f(y1)}" fill="none" stroke="${CINFO[c].light}" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>
-      <ellipse cx="${f((x0 + mx) / 2 + 2)}" cy="${f((y0 + my) / 2)}" rx="2.6" ry="1.1" transform="rotate(-30 ${f((x0 + mx) / 2 + 2)} ${f((y0 + my) / 2)})" fill="${CINFO.aurora.hex}" opacity=".6"/>
+      <ellipse cx="${f((x0 + mx) / 2 + 2)}" cy="${f((y0 + my) / 2)}" rx="2.6" ry="1.1" transform="rotate(-30 ${f((x0 + mx) / 2 + 2)} ${f((y0 + my) / 2)})" fill="${CINFO[c].hex}" opacity=".7"/>
       <circle cx="${f(x1)}" cy="${f(y1)}" r="${f(size * .9)}" fill="url(#glow-${c})"/>${seedAt(c, x1, y1, size, rot)}`;
   }
 
@@ -100,7 +101,7 @@ const Art = (() => {
     const r = rngFor(card.id), c = card.color, t = card.tier, C = CINFO[c];
     let s = `<svg class="art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice"><rect width="100" height="140" fill="url(#bg-${c})"/>`;
     // nebula haze
-    for (let i = 0; i < 2 + t; i++) s += `<ellipse cx="${f(r() * 100)}" cy="${f(20 + r() * 70)}" rx="${f(25 + r() * 30)}" ry="${f(12 + r() * 18)}" fill="url(#glow-${r() < .7 ? c : COLORS[Math.floor(r() * 5)]})" opacity="${f(.25 + r() * .25)}"/>`;
+    for (let i = 0; i < 2 + t; i++) s += `<ellipse cx="${f(r() * 100)}" cy="${f(20 + r() * 70)}" rx="${f(25 + r() * 30)}" ry="${f(12 + r() * 18)}" fill="url(#glow-${c})" opacity="${f(.25 + r() * .25)}"/>`;
     s += stars(r, 14 + t * 8, 120);
 
     if (t === 1) {
@@ -122,20 +123,21 @@ const Art = (() => {
         s += stem(c, x0, y0, x1, y1, (r() - .5) * 8, 8 + r() * 5, r() * 40 - 20);
       }
       s += sparkle(cx + rx * .6, cy - 36, 2.6, 'tw', r() * 3);
-    } else if (t === 2) {
-      // ringed moon garden
-      const cx = 50 + (r() - .5) * 8, cy = 86, R = 26 + r() * 4, tilt = -14 + r() * 10;
-      s += `<circle cx="${f(18 + r() * 14)}" cy="${f(38 + r() * 8)}" r="${f(5 + r() * 3)}" fill="url(#rock-${c})" stroke="${C.light}" stroke-opacity=".35" stroke-width=".5"/>`;
+    } else if (t === 3) {
+      // ringed planet: the last stage
+      for (let i = 0; i < 18; i++) { const a = i * 20 * Math.PI / 180; s += `<path d="M50 86 L${f(50 + Math.cos(a - .04) * 120)} ${f(86 + Math.sin(a - .04) * 120)} L${f(50 + Math.cos(a + .04) * 120)} ${f(86 + Math.sin(a + .04) * 120)}Z" fill="${C.light}" opacity=".07"/>`; }
+      const cx = 50 + (r() - .5) * 8, cy = 86, R = 29 + r() * 3, tilt = -14 + r() * 10;
+      s += `<circle cx="${f(18 + r() * 14)}" cy="${f(38 + r() * 8)}" r="${f(5 + r() * 3)}" fill="url(#planet-${c})" stroke="${C.light}" stroke-opacity=".35" stroke-width=".5"/>`;
       s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R * 1.35)}" fill="url(#glow-${c})" opacity=".7"/>`;
-      s += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(R * 1.7)}" ry="${f(R * .32)}" transform="rotate(${f(tilt)} ${f(cx)} ${f(cy)})" fill="none" stroke="${C.light}" stroke-opacity=".35" stroke-width="2.2"/>`;
-      s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="url(#rock-${c})"/>`;
+      s += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(R * 1.6)}" ry="${f(R * .3)}" transform="rotate(${f(tilt)} ${f(cx)} ${f(cy)})" fill="none" stroke="${C.light}" stroke-opacity=".35" stroke-width="2.2"/>`;
+      s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="url(#planet-${c})"/>`;
       s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R * 1.08)}" fill="url(#atm-${c})"/>`;
-      for (let i = 0; i < 5; i++) { const a = r() * Math.PI * 2, d = r() * R * .7; s += `<ellipse cx="${f(cx + Math.cos(a) * d)}" cy="${f(cy + Math.sin(a) * d)}" rx="${f(2 + r() * 3.5)}" ry="${f(1.5 + r() * 2.5)}" fill="#05060f" opacity=".35"/>`; }
+      for (let i = 0; i < 5; i++) { const a = r() * Math.PI * 2, d = r() * R * .7; s += `<ellipse cx="${f(cx + Math.cos(a) * d)}" cy="${f(cy + Math.sin(a) * d)}" rx="${f(2 + r() * 3.5)}" ry="${f(1.5 + r() * 2.5)}" fill="${C.dark}" opacity=".4"/>`; }
       // vines wrapping
-      s += `<path d="M${f(cx - R)} ${f(cy + 4)} Q${f(cx - R * .3)} ${f(cy - R * .5)} ${f(cx + R * .2)} ${f(cy - R * .2)} T${f(cx + R)} ${f(cy - 6)}" fill="none" stroke="${CINFO.aurora.hex}" stroke-opacity=".55" stroke-width="1.4"/>`;
+      s += `<path d="M${f(cx - R)} ${f(cy + 4)} Q${f(cx - R * .3)} ${f(cy - R * .5)} ${f(cx + R * .2)} ${f(cy - R * .2)} T${f(cx + R)} ${f(cy - 6)}" fill="none" stroke="${C.dark}" stroke-opacity=".7" stroke-width="1.6"/>`;
       // front of ring
       const a1 = tilt * Math.PI / 180;
-      const rx = R * 1.7, ry = R * .32;
+      const rx = R * 1.6, ry = R * .3;
       const p1 = [cx - rx * Math.cos(a1), cy - rx * Math.sin(a1)], p2 = [cx + rx * Math.cos(a1), cy + rx * Math.sin(a1)];
       s += `<path d="M${f(p1[0])} ${f(p1[1])} A${f(rx)} ${f(ry)} ${f(tilt)} 0 0 ${f(p2[0])} ${f(p2[1])}" fill="none" stroke="${C.light}" stroke-opacity=".75" stroke-width="2.2"/>`;
       // flowers on top
@@ -149,12 +151,11 @@ const Art = (() => {
       }
       s += sparkle(cx - R - 6, cy - R - 10, 3, 'tw', r() * 3) + sparkle(cx + R + 4, cy - R, 2, 'tw', r() * 3);
     } else {
-      // cosmic grove: aurora sky, planet horizon, world tree
+      // star grove: aurora sky, horizon, one tree
       for (let i = 0; i < 3; i++) {
         const y = 34 + i * 10 + r() * 6;
-        s += `<path d="M-5 ${f(y)} C25 ${f(y - 14 - r() * 10)} 55 ${f(y + 12)} 105 ${f(y - 8)}" fill="none" stroke="url(#rib-${i === 1 ? COLORS[(COLORS.indexOf(c) + 2) % 5] : c})" stroke-width="${f(4 + r() * 4)}" opacity="${f(.35 + r() * .2)}"/>`;
+        s += `<path d="M-5 ${f(y)} C25 ${f(y - 14 - r() * 10)} 55 ${f(y + 12)} 105 ${f(y - 8)}" fill="none" stroke="url(#rib-${c})" stroke-width="${f(4 + r() * 4)}" opacity="${f(.35 + r() * .2)}"/>`;
       }
-      for (let i = 0; i < 14; i++) { const a = (-160 + i * (140 / 13)) * Math.PI / 180; s += `<path d="M50 70 L${f(50 + Math.cos(a - .03) * 110)} ${f(70 + Math.sin(a - .03) * 110)} L${f(50 + Math.cos(a + .03) * 110)} ${f(70 + Math.sin(a + .03) * 110)}Z" fill="${C.light}" opacity=".05"/>`; }
       s += `<circle cx="50" cy="196" r="92" fill="url(#atm-${c})" transform="scale(1)"/>`;
       s += `<circle cx="50" cy="196" r="86" fill="url(#rock-${c})"/>`;
       s += `<path d="M-2 112 Q50 104 102 112" fill="none" stroke="${C.light}" stroke-opacity=".5" stroke-width="1"/>`;
@@ -174,8 +175,7 @@ const Art = (() => {
       for (let i = 0; i < 22; i++) {
         const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 26;
         const x = tx + Math.cos(a) * d * 1.15, y = cyc + Math.sin(a) * d * .8 + 6;
-        const col = r() < .8 ? c : COLORS[Math.floor(r() * 5)];
-        s += seedAt(col, x, y, 5 + r() * 6, r() * 90);
+        s += seedAt(c, x, y, 5 + r() * 6, r() * 90);
       }
       for (let i = 0; i < 6; i++) s += sparkle(tx + (r() - .5) * 70, cyc + (r() - .5) * 50, 1.5 + r() * 2, 'tw', r() * 3);
       // small flowers on horizon

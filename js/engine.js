@@ -9,7 +9,7 @@ const GOLD = 'star';
 const TOKENS = [...COLORS, GOLD];
 const WIN_POINTS = 15, MAX_TOKENS = 10, MAX_RESERVE = 3, SPIRIT_POINTS = 3;
 const ROMAN = { 1: 'I', 2: 'II', 3: 'III' };
-const TIER_NAMES = { 1: 'Seedling', 2: 'Moon Garden', 3: 'Cosmic Grove' };
+const TIER_NAMES = { 1: 'Seedling', 2: 'Star Grove', 3: 'Planet Garden' };
 
 const CINFO = {
   nova:   { name: 'Nova',      hex: '#ff6a3d', light: '#ffd0a8', dark: '#7a1020', desc: 'sun-flower seed' },
@@ -32,24 +32,24 @@ const TEMPLATES = {
 const CARD_NAMES = {
   nova: {
     1: ['Cinder Sprout','Flare Bud','Ashpetal Rock','Kindle Moss','Sunspot Seedling','Ember Fern','Spark Thistle','Glow Poppy'],
-    2: ['Solar Orchard','Phoenix Vine Moon','Flare Garden','Corona Terrace','Blazebloom Ring','Red Giant Greenhouse'],
-    3: ['Heart of the Sun Tree','Supernova Grove','The Burning Bloom','Crimson Star Garden'] },
+    2: ['Solar Orchard','Phoenix Tree','Flare Grove','Corona Cedar','Blazebloom Maple','Sunfire Willow'],
+    3: ['Heart of the Sun','Supernova World','Phoenix Planet','Crimson Star Garden'] },
   comet: {
     1: ['Frost Lily','Comet Kelp','Dew Pod','Driftweed','Tailwind Sprout','Rain Orchid','Iceflower Rock','Mist Clover'],
-    2: ['Comet Tail Orchard','Ocean Moon','Tidepool Gardens','Ringwater Terrace','Cascade Vineyard','Azure Glasshouse'],
-    3: ['World of Endless Rain','The Great Comet Grove','Leviathan Reef','Sapphire Falls'] },
+    2: ['Comet Tail Orchard','Frost Willow','Tidepool Grove','Raindrop Cedar','Cascade Birch','Azure Pine'],
+    3: ['World of Endless Rain','The Great Ocean Planet','Leviathan World','Sapphire Giant'] },
   aurora: {
     1: ['Moss Pebble','Sprig Asteroid','Clover Rock','Fernling','Vine Seed','Glade Pod','Leafdrift','Thicket Bud'],
-    2: ['Jungle Moon','Canopy Station','Verdant Ring','Mossworld','Hanging Gardens','Aurora Meadows'],
-    3: ['The World Tree','Emerald Planet','Forest of a Thousand Suns','Eternal Canopy'] },
+    2: ['Jungle Grove','Canopy Oak','Verdant Orchard','Mosswood','Hanging Willow','Aurora Elm'],
+    3: ['Jungle Moon','Emerald Planet','World of a Thousand Forests','The Eternal Green'] },
   lunar: {
     1: ['Moonpetal','Silverbud','Pale Puffball','Ghost Lily','Starlight Daisy','Frostcap','Dusk Bloom','Pearl Sprout'],
-    2: ['Silver Moon Garden','Crescent Orchard','Snowfield Terrace','Ivory Greenhouse','Moonwell','Pale Rose Ring'],
-    3: ['The Lunar Palace','Garden of White Fire','Halo World','Crown of the Moon'] },
+    2: ['Silver Birch','Crescent Orchard','Snowfield Pine','Ivory Willow','Moonwell Tree','Pale Rose Grove'],
+    3: ['Silver Moon Garden','World of White Fire','Halo World','Crown of the Moon'] },
   nebula: {
     1: ['Void Mushroom','Dream Bud','Twilight Fern','Shade Orchid','Gloomcap','Violet Seed','Nightshade Pod','Dusk Thistle'],
-    2: ['Nebula Nursery','Twilight Moon','Dreamvine Ring','Starless Conservatory','Mirage Orchard','Velvet Gardens'],
-    3: ['Cradle of Stars','The Dreaming Galaxy','Eclipse Garden','Nebula Heartwood'] },
+    2: ['Nebula Heartwood','Twilight Grove','Dreamvine Tree','Starless Willow','Mirage Orchard','Velvet Cedar'],
+    3: ['Cradle of Stars','The Dreaming World','Eclipse Planet','Twilight Giant'] },
 };
 
 const CARDS = {};
@@ -123,7 +123,10 @@ function log(s, msg) { s.log.push(msg); if (s.log.length > 40) s.log.shift(); }
 function scored(s, seat, id, p) { if (s.events) s.events.push({ r: s.round, s: seat, id, p }); }
 
 /* ---------- game setup ---------- */
-function newGame(players, seed) {
+/* Most seeds a player may hold. null means no limit; games saved before this was an option use 10. */
+function seedLimit(s) { return s.maxSeeds === undefined ? MAX_TOKENS : s.maxSeeds === null ? Infinity : s.maxSeeds; }
+const LIMITS = [null, 10, 12, 15];
+function newGame(players, seed, opts = {}) {
   seed = seed ?? ((Math.random() * 4294967296) >>> 0);
   const rng = mulberry32(seed); const n = players.length;
   const per = n === 2 ? 4 : n === 3 ? 5 : 7;
@@ -134,7 +137,7 @@ function newGame(players, seed) {
     board[t] = decks[t].splice(0, 4);
   }
   return {
-    seq: 0, seed, bank, decks, board,
+    seq: 0, seed, maxSeeds: LIMITS.includes(opts.maxSeeds) ? opts.maxSeeds : MAX_TOKENS, bank, decks, board,
     spirits: shuffle(Object.keys(SPIRITS), rng).slice(0, n + 1),
     players: players.map((p, i) => ({ name: p.name, bot: !!p.bot, avatar: i, tokens: zero(TOKENS), cards: [], reserved: [], spirits: [] })),
     current: 0, round: 1, phase: 'play', finalRound: false, winners: null,
@@ -213,7 +216,8 @@ function apply(state, seat, a) {
   }
   // after main action
   const total = tokenTotal(p);
-  if (total > MAX_TOKENS) { s.phase = 'discard'; s.discardNeed = total - MAX_TOKENS; return s; }
+  const limit = seedLimit(s);
+  if (total > limit) { s.phase = 'discard'; s.discardNeed = total - limit; return s; }
   checkSpirits(s, p);
   return s;
 }
@@ -236,6 +240,9 @@ function endTurn(s) {
   const p = s.players[s.current];
   if (!s.finalRound && points(p) >= WIN_POINTS) { s.finalRound = true; s.last.triggeredFinal = true; log(s, `${p.name} reached ${WIN_POINTS}★ — final round!`); }
   s.phase = 'play';
+  /* everyone had to pass in a row: nobody can ever move again, so the game ends here */
+  s.passes = s.last.type === 'pass' ? (s.passes || 0) + 1 : 0;
+  if (s.passes >= s.players.length) { s.phase = 'over'; s.winners = winners(s); log(s, 'Nobody can move. Game over'); return; }
   s.current = (s.current + 1) % s.players.length;
   if (s.current === 0) {
     if (s.finalRound) { s.phase = 'over'; s.winners = winners(s); log(s, `Game over`); return; }
@@ -302,7 +309,7 @@ function botAction(s) {
   if (target) {
     const card = CARDS[target.id]; const need = {};
     for (const col of COLORS) need[col] = Math.max(0, (card.cost[col] || 0) - b[col] - p.tokens[col]);
-    if (tokenTotal(p) >= 9 && target.src === 'board' && p.reserved.length < MAX_RESERVE)
+    if (tokenTotal(p) >= seedLimit(s) - 1 && target.src === 'board' && p.reserved.length < MAX_RESERVE)
       return { type: 'reserve', tier: target.tier, slot: target.slot };
     if (req > 0) {
       const needCols = COLORS.filter(c => need[c] > 0 && s.bank[c] > 0).sort((x, y) => need[y] - need[x]);
@@ -328,5 +335,5 @@ function botAction(s) {
 
 const Engine = { COLORS, GOLD, TOKENS, CINFO, CARDS, SPIRITS, ROMAN, TIER_NAMES, WIN_POINTS, MAX_TOKENS, MAX_RESERVE,
   newGame, apply, botAction, bonuses, points, tokenTotal, payment, canAfford, validateTake, requiredDistinct, canReserve,
-  hasAnyMove, standings, mulberry32 };
+  hasAnyMove, seedLimit, LIMITS, standings, mulberry32 };
 if (typeof module !== 'undefined') module.exports = Engine;
