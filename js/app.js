@@ -775,6 +775,9 @@ function netOK() { if (typeof Peer === 'undefined') { toast('Online play needs a
 function cleanupNet() {
   if (app.host?.peer) try { app.host.peer.destroy(); } catch { }
   if (app.client?.peer) try { app.client.peer.destroy(); } catch { }
+  if (app.host?.relay) app.host.relay.stop();
+  if (app.client?.rtry) app.client.rtry.close();
+  if (app.client?.conn?.relay) app.client.conn.close();
   if (app.client) clearTimeout(app.client.retry);
   app.host = null; app.client = null;
   Cast.push();
@@ -788,21 +791,37 @@ function hostStart() {
   if (isLocalHost()) findLanBase().then(b => { app.lanBase = b; if (app.mode === 'host-lobby') renderHostLobby(); });
 }
 function hostOpen() {
-  const h = app.host; const code = h.code || randCode(); // once a room has a code it keeps it
+  const h = app.host; const code = h.code || h.nextCode || (h.nextCode = randCode()); // once a room has a code it keeps it
   const peer = new Peer(PEER_PREFIX + code, { debug: 1 });
   h.peer = peer;
-  peer.on('open', () => { if (app.host !== h) return; h.code = code; h.status = 'ready'; saveParty(); if (!h.started) renderHostLobby(); });
+  hostRelay(code);
+  peer.on('open', () => { if (app.host !== h || h.peer !== peer) return; h.code = code; h.status = 'ready'; saveParty(); if (!h.started) renderHostLobby(); });
   peer.on('error', e => {
     if (app.host !== h) return;
-    if (e.type === 'unavailable-id') { try { peer.destroy(); } catch { } if (h.code) setTimeout(() => { if (app.host === h && h.peer === peer) hostOpen(); }, 3000); else hostOpen(); return; }
-    if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) { toast('Connection trouble — retrying…', 'err'); setTimeout(() => { if (app.host !== h || h.peer !== peer) return; if (peer.destroyed) hostOpen(); else if (peer.disconnected) try { peer.reconnect(); } catch { } }, 2000); }
+    if (e.type === 'unavailable-id') { try { peer.destroy(); } catch { } h.nextCode = null; if (h.code) setTimeout(() => { if (app.host === h && h.peer === peer) hostOpen(); }, 3000); else hostOpen(); return; }
+    if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) { if (!h.relay?.up) toast('Connection trouble — retrying…', 'err'); setTimeout(() => { if (app.host !== h || h.peer !== peer) return; if (peer.destroyed) hostOpen(); else if (peer.disconnected) try { peer.reconnect(); } catch { } }, h.relay?.up ? 15000 : 2000); }
     console.warn('host peer error', e.type, e);
   });
-  peer.on('disconnected', () => { if (app.host === h && !peer.destroyed) setTimeout(() => { try { peer.reconnect(); } catch { } }, 1500); });
-  peer.on('connection', conn => {
-    conn.on('data', m => hostOnMsg(conn, m));
-    conn.on('close', () => hostOnClose(conn));
-    conn.on('error', () => hostOnClose(conn));
+  peer.on('disconnected', () => { if (app.host === h && !peer.destroyed) setTimeout(() => { if (app.host === h && h.peer === peer && !peer.destroyed) try { peer.reconnect(); } catch { } }, h.relay?.up ? 15000 : 1500); });
+  peer.on('connection', conn => { if (app.host === h && h.peer === peer) hostConn(conn); });
+}
+function hostConn(conn) {
+  conn.on('data', m => hostOnMsg(conn, m));
+  conn.on('close', () => hostOnClose(conn));
+  conn.on('error', () => hostOnClose(conn));
+}
+/* The backup connection, for phones that cannot reach this one directly. */
+function hostRelay(code) {
+  const h = app.host;
+  if (h.relay && h.relayCode === code) return;
+  if (h.relay) h.relay.stop();
+  h.relayCode = code;
+  const rl = h.relay = Relay.host(code, {
+    open() { // if the usual service is blocked here, the room still opens
+      setTimeout(() => { if (app.host !== h || h.relay !== rl || h.code) return; h.code = code; h.status = 'ready'; saveParty(); if (!h.started) renderHostLobby(); }, 3500);
+    },
+    taken() { if (app.host !== h || h.relay !== rl || h.code) return; try { h.peer.destroy(); } catch { } h.nextCode = null; hostOpen(); }, // someone else has this code
+    conn(c) { if (app.host === h && h.relay === rl) hostConn(c); else c.close(); },
   });
 }
 function captainSeat(seats) { return seats.findIndex(x => !x.bot); }
@@ -819,8 +838,9 @@ function hostOnMsg(conn, m) {
       h.seats.push({ name, cid, bot: false, connected: true }); seat = h.seats.length - 1;
       Sound.chime(880);
     } else if (!h.started) h.seats[seat].name = name;
-    const old = h.conns.get(cid); if (old && old !== conn) try { old.close(); } catch { }
+    const old = h.conns.get(cid);
     conn.cid = cid; h.conns.set(cid, conn); h.seats[seat].connected = true;
+    if (old && old !== conn) try { old.close(); } catch { } // after the new one is in place, so the seat is kept
     hostRefresh(); return;
   }
   const seat = h.seats.findIndex(x => x.cid === conn.cid); if (seat < 0) return;
@@ -1000,7 +1020,7 @@ function joinGo() {
 }
 function clientStart(code, name) {
   cleanupNet(); resetView(); app.mode = 'phone-lobby'; keepAwake();
-  const c = app.client = { code, name, cid: getCid(), peer: null, conn: null, seats: [], started: false, status: 'connecting', retry: null, tries: 0 };
+  const c = app.client = { code, name, cid: getCid(), peer: null, conn: null, seats: [], started: false, status: 'connecting', retry: null, tries: 0, since: Date.now() };
   renderPhoneLobby();
   clientPeer();
 }
@@ -1010,6 +1030,7 @@ function clientPeer() {
   peer.on('open', () => { if (app.client === c && c.peer === peer) clientConnect(); });
   peer.on('error', e => {
     if (app.client !== c || c.peer !== peer) return;
+    if (c.conn?.open) return; // already connected another way
     if (e.type === 'peer-unavailable') { c.status = 'notfound'; if (!c.started) renderPhoneLobby(); clientRetry(4000); }
     else { console.warn('client peer error', e.type); clientRetry(2500); }
   });
@@ -1018,9 +1039,29 @@ function clientPeer() {
 /* If the room's phone was locked for a while, the link can look open but be dead. Check it and reconnect. */
 setInterval(() => {
   const c = app.client; if (!c || !c.conn?.open || document.hidden) return;
+  if (c.conn.relay) return; // the relay itself reports a lost link
   if (c.pong && Date.now() - c.pong > 13000) { c.pong = 0; const old = c.conn; c.conn = null; try { old.close(); } catch { } c.status = 'reconnecting'; if (c.started) toast('Reconnecting…'); clientConnect(); return; }
   try { c.conn.send({ t: 'ping' }); } catch { }
 }, 4000);
+/* No direct link after a few seconds? Try the backup connection too. Whichever opens first is used. */
+setInterval(() => {
+  const c = app.client; if (!c || document.hidden) return;
+  if (c.conn?.open) { c.since = Date.now(); if (c.rtry) { c.rtry.close(); c.rtry = null; } return; }
+  if (c.rtry || Date.now() - c.since < 4000 || Date.now() < (c.rnext || 0)) return;
+  const L = c.rtry = Relay.guest(c.code, { fail() { if (c.rtry === L) { c.rtry = null; c.rnext = Date.now() + 4000; } } });
+  L.on('open', () => {
+    if (app.client !== c || c.conn?.open) { L.close(); return; }
+    const old = c.conn; c.rtry = null; c.conn = L; try { old?.close(); } catch { }
+    clientUse(L);
+  });
+}, 1000);
+function clientUse(conn) {
+  const c = app.client;
+  conn.on('data', m => { if (app.client === c && c.conn === conn) clientOnMsg(m); });
+  conn.on('close', () => { if (app.client !== c || c.conn !== conn) return; c.status = 'reconnecting'; c.since = Date.now(); if (!c.started) renderPhoneLobby(); else toast('Reconnecting…'); clientRetry(1500); });
+  const go = () => { if (app.client !== c || c.conn !== conn) { conn.close(); return; } clearTimeout(c.retry); c.status = 'connected'; c.tries = 0; c.pong = 0; conn.send({ t: 'join', name: c.name, cid: c.cid }); };
+  if (conn.open) go(); else conn.on('open', go);
+}
 function clientRetry(ms) { const c = app.client; if (!c) return; clearTimeout(c.retry); c.retry = setTimeout(clientConnect, ms); }
 function clientConnect() {
   const c = app.client; if (!c || !c.peer) return;
@@ -1030,9 +1071,7 @@ function clientConnect() {
   if (c.conn?.open) return;
   try { c.conn?.close(); } catch { }
   const conn = c.peer.connect(PEER_PREFIX + c.code, { reliable: true }); c.conn = conn;
-  conn.on('open', () => { if (app.client !== c) return; c.status = 'connected'; c.tries = 0; c.pong = 0; conn.send({ t: 'join', name: c.name, cid: c.cid }); });
-  conn.on('data', m => { if (app.client === c) clientOnMsg(m); });
-  conn.on('close', () => { if (app.client !== c || c.conn !== conn) return; c.status = 'reconnecting'; if (!c.started) renderPhoneLobby(); else toast('Reconnecting…'); clientRetry(1500); });
+  clientUse(conn);
   setTimeout(() => { if (app.client === c && c.conn === conn && !conn.open) { c.tries++; clientConnect(); } }, 12000);
 }
 function clientSend(m) { const c = app.client; if (c?.conn?.open) c.conn.send(m); else { toast('Not connected — reconnecting…', 'err'); app.pending = false; clientConnect(); } }
@@ -1128,9 +1167,12 @@ addEventListener('resize', () => { if (!app.state) return; if (chooseLayout() !=
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   app.wake = null; if (app.mode) keepAwake();
-  const c = app.client; if (c) { if (c.pong) c.pong = Date.now(); if (!c.conn?.open) clientConnect(); }
+  const c = app.client; if (c) { if (c.pong) c.pong = Date.now(); if (c.conn?.relay && c.conn.open) c.conn.poke(); if (!c.conn?.open) clientConnect(); }
+  if (app.host?.relay) app.host.relay.poke();
   const h = app.host; if (h && h.peer && !app.tv) { if (h.peer.destroyed) hostOpen(); else if (h.peer.disconnected) try { h.peer.reconnect(); } catch { } }
 });
+
+addEventListener('online', () => { if (app.host?.relay) app.host.relay.poke(); if (app.client?.conn?.relay && app.client.conn.open) app.client.conn.poke(); });
 
 /* Keep the lobby's link current if the PC moves to another Wi-Fi. */
 setInterval(async () => {
