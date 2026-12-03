@@ -647,3 +647,10 @@ img.art { pointer-events: none; -webkit-touch-callout: none; object-fit: cover; 
 .gfx-tv body { background: radial-gradient(circle at 12% 20%, #24104a, transparent 45%), radial-gradient(circle at 90% 55%, #08303c, transparent 45%), radial-gradient(circle at 45% 100%, #3a0f28, transparent 45%), #05060f; }
 .gfx-tv .glass, .gfx-tv .backdrop, .gfx-tv .btn { box-shadow: none; }
 .gfx-tv .backdrop { background: rgba(4,5,15,.92); }
+/* Seeds: outline and number in the seed's color. Worlds: filled with the color. None yet: the same, faint. */
+.phone1 .mine .n { background: #0a0d1e; border: calc(1.5px*var(--k) + .5px) solid var(--c); color: var(--c); font-weight: 900; }
+.phone1 .mine .n.w { background: var(--c); color: #070a18; }
+.phone1 .mine .n.no { position: relative; background: none; border-color: transparent; color: #8d95ba; }
+.phone1 .mine .n.no::before { content: ''; position: absolute; top: -1px; right: -1px; bottom: -1px; left: -1px; border-radius: 6px; border: 1px solid var(--c); opacity: .4; }
+.phone1 .mine .n.w.no::before { border: 0; background: var(--c); opacity: .17; }
+.phone1 .mine .n.ghost { border-color: transparent; background: none; }
