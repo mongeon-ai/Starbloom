@@ -163,6 +163,35 @@ const Music = (() => {
     return { out, segment };
   }
 
+  /* ---------- recorded playback, for TVs too weak to play it live ---------- */
+  let tape = null, tapeUrl = '', tapeGoal = 0, tapeTimer = 0, tapeFails = 0, tapeWait = 0, tapeLoading = false;
+  function tapeFailed() {
+    clearInterval(tapeTimer); tape = null; tapeGoal = 0; tapeLoading = false;
+    tapeWait = Date.now() + [2000, 10000, 30000][Math.min(tapeFails++, 2)]; // try again later, less and less often
+  }
+  function tapeTo(v) {
+    if (!tape) {
+      if (!v || tapeLoading || Date.now() < tapeWait) return;
+      if (!tapeUrl) { // fetch the whole piece first, so it never stops to load
+        tapeLoading = true;
+        fetch('audio/starbloom.mp3').then(r => r.ok ? r.blob() : Promise.reject(r.status))
+          .then(b => { tapeUrl = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); tapeLoading = false; sync(); }).catch(tapeFailed);
+        return;
+      }
+      const el = tape = new Audio(); el.loop = true; el.volume = 0;
+      el.onerror = () => { if (tape === el) tapeFailed(); };
+      el.onplaying = () => { tapeFails = 0; };
+      el.src = tapeUrl;
+    }
+    if (v && tape.paused) { const p = tape.play(); if (p && p.catch) p.catch(() => {}); } // a blocked start is tried again
+    if (tapeGoal === v) return;
+    tapeGoal = v; clearInterval(tapeTimer);
+    const el = tape, step = (v - el.volume) / 8; let n = 0;
+    tapeTimer = setInterval(() => {
+      if (++n >= 8) { el.volume = v; clearInterval(tapeTimer); if (!v) el.pause(); } else el.volume = Math.max(0, Math.min(1, el.volume + step));
+    }, 120);
+  }
+
   /* ---------- live playback ---------- */
   const NAMES = ['Off', 'Soft', 'Full'], VOL = [0, .28, .62];
   let eng = null, seg = 0, next = 0, joined = false, cut = 0;
@@ -178,7 +207,10 @@ const Music = (() => {
 
   function sync() {
     const c = Sound.ctx; if (!c) return;
-    const lv = hiddenNow() || Cast.audio() ? 0 : saved(); // while casting, the TV page plays it
+    const want = hiddenNow() || Cast.audio() ? 0 : saved(); // while casting, the TV page plays it
+    const onTape = Gfx.tv(); // if the recording cannot play, a TV stays quiet rather than choppy
+    tapeTo(onTape && c.state === 'running' ? VOL[want] : 0);
+    const lv = onTape ? 0 : want;
     if (!lv) {
       if (eng && joined && !cut) {
         fade(0, hiddenNow() ? .15 : .5);
@@ -203,7 +235,7 @@ const Music = (() => {
 
   /* Browsers stay silent until the first tap. If that tap is the music button, start the music instead of switching it off. */
   let wasOn = false;
-  document.addEventListener('click', () => { wasOn = joined && !cut && Sound.ctx.state === 'running'; }, true);
+  document.addEventListener('click', () => { wasOn = Sound.ctx && Sound.ctx.state === 'running' && ((joined && !cut) || (Gfx.tv() && (tape ? !tape.paused && !!tapeGoal : tapeFails > 0))); }, true);
   function toggle() {
     if (level() && !wasOn && !Cast.audio()) return sync();
     set(level() ? 0 : store.get(key() + '-last', 2) === 1 ? 1 : 2);

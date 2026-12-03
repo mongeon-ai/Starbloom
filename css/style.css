@@ -642,3 +642,8 @@ img.art { pointer-events: none; -webkit-touch-callout: none; object-fit: cover; 
 .rc.back { justify-content: center; background: #1b2040; } .rc.back b { font: 700 calc(18px*var(--k))/1 Inter; color: #c7cdea; }
 @media (max-width: 359px) { .phone1 .act .btn { padding: 0 9px; font-size: 13px; } .phone1 .why { font-size: 10.5px; padding: 0 3px; } .phone1 .chip { padding: 5px 0; } }
 .ui-compact .toast { font-size: 13px; }
+
+/* ---------- TV browsers: still pictures only ---------- */
+.gfx-tv body { background: radial-gradient(circle at 12% 20%, #24104a, transparent 45%), radial-gradient(circle at 90% 55%, #08303c, transparent 45%), radial-gradient(circle at 45% 100%, #3a0f28, transparent 45%), #05060f; }
+.gfx-tv .glass, .gfx-tv .backdrop, .gfx-tv .btn { box-shadow: none; }
+.gfx-tv .backdrop { background: rgba(4,5,15,.92); }

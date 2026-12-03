@@ -69,33 +69,43 @@ const Gfx = {
     const m = /(?:iPhone )?OS (\d+)_/.exec(navigator.userAgent);
     return (m && +m[1] < 16) || (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 3;
   },
+  /* The web browser built into a TV is far weaker than a phone, so it gets still pictures and recorded music. */
+  tvBrowser: /smart-?tv|smarttv|tizen|web0s|webos|netcast|vidaa|hisense|hbbtv|bravia|viera|aquos|philipstv|googletv|android ?tv|\baft[a-z0-9]{1,5}\b|crkey|roku/i.test(navigator.userAgent),
+  slowTV: store.get('starbloom-slow-tv', false), // a big screen that failed the speed check
+  tv() { return !Cast.isTV && (this.tvBrowser || (this.slowTV && Math.min(screen.width, screen.height) >= 600)); },
   /* Smooth: keeps the moves and celebrations but nothing that moves all the time, so the picture is cheap to send to a TV. */
   smooth() { return this.pref === 'smooth' || (this.pref === 'auto' && /^host/.test(app.mode || '')) || Cast.isTV; },
-  fast() { return Cast.on() || this.pref === 'fast' || (this.pref === "auto" && Math.min(screen.width, screen.height) < 600 && (this.slow || this.oldPhone())); },
+  fast() { return Cast.on() || this.pref === 'fast' || (this.pref === 'auto' && this.tv()) || (this.pref === "auto" && Math.min(screen.width, screen.height) < 600 && (this.slow || this.oldPhone())); },
   apply() {
     const c = document.documentElement.classList;
     c.toggle('gfx-fast', this.fast());
+    c.toggle('gfx-tv', this.tv() && this.fast() && !Cast.on());
     c.toggle('gfx-smooth', this.smooth() && !this.fast());
     c.toggle('ui-compact', !!app.mode && app.layout === 'compact');
   },
   cycle() {
     this.pref = { auto: 'smooth', smooth: 'fast', fast: 'high', high: 'auto' }[this.pref] || 'auto'; store.set('starbloom-gfx', this.pref);
-    if (this.pref === 'auto') { this.slow = false; this.checked = false; store.del('starbloom-slow'); }
+    if (this.pref === 'auto') { this.slow = this.slowTV = false; this.checked = false; store.del('starbloom-slow'); store.del('starbloom-slow-tv'); }
     this.apply();
   },
   label() { return { auto: 'Auto' + (this.fast() ? ' (fast)' : this.smooth() ? ' (smooth)' : ''), smooth: 'Smooth (best for casting)', fast: 'Fast', high: 'High' }[this.pref]; },
   /* A few seconds into a phone game, count frames. If it is choppy, switch to fast. */
   check() {
-    if (this.checked || this.pref !== 'auto' || this.fast() || app.layout !== 'compact') return;
+    if (this.checked || this.pref !== 'auto' || this.fast() || Cast.isTV || Cast.on()) return;
     this.checked = true;
     setTimeout(() => {
       if (document.hidden) { this.checked = false; return; }
-      let n = 0; const t0 = performance.now();
+      let n = 0, moved = false; const t0 = performance.now();
+      const away = () => { moved = true; document.removeEventListener('visibilitychange', away); };
+      document.addEventListener('visibilitychange', away);
       const tick = t => {
         if (document.hidden) { this.checked = false; return; }
         n++;
         if (t - t0 < 2000) { requestAnimationFrame(tick); return; }
-        if (n / ((t - t0) / 1000) < 42 && this.pref === 'auto') { this.slow = true; store.set('starbloom-slow', true); this.apply(); if (app.state) renderGame(); }
+        if (t - t0 > 4000 || moved) { this.checked = false; return; } // the page was hidden meanwhile: no verdict
+        const big = app.layout === 'stage' && Math.min(screen.width, screen.height) >= 600;
+        if (Cast.on() || this.pref !== 'auto') return;
+        if (n / ((t - t0) / 1000) < (big ? 25 : 42)) { if (big) { this.slowTV = true; store.set('starbloom-slow-tv', true); } else { this.slow = true; store.set('starbloom-slow', true); } this.apply(); if (app.state) renderGame(); }
       };
       requestAnimationFrame(tick);
     }, 3500);
@@ -219,9 +229,10 @@ async function keepAwake() {
 /* Components                                                                */
 /* ======================================================================= */
 const compact = () => app.layout === 'compact';
-const picCard = card => compact() ? Art.img('c-' + card.id, () => Art.cardArt(card), 360, 504) : Art.cardArt(card);
-const picDeck = t => compact() ? Art.img('d-' + t, () => Art.deckArt(t), 300, 420) : Art.deckArt(t);
-const picSpirit = sp => compact() ? Art.img('s-' + sp.id, () => Art.spiritArt(sp), 300, 300) : Art.spiritArt(sp);
+const rasterArt = () => compact() || (Gfx.tv() && Gfx.fast()); // one ready-made picture instead of hundreds of live shapes
+const picCard = card => rasterArt() ? Art.img('c-' + card.id, () => Art.cardArt(card), 360, 504) : Art.cardArt(card);
+const picDeck = t => rasterArt() ? Art.img('d-' + t, () => Art.deckArt(t), 300, 420) : Art.deckArt(t);
+const picSpirit = sp => rasterArt() ? Art.img('s-' + sp.id, () => Art.spiritArt(sp), 300, 300) : Art.spiritArt(sp);
 function tokenHTML(c, n, cls = '') {
   let sh = '';
   if (n != null && n > 0) { const L = []; for (let k = 1; k <= Math.min(n, 7); k++) L.push(`0 ${(k * .2).toFixed(2)}em 0 ${k % 2 ? CINFO[c].dark : '#05060f'}`); sh = L.join(',') + ','; }
@@ -473,6 +484,7 @@ function renderStage() {
     <div id="fx"></div>
   </div></div>`);
   fitStage();
+  Gfx.check();
 }
 function fitStage() {
   const st = $('#stage'); if (!st) return;
