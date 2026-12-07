@@ -152,6 +152,8 @@ function apply(state, seat, a) {
   if (seat !== s.current) fail("It's not your turn");
   const p = s.players[seat];
   const last = s.last = { seat, type: a.type, seq: ++s.seq };
+  /* the last few moves, so every phone can show what the others did */
+  last.round = s.round; s.moves = s.moves || []; s.moves.push(last); if (s.moves.length > 16) s.moves.shift();
 
   if (s.phase === 'discard') {
     if (a.type !== 'discard') fail('Return seeds first');

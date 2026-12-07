@@ -182,7 +182,7 @@ function banner(title, sub = '') {
 function openModal(html, info = {}) {
   const was = app.modal, cur = $('#overlay .backdrop > .modal'); app.modal = info;
   /* same pop-up, new numbers: update it in place so it does not blink or lose its scroll */
-  if (cur && was && ((info.kind === 'garden' && was.kind === 'garden' && was.i === info.i) || (info.kind === 'spiritInfo' && was.kind === 'spiritInfo' && was.id === info.id))) {
+  if (cur && was && ((info.kind === 'garden' && was.kind === 'garden' && was.i === info.i) || (info.kind === 'spiritInfo' && was.kind === 'spiritInfo' && was.id === info.id) || (info.kind === 'moves' && was.kind === 'moves'))) {
     const t = document.createElement('template'); t.innerHTML = html.trim(); morph(cur, t.content.firstElementChild); return;
   }
   $('#overlay').innerHTML = `<div class="backdrop" data-act="backdrop">${html}</div>`;
@@ -410,7 +410,7 @@ function resumeLocal() {
   Cast.stop();
   app.mode = 'local'; resetView(); keepAwake(); setState(s);
 }
-function resetView() { app.state = null; app.lastSeat = null; app.prevBoard = null; app.sel = []; app.turnKey = null; app.overShown = false; app.pending = false; closeModal(); }
+function resetView() { clearTimeout(app.spotT); clearTimeout(app.spotT2); app.spotUntil = 0; if (typeof Phone !== "undefined") Phone.hideSpot(true); app.state = null; app.lastSeat = null; app.prevBoard = null; app.sel = []; app.turnKey = null; app.overShown = false; app.pending = false; closeModal(); }
 
 function rulesHTML() {
   const cur = app.state ? Engine.seedLimit(app.state) : app.host ? app.host.limit : app.client && app.client.limit !== undefined ? app.client.limit : savedLimit();
@@ -514,11 +514,14 @@ function setState(ns) {
   const changed = !prev || !prev.last || !ns.last || prev.last.seq !== ns.last.seq;
   app.state = ns;
   if (app.sel.length && (Engine.validateTake(ns, app.sel) && app.sel.some(c => ns.bank[c] < app.sel.filter(x => x === c).length) || !isMyTurn() || ns.phase !== 'play')) app.sel = [];
-  if (changed && app.modal && !['rules', 'menu', 'garden', 'spiritInfo'].includes(app.modal.kind)) closeModal();
+  if (changed && app.modal && !['rules', 'menu', 'garden', 'spiritInfo', 'moves'].includes(app.modal.kind)) closeModal();
   renderGame();
-  if (app.modal?.kind === 'garden') Phone.openGarden(app.modal.i); else if (app.modal?.kind === 'spiritInfo') Phone.openSpiritInfo(app.modal.id);
+  if (app.modal?.kind === 'garden') Phone.openGarden(app.modal.i); else if (app.modal?.kind === 'spiritInfo') Phone.openSpiritInfo(app.modal.id); else if (app.modal?.kind === 'moves') Phone.openMoves();
+  /* on a player's own phone, another player's move pops up as a card for a moment */
+  app.spotted = !!(prev && ns.last && changed && Phone.watch() && ns.last.seat !== app.seat && ns.phase !== 'over' && !Cast.on());
+  if (app.spotted) app.spotUntil = Phone.spot(ns, 600);
   if (prev && ns.last && changed) { if (snap) animateLast(ns, snap); soundFor(ns); }
-  if (changed && ns.last && ns.log.length && ns.phase !== 'over' && !Cast.on()) toast(esc(ns.log[ns.log.length - 1]));
+  if (changed && ns.last && ns.log.length && ns.phase !== 'over' && !Cast.on() && !app.spotted) toast(esc(ns.log[ns.log.length - 1]));
   if (app.mode === 'local') { if (ns.phase === 'over') store.del('starbloom-local'); else store.set('starbloom-local', ns); }
   if (hosting()) { hostBroadcast(); saveParty(); }
   announceTurn(ns, !!prev);
@@ -532,18 +535,18 @@ function soundFor(s) {
   else if (L.type === 'reserve') Sound.reserve();
   else if (L.type === 'discard') Sound.tick();
   if (L.spirit) setTimeout(() => Sound.spirit(), 550);
-  if (L.triggeredFinal) setTimeout(() => { Sound.final(); banner('Final round!', `${esc(s.players[L.seat].name)} reached 15 ★`); }, 900);
+  if (L.triggeredFinal) setTimeout(() => { Sound.final(); if (!app.spotted) banner('Final round!', `${esc(s.players[L.seat].name)} reached 15 ★`); }, 900);
 }
 function announceTurn(s, hadPrev) {
   if (s.phase === 'over') return;
   const key = s.current + ':' + s.round;
   if (key === app.turnKey) return; app.turnKey = key;
   const p = s.players[s.current];
-  const delay = hadPrev ? 950 : 600;
+  const delay = hadPrev ? Math.max(950, (app.spotUntil || 0) - Date.now() + 100) : 600; // "Your turn!" waits for the move card
   setTimeout(() => {
     if (app.state !== s && app.state?.current !== s.current) return;
     if (app.mode === 'phone') {
-      if (s.current === app.seat) { banner('Your turn!'); navigator.vibrate?.([70, 50, 70]); Sound.turn(); }
+      if (s.current === app.seat && !app.pending) { banner('Your turn!'); navigator.vibrate?.([70, 50, 70]); Sound.turn(); }
     } else if (!p.bot || app.mode === 'host') {
       if (!Cast.on()) banner(`${esc(p.name)}`, p.bot ? 'bot is playing' : 'your turn'); Sound.turn();
     }
@@ -587,7 +590,7 @@ function fly(html, fromSnap, toRect, delay = 0, o = {}) {
   const el = document.createElement('div'); el.className = 'flyer';
   el.style.cssText = `left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px;font-size:${o.fs || fromSnap.fs}`;
   el.innerHTML = html;
-  el.querySelectorAll('.deal,.afford').forEach(n => n.classList.remove('deal', 'afford'));
+  el.querySelectorAll('.deal,.afford,.fp').forEach(n => n.classList.remove('deal', 'afford', 'fp')); el.querySelectorAll('.fpc').forEach(n => n.remove());
   fx.appendChild(el);
   const dx = b.x + b.w / 2 - (a.x + a.w / 2), dy = b.y + b.h / 2 - (a.y + a.h / 2);
   const end = Math.max(.18, Math.min(1, b.w / a.w, b.h / a.h));
@@ -747,6 +750,7 @@ function openMenu() {
   items.push(`<button class="btn" data-act="gfx">Graphics: ${Gfx.label()}</button>`);
   if (fsSupported()) items.push(`<button class="btn" data-act="fullscreen">${isFs() ? 'Exit full screen' : 'Full screen'}</button>`);
   if (app.mode === 'local') items.push(`<button class="btn" data-act="again">Restart with same players</button>`);
+  if (app.mode === 'phone' && app.state) items.push(`<button class="btn" data-act="moves">Recent moves</button>`);
   if (hosting()) items.push(`<button class="btn" data-act="toLobby">End game · back to lobby</button>`);
   items.push(`<button class="btn danger" data-act="quit">${app.mode === 'phone' && !party() ? 'Leave game' : 'Quit to main menu'}</button>`);
   openModal(`<div class="modal menu-modal"><button class="x" data-act="closeModal">✕</button><h2>Menu</h2>${app.mode === 'local' ? '<p class="note">Your game is saved automatically.</p>' : ''}<div class="mlist">${items.join('')}</div></div>`, { kind: 'menu' });
@@ -1139,7 +1143,7 @@ const ACT = {
   music: () => Music.toggle(),
   musicLevel() { Music.cycle(); openMenu(); },
   menu: openMenu,
-  garden(el) { Phone.openGarden(+el.dataset.i); }, spiritInfo(el) { Phone.openSpiritInfo(el.dataset.id); },
+  garden(el) { Phone.openGarden(+el.dataset.i); }, moves() { Phone.openMoves(); }, spiritInfo(el) { Phone.openSpiritInfo(el.dataset.id); },
   fullscreen: toggleFullscreen,
   gfx() { Gfx.cycle(); if (app.state) renderGame(); openMenu(); },
   quit() { if (app.mode === 'local' || confirm(app.mode === 'phone' && !party() ? 'Leave this game?' : 'End the game for everyone?')) showTitle(); },
