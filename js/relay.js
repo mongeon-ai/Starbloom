@@ -6,7 +6,7 @@
    ========================================================================= */
 const Relay = (() => {
   const HOME = 'https://studiomoribond.com/Starbloom/relay.php';
-  const url = /(^|\.)studiomoribond\.com$/.test(location.hostname) ? 'relay.php' : HOME;
+  const url = /(^|\.)studiomoribond\.com$/.test(location.hostname) ? '/Starbloom/relay.php' : HOME;
   const rid = () => Array.from({ length: 22 }, () => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('');
   let mem = null;
   function key() {
