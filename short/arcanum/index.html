@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcanum</title>
+<script>
+  // studiomoribond.com/arcanum/ opens Starbloom in the Arcanum theme; a ?join=CODE link keeps its code.
+  var q = new URLSearchParams(location.search); q.set('theme', 'arcanum');
+  location.replace('/starbloom/?' + q.toString() + location.hash);
+</script>
+<meta http-equiv="refresh" content="0; url=/starbloom/?theme=arcanum">
+</head>
+<body style="background:#05060f;color:#eef0ff;font:16px system-ui;text-align:center;padding-top:40vh">
+<a href="/starbloom/?theme=arcanum" style="color:#f6d47a">Open Arcanum</a>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* =========================================================================
+   STARBLOOM — theme skins. html[data-theme=...] is set by js/themes.js.
+   The original look needs nothing here.
+   ========================================================================= */
+
+/* ---------- theme picker ---------- */
+.row-ghost { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.themes-modal { width: min(1000px, 100%); }
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1em; margin-top: 1em; }
+.theme-tile { display: flex; flex-direction: column; text-align: left; padding: 0; border-radius: 18px; overflow: hidden; cursor: pointer;
+  background: rgba(0,0,0,.35); border: 2px solid var(--line); transition: transform .2s, border-color .2s; }
+@media (hover: hover) { .theme-tile:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.4); } }
+.theme-tile.on { border-color: var(--gold); box-shadow: 0 0 24px rgba(246,212,122,.35); }
+.theme-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; display: block; background: #111; }
+.theme-tile span { padding: .8em 1em 1em; display: flex; flex-direction: column; gap: .25em; }
+.theme-tile b { font-size: 1.35em; }
+.theme-tile small { color: var(--muted); font-size: .8em; letter-spacing: .08em; text-transform: uppercase; }
+.theme-tile em { font-style: normal; font-size: .85em; color: #d6dbf5; line-height: 1.35; }
+.theme-tile[data-theme-tile=starbloom] b { font-family: 'Cinzel Decorative', serif; }
+.theme-tile[data-theme-tile=arcanum] b { font-family: 'UnifrakturMaguntia', serif; color: #e9c46a; }
+.theme-tile[data-theme-tile=tengriheim] b { font-family: 'Metamorphous', serif; color: #cfe6ff; }
+.theme-tile[data-theme-tile=hyperbloom] b { font-family: 'Shrikhand', serif; color: #ff5fa2; }
+
+/* ---------- shared by painted themes ---------- */
+html[data-theme]:not([data-theme=starbloom]) body { background-size: cover; background-position: center; background-attachment: fixed; }
+html[data-theme]:not([data-theme=starbloom]) .aurora { display: none; }
+html[data-theme]:not([data-theme=starbloom]) .card .art, html[data-theme]:not([data-theme=starbloom]) .deck .art,
+html[data-theme]:not([data-theme=starbloom]) .spirit .art, html[data-theme]:not([data-theme=starbloom]) .rback .art { object-fit: cover; }
+/* painted seeds are whole tokens: show the picture, not the drawn ring */
+html[data-theme]:not([data-theme=starbloom]) .token { background: none; }
+html[data-theme]:not([data-theme=starbloom]) .token::before, html[data-theme]:not([data-theme=starbloom]) .token::after { display: none; }
+html[data-theme]:not([data-theme=starbloom]) .token .gem { width: 100%; height: 100%; filter: drop-shadow(0 .25em .35em rgba(0,0,0,.6)); }
+html[data-theme]:not([data-theme=starbloom]) .tok .gem { width: 92%; height: 92%; }
+html[data-theme]:not([data-theme=starbloom]) .band { background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,.15)); backdrop-filter: none; border-bottom: 0; }
+html[data-theme]:not([data-theme=starbloom]) .deck .roman { text-shadow: 0 0 .3em #000, 0 0 .6em var(--tc); }
+
+/* ---------- Arcanum: occult lodge ---------- */
+html[data-theme=arcanum] { --bg: #0b0606; --ink: #f3e8d2; --muted: #b8a47e; --gold: #e9c46a; --gold2: #a8741e; --glass: rgba(30, 12, 12, .62); --line: rgba(233, 196, 106, .22); }
+html[data-theme=arcanum] body { background-color: #0b0606; background-image: url(../skins/arcanum/bg.webp); }
+html[data-theme=arcanum] .glass, html[data-theme=arcanum] .modal { background: linear-gradient(160deg, rgba(48, 16, 16, .92), rgba(12, 6, 6, .95)); border-color: rgba(233, 196, 106, .35); }
+html[data-theme=arcanum] .panel { background: linear-gradient(135deg, rgba(42, 14, 14, .82), rgba(10, 5, 5, .88)); }
+html[data-theme=arcanum] .logo, html[data-theme=arcanum] .brand, html[data-theme=arcanum] .go-title, html[data-theme=arcanum] .b-title {
+  background-image: linear-gradient(100deg, #fff1c4 0%, #e9c46a 25%, #8a5a12 45%, #f7dc8c 60%, #b07a1e 80%, #fff1c4 100%); }
+html[data-theme=arcanum] .logo { filter: drop-shadow(0 0 22px rgba(200, 50, 42, .45)); letter-spacing: .01em; }
+html[data-theme=arcanum] .card.t1::after, html[data-theme=arcanum] .deck.t1::after, html[data-theme=arcanum] .rback.t1::after { background: linear-gradient(150deg, #d9c7a0, #6b5530 35%, #c9a95e 60%, #4a3a1e); }
+html[data-theme=arcanum] .card.t2::after, html[data-theme=arcanum] .deck.t2::after, html[data-theme=arcanum] .rback.t2::after, html[data-theme=arcanum] .spirit::after { background: linear-gradient(150deg, #fff1c4, #b07a1e 30%, #f7dc8c 55%, #7a4a06 80%, #fff1c4); }
+html[data-theme=arcanum] .card.t3::after, html[data-theme=arcanum] .deck.t3::after, html[data-theme=arcanum] .rback.t3::after { background: conic-gradient(from var(--ang), #fff1c4, #c8322a, #e9c46a, #7a1010, #fff1c4); }
+html[data-theme=arcanum] .btn.gold, html[data-theme=arcanum] .seg button.on { background: linear-gradient(180deg, #f7dc8c, #c8962e 55%, #7a4a06); color: #2a1004; }
+
+/* ---------- Tengriheim: steppe and north ---------- */
+html[data-theme=tengriheim] { --bg: #050b16; --ink: #eef4ff; --muted: #a7b8d4; --gold: #f2c25a; --gold2: #b07a1e; --glass: rgba(10, 22, 40, .62); --line: rgba(180, 215, 255, .18); }
+html[data-theme=tengriheim] body { background-color: #050b16; background-image: url(../skins/tengriheim/bg.webp); }
+html[data-theme=tengriheim] .glass, html[data-theme=tengriheim] .modal { background: linear-gradient(160deg, rgba(18, 36, 62, .92), rgba(6, 12, 22, .95)); }
+html[data-theme=tengriheim] .panel { background: linear-gradient(135deg, rgba(16, 32, 56, .82), rgba(6, 12, 22, .88)); }
+html[data-theme=tengriheim] .logo, html[data-theme=tengriheim] .brand, html[data-theme=tengriheim] .go-title, html[data-theme=tengriheim] .b-title {
+  background-image: linear-gradient(100deg, #ffffff 0%, #cfe6ff 20%, #f2c25a 40%, #ffffff 55%, #22b58a 72%, #cfe6ff 88%, #ffffff 100%); }
+html[data-theme=tengriheim] .logo { filter: drop-shadow(0 0 24px rgba(120, 200, 255, .4)); }
+html[data-theme=tengriheim] .card.t1::after, html[data-theme=tengriheim] .deck.t1::after, html[data-theme=tengriheim] .rback.t1::after { background: linear-gradient(150deg, #d6dee9, #59647a 30%, #aab6c8 55%, #3a4354 80%, #d6dee9); }
+html[data-theme=tengriheim] .card.t2::after, html[data-theme=tengriheim] .deck.t2::after, html[data-theme=tengriheim] .rback.t2::after, html[data-theme=tengriheim] .spirit::after { background: linear-gradient(150deg, #ffe1b0, #9a5a1e 30%, #e8b06a 55%, #6a3a10 80%, #ffe1b0); }
+html[data-theme=tengriheim] .card.t3::after, html[data-theme=tengriheim] .deck.t3::after, html[data-theme=tengriheim] .rback.t3::after { background: conic-gradient(from var(--ang), #f2c25a, #22b58a, #3d8fe0, #ffffff, #d8452b, #f2c25a); }
+
+/* ---------- Hyperbloom: beyond the veil ---------- */
+html[data-theme=hyperbloom] { --bg: #07020f; --ink: #fff6ff; --muted: #c9b2e8; --gold: #ffd23a; --gold2: #ff7a1a; --glass: rgba(24, 6, 44, .6); --line: rgba(255, 120, 255, .22); }
+html[data-theme=hyperbloom] body { background-color: #07020f; background-image: url(../skins/hyperbloom/bg.webp); }
+html[data-theme=hyperbloom] .glass, html[data-theme=hyperbloom] .modal { background: linear-gradient(160deg, rgba(40, 8, 70, .9), rgba(8, 2, 18, .94)); border-color: rgba(255, 120, 255, .35); }
+html[data-theme=hyperbloom] .panel { background: linear-gradient(135deg, rgba(36, 8, 64, .8), rgba(8, 2, 18, .88)); }
+html[data-theme=hyperbloom] .panel.active { border-color: #19c8ff; box-shadow: 0 0 0 2px rgba(25, 200, 255, .45), 0 0 40px rgba(255, 61, 110, .3); }
+html[data-theme=hyperbloom] .logo, html[data-theme=hyperbloom] .brand, html[data-theme=hyperbloom] .go-title, html[data-theme=hyperbloom] .b-title {
+  background-image: linear-gradient(100deg, #ff3d6e, #ffd23a 16%, #7dff3a 33%, #19c8ff 50%, #b14dff 66%, #ff3d6e 83%, #ffd23a); }
+html[data-theme=hyperbloom] .logo { filter: drop-shadow(0 0 26px rgba(255, 61, 200, .55)); animation-duration: 3.5s; }
+html[data-theme=hyperbloom] .card::after, html[data-theme=hyperbloom] .deck::after, html[data-theme=hyperbloom] .rback::after, html[data-theme=hyperbloom] .spirit::after {
+  background: conic-gradient(from var(--ang), #ff3d6e, #ffd23a, #7dff3a, #19c8ff, #b14dff, #ff3d6e); animation: spinang 6s linear infinite; animation-delay: var(--sync, 0s); }
+html[data-theme=hyperbloom] .card.t3::after, html[data-theme=hyperbloom] .deck.t3::after, html[data-theme=hyperbloom] .rback.t3::after { padding: .26em; animation-duration: 2.5s; }
+html[data-theme=hyperbloom] #bg { animation: hue 24s linear infinite; }
+@keyframes hue { to { filter: hue-rotate(360deg); } }
+html[data-theme=hyperbloom] .btn.gold, html[data-theme=hyperbloom] .seg button.on { background: linear-gradient(90deg, #ff3d6e, #ffd23a, #7dff3a); color: #1a0420; border-color: #fff; }
+
+/* phones and slow devices keep it still */
+.ui-compact[data-theme=hyperbloom] #bg, .gfx-smooth[data-theme=hyperbloom] #bg { animation: none; }
+.ui-compact[data-theme=hyperbloom] .card::after, .ui-compact[data-theme=hyperbloom] .deck::after, .ui-compact[data-theme=hyperbloom] .rback::after, .ui-compact[data-theme=hyperbloom] .spirit::after { animation: none; }
+
+/* deck counts sit on a dark pill: painted deck backs are busy */
+html[data-theme]:not([data-theme=starbloom]) .deck .dcount { left: 50%; right: auto; transform: translateX(-50%); padding: .1em .6em; border-radius: 1em;
+  background: rgba(0, 0, 0, .72); color: #fff; }

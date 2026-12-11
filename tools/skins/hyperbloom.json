@@ -1,0 +1,564 @@
+{
+ "theme": "hyperbloom",
+ "model": "gpt_image_2_6",
+ "items": [
+  {
+   "key": "card-nova-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Sunspot Shroom\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Ember Cap\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Liberty Cap\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Flare Toadstool\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Glowing Gill\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Fire Spore\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Red Fly Agaric\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Lava Puffball\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Shroom Cathedral\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Mycelium Heart\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Ember Eye Tree\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Fractal Flame Oak\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Phoenix Lotus\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Solar Spore Tower\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Heart of the Sun\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"The Supernova Mind\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Phoenix Mandala\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Crimson Hyperspace\". Dominant accent colour: hot red and magenta. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Dewdrop Eye\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark, NO characters or creatures. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a cluster of glowing blue-capped psilocybin mushrooms with bruised indigo stems on a little floating island, fractal tendrils and cyan spores drifting. Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker. Centered subject.",
+   "note": "repainted 2026-12-11: first take looked like the Yellow Submarine Blue Meanie"
+  },
+  {
+   "key": "card-comet-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Ice Spiral Sprout\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Wavecap\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Tear of Glass\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Azure Puffball\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Ripple Bud\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Ocean Spore\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Lucent Eye Orchard\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Rainbow Cedar\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Thousand-Eye Willow\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Tidal Lotus\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Liquid Light Tree\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Cyan Cascade\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Sapphire Giant\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"The Ocean That Watches\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Eye of Everything\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Liquid Sky Planet\". Dominant accent colour: electric cyan. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Twinfern Bed\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Vine Sprout\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Acid Moss\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Neon Fiddlehead\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Chacruna Leaf\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Glow Clover\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Lime Spiral\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Jungle Bud\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Ayahuasca Arch\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Serpent Vine Tree\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Emerald Fractal Grove\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Jungle Mandala\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Green Eye Canopy\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Vine of Souls\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Emerald Planet\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"The Infinite Lotus Planet\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Jungle of Mirrors\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"The Green Singularity\". Dominant accent colour: acid green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Pale Psilocap\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Crystal Sprout\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Quartz Mushroom\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Prism Pod\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Clear Light Bud\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Opal Spore\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Diamond Dew\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Ghost Cap\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Silver Birch of Eyes\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Crystal Lattice Tree\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Prism Grove\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"White Lotus Tower\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Moon Fractal\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Halo Tree\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Jungle Moon\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"The Diamond Mind\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Clear Light Sphere\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Crown of Prisms\". Dominant accent colour: pearl white and prismatic crystal. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Wobble Cap\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Spiral Sprout\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Violet Wavecap\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Ultraviolet Bud\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Vortex Seed\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Purple Haze Pod\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Hypno Fern\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: glowing mushrooms, fractal sprouts or small psychedelic plants on a little floating island. Subject: \"Dream Spore\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Velvet Cedar\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Spiral Eye Tree\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Kaleido Grove\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Vortex Lotus\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"Ultraviolet Willow\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a fractal tree or towering plant with many eyes, lotus blossoms and sacred geometry, hyperspace behind. Subject: \"The Waiting Room\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"The Chrysanthemum\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Hyperspace Tunnel\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"The Dome\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: visionary psychedelic art, blacklight day-glo neon on deep black, fine sacred-geometry linework, fractal detail, glowing. Scene: a kaleidoscopic mandala planet or cosmic vision, a vast third eye, DMT hyperspace tunnel and chrysanthemum patterns. Subject: \"Infinite Fractal Mind\". Dominant accent colour: ultraviolet purple. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "spirit-s0",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: visionary psychedelic DMT art, neon blacklight colours on deep black, sacred geometry, hyper-detailed. Subject: THE JESTER: the grinning cosmic jester entity of DMT hyperspace, harlequin diamonds and bells, shifting geometric body, beckoning welcome gesture. Dominant colour: hot red and magenta. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s1",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: visionary psychedelic DMT art, neon blacklight colours on deep black, sacred geometry, hyper-detailed. Subject: THE MACHINE ELVES: a crowd of small self-transforming jeweled machine elves, made of shifting geometric gems, offering glowing objects, chattering joyfully. Dominant colour: electric cyan. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s2",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: visionary psychedelic DMT art, neon blacklight colours on deep black, sacred geometry, hyper-detailed. Subject: THE MANTIS: a tall insectoid mantis being in a surgical lab of light, calm huge eyes, delicate instruments, operating on a glowing aura. Dominant colour: acid green. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s3",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: visionary psychedelic DMT art, neon blacklight colours on deep black, sacred geometry, hyper-detailed. Subject: THE OPHANIM: a biblically accurate angel: interlocking golden wheels within wheels, covered in countless open eyes, blazing with fire. Dominant colour: pearl white and prismatic crystal. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s4",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: visionary psychedelic DMT art, neon blacklight colours on deep black, sacred geometry, hyper-detailed. Subject: THE SERAPH: a biblically accurate seraph with six wings covering its face and feet, eyes on every feather, surrounded by fire, \"be not afraid\". Dominant colour: ultraviolet purple. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s5",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: visionary psychedelic DMT art, neon blacklight colours on deep black, sacred geometry, hyper-detailed. Subject: THE BLUE LADY: a serene blue-skinned feminine entity, made of light and geometry, arms open in welcome. Dominant colour: hot red and magenta. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s6",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: visionary psychedelic DMT art, neon blacklight colours on deep black, sacred geometry, hyper-detailed. Subject: THE COSMIC SERPENT: a vast luminous serpent spiralling through hyperspace, scales of sacred geometry, double-helix body. Dominant colour: electric cyan. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s7",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: visionary psychedelic DMT art, neon blacklight colours on deep black, sacred geometry, hyper-detailed. Subject: THE GATEKEEPER: a monumental geometric entity guarding a glowing doorway, many arms holding keys of light. Dominant colour: acid green. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s8",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: visionary psychedelic DMT art, neon blacklight colours on deep black, sacred geometry, hyper-detailed. Subject: THE TENTACLED ONES: benevolent many-tentacled octopus-like beings of light, tentacles curling into fractal spirals. Dominant colour: pearl white and prismatic crystal. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s9",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: visionary psychedelic DMT art, neon blacklight colours on deep black, sacred geometry, hyper-detailed. Subject: MOTHER AYA: grandmother ayahuasca, a wise woman made of jungle vines and serpents, glowing green, cradling the cosmos. Dominant colour: ultraviolet purple. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "deck-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Psychedelic card back, perfectly symmetric mandala, neon on black, central mushroom, cyan and blue tones, holographic shimmer. NO text, NO numbers, NO letters, full-bleed, game-ready."
+  },
+  {
+   "key": "deck-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Psychedelic card back, perfectly symmetric mandala, neon on black, central all-seeing eye lotus, acid green and gold tones, holographic shimmer. NO text, NO numbers, NO letters, full-bleed, game-ready."
+  },
+  {
+   "key": "deck-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Psychedelic card back, perfectly symmetric mandala, neon on black, central cosmic chrysanthemum, magenta and violet tones, holographic shimmer. NO text, NO numbers, NO letters, full-bleed, game-ready."
+  },
+  {
+   "key": "token-nova",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round iridescent token with a glowing red-magenta mushroom mandala. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-comet",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round iridescent token with a glowing cyan eye mandala. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-aurora",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round iridescent token with a glowing acid-green vine spiral mandala. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-lunar",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round iridescent token with a clear prismatic crystal mandala. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-nebula",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round iridescent token with a glowing ultraviolet hypnotic spiral. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-star",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round rainbow sun token, radiant, every colour. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "bg",
+   "aspect_ratio": "16:9",
+   "resolution": "2k",
+   "prompt": "Wide dark atmospheric background for a game UI: a soft swirling psychedelic fractal tunnel in deep purples with faint neon colour waves, dark and low contrast in the middle, no text."
+  }
+ ]
+}

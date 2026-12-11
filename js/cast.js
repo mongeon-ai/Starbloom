@@ -14,7 +14,7 @@ const Cast = (() => {
 
   /* ---------- on the computer ---------- */
   function snapshotMsg() {
-    const h = app.host, base = { t: 'sync', music: Music.saved(), sound: Sound.on, lan: app.lanBase };
+    const h = app.host, base = { t: 'sync', music: Music.saved(), sound: Sound.on, lan: app.lanBase, theme: Theme.id };
     if (!h || !/^host/.test(app.mode || '')) return { ...base, mode: 'idle' };
     return {
       ...base, mode: app.mode, code: h.code, limit: h.limit, state: app.mode === 'host' ? app.state : null,
@@ -99,6 +99,7 @@ const Cast = (() => {
   function receive(m) {
     if (!m || m.t !== 'sync') return;
     app.tvMusic = m.music; app.lanBase = m.lan; Sound.on = m.sound;
+    if (m.theme && Theme.follow(m.theme)) { Art.reset(); Music.retheme(); if (!app.mode) idle(); }
     if (m.mode === 'idle') { if (app.mode || !$('.tvwait')) idle(); return; }
     const h = { peer: null, code: m.code, limit: m.limit === undefined ? null : m.limit, seats: m.seats, conns: new Map(), started: m.mode === 'host', status: 'ready' };
     if (m.mode === 'host' && m.state) {
@@ -115,7 +116,7 @@ const Cast = (() => {
   }
   function idle(msg = 'Getting the garden ready…') {
     resetView(); app.mode = null; app.host = null; app.tvMusic = 0;
-    $('#app').innerHTML = `<div class="screen title tvwait"><div class="logo-wrap"><h1 class="logo">Starbloom</h1><p class="tagline">Gardens of the Cosmos</p></div><p class="hint">${esc(msg)}</p></div>`;
+    $('#app').innerHTML = `<div class="screen title tvwait"><div class="logo-wrap"><h1 class="logo">${Theme.t.title}</h1><p class="tagline">${Theme.t.tagline}</p></div><p class="hint">${esc(msg)}</p></div>`;
     Gfx.apply(); Music.sync();
   }
   function bootTV() {

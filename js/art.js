@@ -68,8 +68,9 @@ const Art = (() => {
       <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1430"/><stop offset=".5" stop-color="#4a3a6a"/><stop offset="1" stop-color="#120e22"/></linearGradient>
       <radialGradient id="spbg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1d1b4a"/><stop offset=".6" stop-color="#0b0a22"/><stop offset="1" stop-color="#05040f"/></radialGradient>`;
     let syms = '';
-    for (const c of TOKENS) syms += `<symbol id="seed-${c}" viewBox="0 0 100 100">${seedShape(c)}</symbol>`;
+    for (const c of TOKENS) syms += `<symbol id="seed-${c}" viewBox="0 0 100 100">${Theme.painted() ? `<image href="${Theme.pic('token-' + c)}" x="-4" y="-4" width="108" height="108"/>` : seedShape(c)}</symbol>`;
     spriteInner = `<defs>${defs}</defs>${syms}`;
+    const old = document.getElementById('sprite'); if (old) old.remove();
     const svg = `<svg id="sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>${defs}</defs>${syms}</svg>`;
     document.body.insertAdjacentHTML('afterbegin', svg);
   }
@@ -96,7 +97,9 @@ const Art = (() => {
 
   /* ---------- world cards (viewBox 0 0 100 140) ---------- */
   const artCache = {};
+  const painted = key => `<img class="art" alt="" draggable="false" decoding="async" src="${Theme.pic(key)}">`;
   function cardArt(card) {
+    if (Theme.painted()) return painted('card-' + card.id);
     if (artCache[card.id]) return artCache[card.id];
     const r = rngFor(card.id), c = card.color, t = card.tier, C = CINFO[c];
     let s = `<svg class="art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice"><rect width="100" height="140" fill="url(#bg-${c})"/>`;
@@ -188,6 +191,7 @@ const Art = (() => {
   /* ---------- constellation spirits ---------- */
   const spiritCache = {};
   function spiritArt(sp) {
+    if (Theme.painted()) return painted('spirit-' + sp.id);
     if (spiritCache[sp.id]) return spiritCache[sp.id];
     const r = rngFor(sp.id + 'x'), c = sp.primary, C = CINFO[c];
     let s = `<svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="url(#spbg)"/>`;
@@ -209,6 +213,7 @@ const Art = (() => {
   /* ---------- deck backs ---------- */
   const deckCache = {};
   function deckArt(t) {
+    if (Theme.painted()) return painted('deck-' + t);
     if (deckCache[t]) return deckCache[t];
     const tc = { 1: '#9fc2ff', 2: '#ffd98a', 3: '#d6b0ff' }[t];
     const bg = { 1: ['#0f1a3a', '#060a1a'], 2: ['#2b1c0a', '#0d0904'], 3: ['#1f0f3a', '#09051a'] }[t];
@@ -231,6 +236,7 @@ const Art = (() => {
   const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   const pics = {}, queue = []; let busy = false, canvas = null;
   function img(key, svgFn, w, h) {
+    if (Theme.painted()) return svgFn(); // already a ready-made picture
     if (!pics[key]) { pics[key] = { url: BLANK }; queue.push({ key, svgFn, w, h }); if (!busy) { busy = true; setTimeout(nextPic, 0); } }
     return `<img class="art" alt="" draggable="false" data-pic="${key}" src="${pics[key].url}">`;
   }
@@ -242,6 +248,7 @@ const Art = (() => {
       .replace('>', '>' + spriteInner);
     const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     const done = url => {
+      if (!pics[key]) { setTimeout(nextPic, 30); return; } // the theme changed meanwhile
       pics[key].url = url;
       document.querySelectorAll(`img[data-pic="${key}"]`).forEach(el => { el.src = url; });
       setTimeout(nextPic, 30);
@@ -259,5 +266,11 @@ const Art = (() => {
     im.src = src;
   }
 
-  return { buildSprite, img, gem, cardArt, spiritArt, deckArt };
+    /* a new theme: forget the drawings made for the old one (the original's names and colours live in them) */
+  function reset() {
+    for (const o of [artCache, spiritCache, deckCache, pics]) for (const k in o) delete o[k];
+    queue.length = 0; buildSprite();
+  }
+
+  return { buildSprite, reset, img, gem, cardArt, spiritArt, deckArt };
 })();

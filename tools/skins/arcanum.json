@@ -1,0 +1,563 @@
+{
+ "theme": "arcanum",
+ "model": "gpt_image_2_6",
+ "items": [
+  {
+   "key": "card-nova-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Ritual Altar\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Ember Censer\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Black Candle\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Brimstone Bowl\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Salamander Lamp\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Blood Seal\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Smoking Brazier\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Scarlet Grimoire\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Temple of Flame\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Red Obelisk\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Pillar of Boaz\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Furnace of Art\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Phoenix Shrine\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Hall of Torches\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Eye of the Sun\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"The Red Work\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Phoenix Ascendant\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Crown of Fire\". Dominant accent colour: oxblood red and ember orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Scrying Bowl\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Chalice of Tears\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Moonwater Flask\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Drowned Relic\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Silver Ewer\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Font of Vows\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Mirror Pool\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Sealed Vial\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Temple of Waters\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Well of Initiation\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Blue Obelisk\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Sunken Sanctum\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Fountain Court\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Pillar of Jachin\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"The Philosopher’s Sphere\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Aetheric Globe\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"The Great Flood\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Ocean of Mysteries\". Dominant accent colour: deep sapphire blue. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Circle Stones\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Incense of Aer\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Feathered Quill\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Herb Bundle\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Wind Chime Relic\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Mandrake Root\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Green Lamp\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Verdigris Key\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Sacred Tree\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Grove of Whispers\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Temple of Winds\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Tree of Knowledge\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Green Lodge\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Ivy Colonnade\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Alchemical Sphere\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Garden of the Adepts\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"The Emerald Tablet\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"World Tree Arcane\". Dominant accent colour: verdigris green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Offering Stones\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Salt Circle\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Bone Dice\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Skull of Memento\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Pale Candles\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Chalk Pentacle\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Ossuary Lamp\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Ivory Wand\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Moon Obelisk\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"White Lodge\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Crypt of the Order\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Marble Sanctum\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Pillar of Salt\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Hall of Mirrors\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"The White Work\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Pale Moon Rite\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Elixir Moon\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Crown of Salt\". Dominant accent colour: bone white, ivory and pale silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Sanctum Candles\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Quicksilver Dish\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Violet Sigil\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Veiled Mirror\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Planchette\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Hourglass of Hours\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Tarot Spread\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a small ritual object on an altar or stone ledge in a dark lodge room (candles, relics, chalk sigils, incense). Subject: \"Amethyst Skull\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Star Obelisk\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Veiled Temple\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Eye of the Circle\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Astral Chapel\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Hall of Shadows\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a sacred structure: an obelisk, temple pillar, shrine, or sacred tree, with an all-seeing eye or sigil motif. Subject: \"Chamber of Reflection\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"The Hidden Star\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Mercurial Wheel\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Eclipse Rite\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: dark occult engraving-meets-oil-painting, black lacquer background, tarnished gold leaf linework, candle glow, rich chiaroscuro, Victorian esoteric illustration. Scene: a grand alchemical cosmic vision: gilded spheres, eye-in-triangle sun rays, sacred geometry across the sky, the Great Work. Subject: \"Throne of the Unseen\". Dominant accent colour: royal violet and amethyst. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "spirit-s0",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: occult engraving-meets-oil-painting, black lacquer and gold leaf, candle glow, Victorian esoteric illustration. Subject: a robed hierophant with a triple crown and raised hand of blessing, between two pillars. Dominant colour: oxblood red and ember orange. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s1",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: occult engraving-meets-oil-painting, black lacquer and gold leaf, candle glow, Victorian esoteric illustration. Subject: a magus at a table holding a wand to the sky, the four elemental tools before him. Dominant colour: deep sapphire blue. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s2",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: occult engraving-meets-oil-painting, black lacquer and gold leaf, candle glow, Victorian esoteric illustration. Subject: a hooded alchemist pouring glowing liquid between flasks before a furnace. Dominant colour: verdigris green. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s3",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: occult engraving-meets-oil-painting, black lacquer and gold leaf, candle glow, Victorian esoteric illustration. Subject: a veiled oracle with a glowing crystal ball, smoke curling around her. Dominant colour: bone white, ivory and pale silver. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s4",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: occult engraving-meets-oil-painting, black lacquer and gold leaf, candle glow, Victorian esoteric illustration. Subject: the grand architect: a cloaked figure holding a golden compass over a starry blueprint of the cosmos. Dominant colour: royal violet and amethyst. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s5",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: occult engraving-meets-oil-painting, black lacquer and gold leaf, candle glow, Victorian esoteric illustration. Subject: a keeper of keys: an old guardian holding a great ring of golden keys before a sealed door. Dominant colour: oxblood red and ember orange. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s6",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: occult engraving-meets-oil-painting, black lacquer and gold leaf, candle glow, Victorian esoteric illustration. Subject: a veiled lady seated between curtains, a scroll in her lap, a crescent moon at her feet. Dominant colour: deep sapphire blue. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s7",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: occult engraving-meets-oil-painting, black lacquer and gold leaf, candle glow, Victorian esoteric illustration. Subject: a hermit holding a lantern with a six-pointed star inside, on a dark mountain path. Dominant colour: verdigris green. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s8",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: occult engraving-meets-oil-painting, black lacquer and gold leaf, candle glow, Victorian esoteric illustration. Subject: a great serpent coiled around a tree, ouroboros, wise golden eyes. Dominant colour: bone white, ivory and pale silver. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s9",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: occult engraving-meets-oil-painting, black lacquer and gold leaf, candle glow, Victorian esoteric illustration. Subject: a glowing rose blooming at the center of a golden cross, petals of light. Dominant colour: royal violet and amethyst. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "deck-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Ornate tarot card back, symmetric, black lacquer with gold filigree and a central single candle flame sigil, deep oxblood tones. NO text, NO numbers, NO letters, full-bleed, game-ready."
+  },
+  {
+   "key": "deck-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Ornate tarot card back, symmetric, black lacquer with gold filigree and a central all-seeing eye in a triangle, deep indigo tones. NO text, NO numbers, NO letters, full-bleed, game-ready."
+  },
+  {
+   "key": "deck-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Ornate tarot card back, symmetric, black lacquer with gold filigree and a central radiant alchemical sun wheel, deep violet tones. NO text, NO numbers, NO letters, full-bleed, game-ready."
+  },
+  {
+   "key": "token-nova",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: an oxblood-red wax seal stamped with the gold alchemical fire symbol (upward triangle). Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-comet",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a deep blue wax seal stamped with the gold alchemical water symbol (downward triangle). Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-aurora",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a verdigris green wax seal stamped with the gold alchemical air symbol (upward triangle with a bar). Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-lunar",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: an ivory bone-white wax seal stamped with the gold alchemical salt symbol (circle with a horizontal bar). Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-nebula",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a violet wax seal stamped with the gold alchemical mercury symbol. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-star",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a solid gold coin seal stamped with the alchemical sun symbol (circle with a dot), radiant. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "bg",
+   "aspect_ratio": "16:9",
+   "resolution": "2k",
+   "prompt": "Wide dark atmospheric background for a game UI: a dim velvet-draped occult lodge room, faint golden sacred geometry on the walls, a few candles far away, very dark overall, low contrast, no text, nothing in the center."
+  }
+ ]
+}

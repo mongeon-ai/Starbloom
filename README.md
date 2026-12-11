@@ -20,3 +20,10 @@ Phones connect straight to the TV through WebRTC (PeerJS), so there's no game se
 - `js/music.js`: the background music, played live by a small synth (no audio files)
 - `js/cast.js`: the Cast to TV button and the TV-only page (`?tv=1`)
 - `css/style.css`: all styles
+
+## Themes
+Four looks, same rules: Starbloom (the original), **Arcanum** (occult lodge), **Tengriheim** (Turkic steppe + Viking north) and **Hyperbloom** (psychedelic). Pick one with the 🎨 Theme button on the title screen or in the ☰ menu; a hosted room's phones and a cast TV follow the host's theme. A link can open a theme directly: `?theme=arcanum`, or the short forwarders in `short/` (uploaded to the site root as /arcanum/, /tengriheim/, /hyperbloom/).
+- `js/themes.js`: every theme's names, colours, fonts, sky and music, and the code that switches them
+- `css/themes.css`: per-theme styles and the picker
+- `skins/<theme>/`: the painted cards, patrons, deck backs, seed tokens, background and music
+- `tools/skins/`: the exact prompts every picture and track was made from (Higgsfield: GPT Image 2.6, ElevenLabs Music v2.5), `build_manifest.js` to rebuild them, `convert.py` to turn the full-size originals (kept out of git in `skins-raw/`) into the WebP files

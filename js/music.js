@@ -164,7 +164,7 @@ const Music = (() => {
   }
 
   /* ---------- recorded playback, for TVs too weak to play it live ---------- */
-  let tape = null, tapeUrl = '', tapeGoal = 0, tapeTimer = 0, tapeFails = 0, tapeWait = 0, tapeLoading = false;
+  let tape = null, tapeUrl = '', tapeSrc = '', tapeGoal = 0, tapeTimer = 0, tapeFails = 0, tapeWait = 0, tapeLoading = false;
   function tapeFailed() {
     clearInterval(tapeTimer); tape = null; tapeGoal = 0; tapeLoading = false;
     tapeWait = Date.now() + [2000, 10000, 30000][Math.min(tapeFails++, 2)]; // try again later, less and less often
@@ -173,9 +173,9 @@ const Music = (() => {
     if (!tape) {
       if (!v || tapeLoading || Date.now() < tapeWait) return;
       if (!tapeUrl) { // fetch the whole piece first, so it never stops to load
-        tapeLoading = true;
-        fetch('audio/starbloom.mp3').then(r => r.ok ? r.blob() : Promise.reject(r.status))
-          .then(b => { tapeUrl = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); tapeLoading = false; sync(); }).catch(tapeFailed);
+        tapeLoading = true; const src = tapeSrc = Theme.music() || 'audio/starbloom.mp3';
+        fetch(src).then(r => r.ok ? r.blob() : Promise.reject(r.status))
+          .then(b => { if (src !== (Theme.music() || 'audio/starbloom.mp3')) { tapeLoading = false; return; } tapeUrl = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); tapeLoading = false; sync(); }).catch(tapeFailed);
         return;
       }
       const el = tape = new Audio(); el.loop = true; el.volume = 0;
@@ -208,7 +208,7 @@ const Music = (() => {
   function sync() {
     const c = Sound.ctx; if (!c) return;
     const want = hiddenNow() || Cast.audio() ? 0 : saved(); // while casting, the TV page plays it
-    const onTape = Gfx.tv(); // if the recording cannot play, a TV stays quiet rather than choppy
+    const onTape = Gfx.tv() || !!Theme.music(); // if the recording cannot play, a TV stays quiet rather than choppy; a theme brings its own recording
     tapeTo(onTape && c.state === 'running' ? VOL[want] : 0);
     const lv = onTape ? 0 : want;
     if (!lv) {
@@ -225,6 +225,12 @@ const Music = (() => {
     fade(VOL[lv], 1.2);
     if (next < c.currentTime) next = c.currentTime + .1;
     while (next < c.currentTime + 2.5) { eng.segment(seg++, next); next += SEG; }
+  }
+  /* a new theme may bring its own recording: drop the old one, then play again */
+  function retheme() {
+    if (tape) { tape.pause(); tape = null; } clearInterval(tapeTimer); tapeGoal = 0; tapeFails = 0; tapeWait = 0;
+    if (tapeUrl) URL.revokeObjectURL(tapeUrl); tapeUrl = ''; tapeSrc = ''; tapeLoading = false;
+    sync();
   }
   let goal = -1;
   function fade(v, speed) {
@@ -251,7 +257,7 @@ const Music = (() => {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Sound.ctx && Sound.ctx.state !== 'running') Sound.ctx.resume().catch(() => {}); sync(); });
 
   return {
-    sync, saved, btn, build, SEG, FORM, label: () => NAMES[level()],
+    sync, saved, btn, build, retheme, SEG, FORM, label: () => NAMES[level()],
     toggle, cycle: () => set((level() + 2) % 3), // Full → Soft → Off
   };
 })();

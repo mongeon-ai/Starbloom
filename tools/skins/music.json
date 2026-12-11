@@ -1,0 +1,32 @@
+{
+ "model": "elevenlabs_music_v2_5",
+ "duration": 150,
+ "force_instrumental": true,
+ "note": "skins/<theme>/music.mp3 is the chosen take (a or b)",
+ "tracks": [
+  {
+   "key": "arcanum-a",
+   "prompt": "Dark occult ambient background music for a calm strategy board game: slow ritual pace around 70 BPM, low cathedral organ drones, distant choir pads without words, Phrygian mode, soft frame drum heartbeat, tolling bell, candle-lit secret lodge mood, mysterious but not scary, steady level with no big drops, loopable ending."
+  },
+  {
+   "key": "arcanum-b",
+   "prompt": "Mysterious esoteric chamber music for a board game: harpsichord and cello ostinato in a minor key, soft wordless female choir, celesta and music-box sparkles, dark velvet Victorian seance atmosphere, gentle steady tempo, no vocals with words, no sudden loud parts, loopable."
+  },
+  {
+   "key": "tengriheim-a",
+   "prompt": "Epic but gentle background music mixing Turkic steppe folk and Nordic folk for a board game: dombra and kopuz plucking, Mongolian-style throat-singing drone, nyckelharpa and hardanger fiddle melody, frame drums, pentatonic melody, wide open snowy steppe under the aurora, steady calm pace, no lyrics, loopable."
+  },
+  {
+   "key": "tengriheim-b",
+   "prompt": "Atmospheric nordic-steppe ambient for a strategy board game: deep shamanic frame drum pulse, morin khuur horse-head fiddle melody, low male humming drone, wind, tagelharpa, slow majestic pace, warm hearth fire mood, no lyrics, no big drops, loopable."
+  },
+  {
+   "key": "hyperbloom-a",
+   "prompt": "Psychedelic downtempo for a board game, hypnotic and blissful: psybient / psychill around 90 BPM, swirling analog synth arpeggios, sitar and tanpura drone, deep warm sub bass, phaser and tape-delay echoes, shimmering bells, 1960s acid haze meets visionary hyperspace, groovy but relaxed, no vocals, loopable."
+  },
+  {
+   "key": "hyperbloom-b",
+   "prompt": "Trippy ambient soundscape for a board game: DMT hyperspace wonder, kaleidoscopic glassy synth textures, cascading arpeggios, soft tabla groove, reversed cymbals, Shepard-tone shimmer, playful mysterious sparkles, calm steady energy, no vocals, loopable."
+  }
+ ]
+}

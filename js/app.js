@@ -121,17 +121,26 @@ function startBackground() {
   let W, H, still = '';
   const size = () => { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; still = ''; };
   size(); addEventListener('resize', size);
-  const cols = ['255,106,61', '58,168,255', '47,227,154', '230,240,255', '179,107,255', '255,207,63'];
-  const sprites = cols.map(c => {
+  const DEF = { motes: ['255,106,61', '58,168,255', '47,227,154', '230,240,255', '179,107,255', '255,207,63'], rise: 1, stars: 1, size: [10, 38] };
+  let sky = null, skyId = '', sprites = [];
+  const glow = c => {
     const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d');
     const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
     gr.addColorStop(0, `rgba(${c},1)`); gr.addColorStop(.2, `rgba(${c},.5)`); gr.addColorStop(1, `rgba(${c},0)`);
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s;
-  });
+  };
   const few = innerWidth < 700;
   const stars = Array.from({ length: few ? 90 : 170 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + .3, p: Math.random() * 6.28, s: .4 + Math.random() * 1.6 }));
-  const mk = () => ({ x: Math.random(), y: 1.1, r: 10 + Math.random() * 28, vy: -(0.00004 + Math.random() * 0.00012), vx: (Math.random() - .5) * 0.00006, c: Math.floor(Math.random() * 6), a: .15 + Math.random() * .4, p: Math.random() * 6.28 });
-  const motes = Array.from({ length: few ? 22 : 44 }, () => { const m = mk(); m.y = Math.random(); return m; });
+  /* motes rise (embers, spores) or fall (snow), as the theme says */
+  const mk = () => { const [a, b] = sky.size, up = sky.rise > 0; return { x: Math.random(), y: up ? 1.1 : -.1, r: a + Math.random() * (b - a), vy: (up ? -1 : 1.6) * (0.00004 + Math.random() * 0.00012), vx: (Math.random() - .5) * 0.00006, c: Math.floor(Math.random() * 6), a: .15 + Math.random() * .4, p: Math.random() * 6.28 }; };
+  let motes = [];
+  const reskin = () => {
+    skyId = Theme.id; sky = { ...DEF, ...(Theme.t.sky || {}) };
+    sprites = sky.motes.map(glow);
+    motes = Array.from({ length: few ? 22 : 44 }, () => { const m = mk(); m.y = Math.random(); return m; });
+    still = '';
+  };
+  reskin();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lastT = 0;
   function frame(t) {
@@ -142,17 +151,18 @@ function startBackground() {
       still = W + 'x' + H;
     } else still = '';
     if (cl.contains('ui-compact') && !reduce && t - lastT < 48) { requestAnimationFrame(frame); return; }
+    if (skyId !== Theme.id) reskin();
     const dt = Math.min(50, t - lastT || 16); lastT = t;
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
     for (const s of stars) {
       const a = .25 + .75 * Math.abs(Math.sin(t * .0006 * s.s + s.p));
-      ctx.fillStyle = `rgba(255,255,255,${a * .8})`;
+      ctx.fillStyle = `rgba(255,255,255,${a * .8 * sky.stars})`;
       ctx.fillRect(s.x * W, s.y * H, s.r * dpr, s.r * dpr);
     }
     for (const m of motes) {
       m.y += m.vy * dt; m.x += m.vx * dt + Math.sin(t * .0004 + m.p) * 0.00004 * dt;
-      if (m.y < -0.1) Object.assign(m, mk());
+      if (m.y < -0.1 || m.y > 1.1) Object.assign(m, mk());
       const rr = m.r * dpr * (1 + .15 * Math.sin(t * .002 + m.p));
       ctx.globalAlpha = m.a; ctx.drawImage(sprites[m.c], m.x * W - rr, m.y * H - rr, rr * 2, rr * 2);
     }
@@ -358,12 +368,13 @@ function showTitle() {
   cleanupNet(); clearTimeout(app.botTimer);
   Object.assign(app, { mode: null, state: null, seat: null, sel: [], prevBoard: null });
   closeModal();
+  if (Theme.restore()) { Art.reset(); Music.retheme(); } // left a room that had another theme
   const saved = store.get('starbloom-local', null), savedP = store.get('starbloom-party', null);
   $('#app').innerHTML = `<div class="screen title">${screenTools()}
     <div class="logo-wrap">
       <div class="orbit">${TOKENS.map((c, i) => `<div class="orb" style="--i:${i}" data-c="${c}">${Art.gem(c)}</div>`).join('')}</div>
-      <h1 class="logo">Starbloom</h1>
-      <p class="tagline">Gardens of the Cosmos</p>
+      <h1 class="logo">${Theme.t.title}</h1>
+      <p class="tagline">${Theme.t.tagline}</p>
     </div>
     <div class="menu">
       ${saved && saved.phase !== 'over' ? `<button class="btn big gold" data-act="resume"><span class="ic">↻</span><span><b>Resume game</b><small>${saved.players.map(p => esc(p.name)).join(' · ')}</small></span></button>` : ''}
@@ -373,7 +384,7 @@ function showTitle() {
       <button class="btn big" data-act="local"><span class="ic">✿</span><span><b>Share one device</b><small>Pass one phone or tablet around</small></span></button>
       <button class="btn big" data-act="host"><span class="ic">📺</span><span><b>Host on the TV</b><small>Everyone plays on their phone</small></span></button>
       ${Cast.supported() ? `<button class="btn big" data-act="cast"><span class="ic">📡</span><span><b>${Cast.label()}</b><small>Show the game on a Chromecast or Google TV</small></span></button>` : ''}
-      <button class="btn ghost" data-act="rules">How to play</button>
+      <div class="row-ghost"><button class="btn ghost" data-act="themes">🎨 Theme: ${Theme.t.title}</button><button class="btn ghost" data-act="rules">How to play</button></div>
     </div>
     <footer>2–4 players · about 30 minutes</footer>
   </div>`;
@@ -472,7 +483,7 @@ function renderStage() {
   const s = app.state;
   paint(`<div id="stage-wrap"><div id="stage" class="n${s.players.length}">
     <div class="topbar">
-      <div class="brand">Starbloom</div>
+      <div class="brand">${Theme.t.title}</div>
       <div class="status">${statusHTML()}</div>
       <div class="tools">${app.mode === 'host' ? `<div class="roomchip">Room <b>${esc(app.host.code)}</b></div>` : ''}
         ${app.mode === 'host' ? Cast.btn() : ''}${fsBtnHTML()}${Music.btn()}<button class="iconbtn" data-act="sound" title="Sound effects">${Sound.on ? '🔊' : '🔇'}</button>
@@ -745,8 +756,24 @@ function confetti() {
   }
   setTimeout(() => layer.remove(), 6500);
 }
+/* ---------- themes: a new look and name, same game ---------- */
+function openThemes() {
+  Theme.loadFonts();
+  const tiles = Theme.list().map(T => `<button class="theme-tile ${T.id === Theme.id ? 'on' : ''}" data-act="pickTheme" data-id="${T.id}" data-theme-tile="${T.id}">
+    <img alt="" src="skins/${T.id}/preview.webp"><span><b>${T.title}</b><small>${T.tagline}</small><em>${T.blurb}</em></span></button>`).join('');
+  openModal(`<div class="modal themes-modal"><button class="x" data-act="closeModal">✕</button><h2>Choose a theme</h2>
+    <p class="note">Same rules, new look. Each device picks its own; a cast TV follows this one.</p><div class="theme-grid">${tiles}</div></div>`, { kind: 'themes' });
+}
+function applyTheme(id) {
+  if (id === Theme.id) { closeModal(); return; }
+  Theme.set(id); Art.reset(); Music.retheme(); closeModal();
+  if (app.state) renderGame(); else if (!app.mode) showTitle(); else if (app.mode === 'host-lobby') renderHostLobby();
+  if (app.host) hostBroadcast(); else Cast.push(); // the room's phones follow
+}
+
 function openMenu() {
   const items = [`<button class="btn" data-act="rules">How to play</button>`, `<button class="btn" data-act="sound">${Sound.on ? 'Mute sound effects' : 'Turn sound effects on'}</button>`, `<button class="btn" data-act="musicLevel">Music: ${Music.label()}</button>`];
+  if (!app.client) items.push(`<button class="btn" data-act="themes">Theme: ${Theme.t.title}</button>`); // a joined phone follows the room
   items.push(`<button class="btn" data-act="gfx">Graphics: ${Gfx.label()}</button>`);
   if (fsSupported()) items.push(`<button class="btn" data-act="fullscreen">${isFs() ? 'Exit full screen' : 'Full screen'}</button>`);
   if (app.mode === 'local') items.push(`<button class="btn" data-act="again">Restart with same players</button>`);
@@ -873,7 +900,7 @@ function hostBroadcast() {
   for (const [cid, conn] of h.conns) {
     if (!conn.open) continue;
     const seat = h.seats.findIndex(x => x.cid === cid);
-    try { conn.send({ t: 'sync', code: h.code, started: h.started, limit: h.limit, seats, seat, state: h.started ? app.state : null }); } catch { }
+    try { conn.send({ t: 'sync', code: h.code, started: h.started, limit: h.limit, seats, seat, theme: Theme.id, state: h.started ? app.state : null }); } catch { }
   }
 }
 function hostAddBot() {
@@ -940,7 +967,7 @@ function renderHostLobby() {
 function showPartySetup() {
   Cast.stop();
   $('#app').innerHTML = `<div class="screen join party"><button class="back" data-act="back">← Menu</button>${screenTools()}
-    <div class="logo-wrap small"><h1 class="logo">Starbloom</h1></div>
+    <div class="logo-wrap small"><h1 class="logo">${Theme.t.title}</h1></div>
     <div class="glass joinform"><h2 class="h-title">Play together on phones</h2>
       <p class="hint center">Start a room here. The others join on their own phones. Every phone needs internet.</p>
       <label>Your name<input class="field" id="pname" maxlength="14" value="${esc(store.get('starbloom-name', ''))}" placeholder="e.g. Maya" autocomplete="nickname"></label>
@@ -980,7 +1007,7 @@ function hostPlay() {
 }
 function partyShare() {
   const url = joinURL(app.host?.code); if (!url) return;
-  if (navigator.share) navigator.share({ title: 'Starbloom', text: 'Join my Starbloom game', url }).catch(() => {});
+  if (navigator.share) navigator.share({ title: Theme.t.title, text: `Join my ${Theme.t.title} game`, url }).catch(() => {});
   else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Link copied'), () => toast('Couldn’t copy the link', 'err'));
 }
 function renderPartyLobby() {
@@ -1005,7 +1032,7 @@ function showJoin(code = '') {
   Cast.stop();
   cleanupNet(); resetView(); app.mode = null;
   $('#app').innerHTML = `<div class="screen join"><button class="back" data-act="back">← Menu</button>${screenTools()}
-    <div class="logo-wrap small"><h1 class="logo">Starbloom</h1></div>
+    <div class="logo-wrap small"><h1 class="logo">${Theme.t.title}</h1></div>
     <div class="glass joinform">
       <label>Your name<input class="field" id="jname" maxlength="14" value="${esc(store.get('starbloom-name', ''))}" placeholder="e.g. Maya" autocomplete="nickname"></label>
       <label>Room code<input class="field code-in" id="jcode" maxlength="4" value="${esc(code)}" placeholder="ABCD" autocapitalize="characters" autocomplete="off"></label>
@@ -1084,6 +1111,7 @@ function clientOnMsg(m) {
   if (m.t === 'pong') { c.pong = Date.now(); return; }
   if (m.t === 'sync') {
     c.seats = m.seats || []; c.limit = m.limit; c.started = m.started; app.seat = m.seat;
+    if (m.theme && Theme.follow(m.theme)) { Art.reset(); Music.retheme(); } // a joined phone shows the room's theme
     if (m.started && m.state) {
       if (app.mode !== 'phone') { app.mode = 'phone'; resetView(); }
       app.pending = false;
@@ -1100,7 +1128,7 @@ function renderPhoneLobby() {
   const captain = c.seats.length && captainSeat(c.seats) === app.seat;
   const status = { connecting: 'Connecting to the room…', reconnecting: 'Reconnecting…', notfound: `Looking for room ${esc(c.code)}… make sure the room is open on the TV or the host’s phone.`, connected: '' }[c.status] || '';
   $('#app').innerHTML = `<div class="screen plobby"><button class="back" data-act="back">← Leave</button>${screenTools()}
-    <div class="logo-wrap small"><h1 class="logo">Starbloom</h1><p class="tagline">Room ${esc(c.code)}</p></div>
+    <div class="logo-wrap small"><h1 class="logo">${Theme.t.title}</h1><p class="tagline">Room ${esc(c.code)}</p></div>
     <div class="glass seats">
       ${status ? `<p class="hint center"><span class="spinner sm"></span> ${status}</p>` : `<h2>You're in, ${esc(c.name)}!</h2>`}
       <div class="seatlist">${c.seats.map((x, i) => `<div class="seat ${i === app.seat ? 'me' : ''}">${avatarHTML(i, x.name)}<span class="nm">${esc(x.name)}</span>${x.bot ? '<span class="tag">bot</span>' : ''}${i === app.seat ? '<span class="tag you">you</span>' : ''}</div>`).join('')}</div>
@@ -1143,6 +1171,8 @@ const ACT = {
   music: () => Music.toggle(),
   musicLevel() { Music.cycle(); openMenu(); },
   menu: openMenu,
+  themes: openThemes,
+  pickTheme(el) { applyTheme(el.dataset.id); },
   garden(el) { Phone.openGarden(+el.dataset.i); }, moves() { Phone.openMoves(); }, spiritInfo(el) { Phone.openSpiritInfo(el.dataset.id); },
   fullscreen: toggleFullscreen,
   gfx() { Gfx.cycle(); if (app.state) renderGame(); openMenu(); },

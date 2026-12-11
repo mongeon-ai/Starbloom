@@ -1,0 +1,563 @@
+{
+ "theme": "tengriheim",
+ "model": "gpt_image_2_6",
+ "items": [
+  {
+   "key": "card-nova-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Kurgan Balbal\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Hearth Stone\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Fire Rune\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Ember Cairn\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Smith’s Anvil\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Sacrifice Stone\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Burning Ship Stone\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Torch Menhir\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Forge Ash Tree\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Hall of Embers\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Red Felt Grove\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Muspel Oak\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Firebird Larch\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Beacon Birch\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Heart of Tengri\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Hall of the Fire Mother\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Sunfire Khaganate\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nova-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Ragnarök Sky\". Dominant accent colour: ember red-orange. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Tamga Stone\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Frost Rune\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Fjord Marker\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Ice Cairn\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Whale Bone Arch\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"River Ford Stone\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Drowned Anchor\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Rime Menhir\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Frost Willow\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Glacier Spruce\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Aurora Grove\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Well of Mímir\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Blue Lake Birch\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Rimeleaf Pine\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Hall of the Sky Father\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Longship Fleet\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Northern Fleet\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-comet-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Bifröst Crossing\". Dominant accent colour: icy blue and frost white. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Rune Stone\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Horse Post\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Steppe Cairn\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Feather Totem\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Grassland Ovoo\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Eagle Perch\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Moss Menhir\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Mare’s Stone\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Bayterek Rising\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Worldtree Roots\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Turquoise Grove\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Sacred Larch\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Ribbon Tree\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Steppe Elm\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Yurt Circle\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"The Eternal Steppe\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Asgard of the Plains\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-aurora-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Golden Horde Meadow\". Dominant accent colour: turquoise and steppe green. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Ancestral Kurgan\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Bone Oracle\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Antler Shrine\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Birch Idol\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Snow Cairn\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Moon Rune\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Skull Pole\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Ivory Stele\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Silver Birch\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"White Yew\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Grove of Ancestors\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Snowfield Pine\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Moon Larch\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Ash of Bones\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Halls of the Ancestors\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Valhalla in Snow\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Silver Moon Khanate\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-lunar-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Crown of Winter\". Dominant accent colour: bone white, birch and moonlight silver. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Shaman’s Drum\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Seiðr Staff\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Spirit Stone\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Violet Cairn\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Dream Rune\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Fly Agaric Ring\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-6",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Raven Shrine\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-1-7",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a carved standing stone, runestone, balbal statue, cairn or small shrine on the snowy steppe or a northern shore. Subject: \"Völva’s Seat\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Yggdrasil Watch\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Shaman Tree\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Twilight Larch\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Spirit Grove\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-4",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Norn’s Well Tree\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-2-5",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: a great sacred tree or grove (Bayterek / Yggdrasil kin) under a huge aurora, with ribbons, runes or ancestor stones. Subject: \"Dreaming Ash\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-0",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Realm of Erlik\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Hall of the Norns\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"Aurora Throne\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "card-nebula-3-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Full-bleed portrait illustration for a trading card, NO border, NO frame, NO text, NO numbers, NO letters, NO watermark. Style: painterly saga illustration, Turkic steppe meets Viking north, crisp detail, night or dusk sky with aurora, snow, warm firelight accents. Scene: an epic sky realm: the sun disc of Tengri, yurt encampments, longships, golden halls, aurora filling the sky. Subject: \"The Nine Worlds\". Dominant accent colour: violet and amethyst shaman-light. Keep the top 20% and the bottom-left corner calm and darker (game numbers sit there). Centered subject."
+  },
+  {
+   "key": "spirit-s0",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: painterly saga illustration, Turkic steppe and Viking north, aurora night, crisp detail. Subject: a great grey she-wolf (Asena) howling on a rock under the aurora. Dominant colour: ember red-orange. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s1",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: painterly saga illustration, Turkic steppe and Viking north, aurora night, crisp detail. Subject: two black ravens perched on a carved post, one whispering, runes glowing. Dominant colour: icy blue and frost white. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s2",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: painterly saga illustration, Turkic steppe and Viking north, aurora night, crisp detail. Subject: a golden eagle with spread wings on a hunter’s leather glove, steppe below. Dominant colour: turquoise and steppe green. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s3",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: painterly saga illustration, Turkic steppe and Viking north, aurora night, crisp detail. Subject: the Tulpar: a winged white horse galloping across the aurora sky. Dominant colour: bone white, birch and moonlight silver. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s4",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: painterly saga illustration, Turkic steppe and Viking north, aurora night, crisp detail. Subject: a huge cave bear rising on its hind legs before a fire, breath steaming. Dominant colour: violet and amethyst shaman-light. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s5",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: painterly saga illustration, Turkic steppe and Viking north, aurora night, crisp detail. Subject: a golden stag with antlers curling into spiral ornament (Scythian animal style). Dominant colour: ember red-orange. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s6",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: painterly saga illustration, Turkic steppe and Viking north, aurora night, crisp detail. Subject: the world serpent coiling around the world in the dark sea, aurora above. Dominant colour: icy blue and frost white. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s7",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: painterly saga illustration, Turkic steppe and Viking north, aurora night, crisp detail. Subject: a snow leopard on a mountain ledge, thick tail curled, pale eyes. Dominant colour: turquoise and steppe green. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s8",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: painterly saga illustration, Turkic steppe and Viking north, aurora night, crisp detail. Subject: Umay the mother goddess, robed in white and gold, sheltering a cradle and a birch tree. Dominant colour: bone white, birch and moonlight silver. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "spirit-s9",
+   "aspect_ratio": "1:1",
+   "prompt": "Square portrait for a game patron card, NO text, NO border, NO letters. Style: painterly saga illustration, Turkic steppe and Viking north, aurora night, crisp detail. Subject: a Turkic shaman (kam) with a feathered headdress and a painted drum, sparks rising. Dominant colour: violet and amethyst shaman-light. Keep the top-left and top-right corners calm (numbers sit there)."
+  },
+  {
+   "key": "deck-1",
+   "aspect_ratio": "2:3",
+   "prompt": "Ornate card back, symmetric, carved birch wood with interlaced Norse knotwork merged with Kazakh ram-horn ornament, a central runestone emblem, icy blue tones. NO text, NO numbers, NO letters, full-bleed, game-ready."
+  },
+  {
+   "key": "deck-2",
+   "aspect_ratio": "2:3",
+   "prompt": "Ornate card back, symmetric, carved iron and bronze with interlaced Norse knotwork merged with Kazakh ram-horn ornament, a central world tree emblem, amber tones. NO text, NO numbers, NO letters, full-bleed, game-ready."
+  },
+  {
+   "key": "deck-3",
+   "aspect_ratio": "2:3",
+   "prompt": "Ornate card back, symmetric, carved gold with interlaced Norse knotwork merged with Kazakh ram-horn ornament, a central sun disc emblem, deep red tones. NO text, NO numbers, NO letters, full-bleed, game-ready."
+  },
+  {
+   "key": "token-nova",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round red felt and bronze disc with a carved fire rune. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-comet",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round lapis-blue stone disc carved with a wave tamga. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-aurora",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round turquoise stone disc carved with a ram-horn tamga. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-lunar",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round white bone disc carved with a rune. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-nebula",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round amethyst disc carved with a knot rune, faint glow. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "token-star",
+   "aspect_ratio": "1:1",
+   "background": "transparent",
+   "prompt": "Single round game token on a transparent background: a round gold sun disc with radiating rays, Tengri sun. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+  },
+  {
+   "key": "bg",
+   "aspect_ratio": "16:9",
+   "resolution": "2k",
+   "prompt": "Wide dark atmospheric background for a game UI: a night steppe under a vast soft aurora, snow on the ground, distant yurts and a silhouetted world tree at the edges, very dark and low contrast in the middle, no text."
+  }
+ ]
+}
