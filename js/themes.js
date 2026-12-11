@@ -196,6 +196,8 @@ const Theme = (() => {
     get id() { return cur.id; }, get t() { return cur; },
     painted: () => !!cur.painted,
     pic: key => `skins/${cur.id}/${key}.webp`,
+    /* the painted title logo, or the name in the theme font */
+    logo: () => cur.painted ? `<img class="logo-img" src="skins/${cur.id}/logo.webp" alt="${cur.title}">` : cur.title,
     music: () => cur.track ? `skins/${cur.id}/${cur.track}` : '',
   };
 })();

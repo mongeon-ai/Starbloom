@@ -19,7 +19,7 @@ const app = {
   layout: 'stage',     // 'stage' (TV/tablet) | 'compact' (phone)
   state: null, seat: null, sel: [], scale: 1,
   prevBoard: null, turnKey: null, host: null, client: null,
-  botTimer: null, modal: null, discard: null, pending: false, overShown: false,
+  botTimer: null, modal: null, discard: null, pending: false, resMode: false, overShown: false,
 };
 
 /* ======================================================================= */
@@ -298,8 +298,9 @@ function bankHTML(s) {
   const my = isMyTurn() && s.phase === 'play';
   return TOKENS.map(c => {
     const seln = app.sel.filter(x => x === c).length; const shown = s.bank[c] - seln;
-    return `<div class="pile ${seln ? 'sel' : ''} ${my && c !== GOLD && shown > 0 ? 'can' : ''}" data-c="${c}" data-anim="bank-${c}" ${c !== GOLD ? `data-act="bank" data-color="${c}"` : ''}>
-      ${tokenHTML(c, shown)}${seln ? `<span class="selbadge">+${seln}</span>` : ''}<div class="plabel">${CINFO[c].name}</div></div>`;
+    const res = c === GOLD && app.resMode;
+    return `<div class="pile ${seln || res ? 'sel' : ''} ${my && (c === GOLD ? Engine.canReserve(s, s.players[s.current]) : shown > 0) ? 'can' : ''}" data-c="${c}" data-anim="bank-${c}" data-act="bank" data-color="${c}">
+      ${tokenHTML(c, shown - (res && shown > 0 ? 1 : 0))}${seln ? `<span class="selbadge">+${seln}</span>` : res && shown > 0 ? '<span class="selbadge">+1</span>' : ''}<div class="plabel">${CINFO[c].name}</div></div>`;
   }).join('');
 }
 function panelHTML(s, i) {
@@ -338,13 +339,14 @@ function statusHTML() {
   if (s.phase === 'over') return left + `<span class="who">The gardens are complete</span><button class="btn gold" data-act="results">Results</button>`;
   if (app.mode === 'phone' && app.pending) return left + `<span class="hint">Sending…</span>`;
   if (isMyTurn()) {
+    if (app.resMode) return left + `<span class="who">Reserve</span><span class="hint">Tap a world, or a deck for a hidden one</span><button class="btn ghost" data-act="clear">Cancel</button>`;
     if (app.sel.length) return left + selectionHTML();
     if (s.phase === 'discard') return left + `<span class="who">Too many seeds</span><button class="btn gold" data-act="openDiscard">Return ${s.discardNeed}</button>`;
     if (s.phase === 'spirit') return left + `<span class="who">Two spirits want to visit!</span><button class="btn gold" data-act="openSpirit">Choose</button>`;
     const me = s.players[s.current];
     const pass = !Engine.hasAnyMove(s, me) ? `<button class="btn" data-act="pass">Pass</button>` : '';
     const who = app.mode === 'phone' ? '<span class="who">Your turn</span>' : `${avatarHTML(p.avatar, p.name, 'sm')}<span class="who">${esc(p.name)}</span>`;
-    return left + who + `<span class="hint">Tap seeds to gather · tap a world to grow or reserve</span>${pass}`;
+    return left + who + `<span class="hint">Tap seeds to gather · tap a world to grow · tap ${esc(CINFO[GOLD].name)} to reserve</span>${pass}`;
   }
   return left + `${avatarHTML(p.avatar, p.name, 'sm')}<span class="who">${esc(p.name)}</span><span class="hint">${p.bot ? 'is thinking…' : 'is choosing…'}</span>`;
 }
@@ -373,7 +375,7 @@ function showTitle() {
   $('#app').innerHTML = `<div class="screen title">${screenTools()}
     <div class="logo-wrap">
       <div class="orbit">${TOKENS.map((c, i) => `<div class="orb" style="--i:${i}" data-c="${c}">${Art.gem(c)}</div>`).join('')}</div>
-      <h1 class="logo">${Theme.t.title}</h1>
+      <h1 class="logo">${Theme.logo()}</h1>
       <p class="tagline">${Theme.t.tagline}</p>
     </div>
     <div class="menu">
@@ -421,7 +423,7 @@ function resumeLocal() {
   Cast.stop();
   app.mode = 'local'; resetView(); keepAwake(); setState(s);
 }
-function resetView() { clearTimeout(app.spotT); clearTimeout(app.spotT2); app.spotUntil = 0; if (typeof Phone !== "undefined") Phone.hideSpot(true); app.state = null; app.lastSeat = null; app.prevBoard = null; app.sel = []; app.turnKey = null; app.overShown = false; app.pending = false; closeModal(); }
+function resetView() { clearTimeout(app.spotT); clearTimeout(app.spotT2); app.spotUntil = 0; if (typeof Phone !== "undefined") Phone.hideSpot(true); app.state = null; app.lastSeat = null; app.prevBoard = null; app.sel = []; app.resMode = false; app.turnKey = null; app.overShown = false; app.pending = false; closeModal(); }
 
 function rulesHTML() {
   const cur = app.state ? Engine.seedLimit(app.state) : app.host ? app.host.limit : app.client && app.client.limit !== undefined ? app.client.limit : savedLimit();
@@ -475,7 +477,7 @@ function paint(html) {
 }
 function renderGame() {
   const s = app.state; if (!s) return;
-  app.layout = chooseLayout(); Gfx.apply();
+  app.layout = chooseLayout(); Gfx.apply(); document.documentElement.classList.toggle('resmode', !!app.resMode);
   if (Cast.on() && app.mode === 'host') paint(Cast.panelHTML()); else if (app.layout === 'stage') renderStage(); else renderCompact();
   app.prevBoard = new Set([1, 2, 3].flatMap(t => s.board[t].filter(Boolean)));
 }
@@ -483,7 +485,7 @@ function renderStage() {
   const s = app.state;
   paint(`<div id="stage-wrap"><div id="stage" class="n${s.players.length}">
     <div class="topbar">
-      <div class="brand">${Theme.t.title}</div>
+      <div class="brand">${Theme.logo()}</div>
       <div class="status">${statusHTML()}</div>
       <div class="tools">${app.mode === 'host' ? `<div class="roomchip">Room <b>${esc(app.host.code)}</b></div>` : ''}
         ${app.mode === 'host' ? Cast.btn() : ''}${fsBtnHTML()}${Music.btn()}<button class="iconbtn" data-act="sound" title="Sound effects">${Sound.on ? '🔊' : '🔇'}</button>
@@ -525,6 +527,7 @@ function setState(ns) {
   const changed = !prev || !prev.last || !ns.last || prev.last.seq !== ns.last.seq;
   app.state = ns;
   if (app.sel.length && (Engine.validateTake(ns, app.sel) && app.sel.some(c => ns.bank[c] < app.sel.filter(x => x === c).length) || !isMyTurn() || ns.phase !== 'play')) app.sel = [];
+  if (app.resMode && (!isMyTurn() || ns.phase !== 'play' || changed)) app.resMode = false;
   if (changed && app.modal && !['rules', 'menu', 'garden', 'spiritInfo', 'moves'].includes(app.modal.kind)) closeModal();
   renderGame();
   if (app.modal?.kind === 'garden') Phone.openGarden(app.modal.i); else if (app.modal?.kind === 'spiritInfo') Phone.openSpiritInfo(app.modal.id); else if (app.modal?.kind === 'moves') Phone.openMoves();
@@ -583,12 +586,12 @@ function act(a) {
   if (party() && s.current !== app.seat) return;
   if (app.mode === 'phone' && !party()) {
     if (app.pending) return;
-    app.pending = true; app.sel = []; closeModal(); renderGame();
+    app.pending = true; app.sel = []; app.resMode = false; closeModal(); renderGame();
     clientSend({ t: 'action', action: a });
     setTimeout(() => { if (app.pending) { app.pending = false; renderGame(); } }, 6000);
     return;
   }
-  try { const ns = Engine.apply(s, s.current, a); app.sel = []; closeModal(); setState(ns); }
+  try { const ns = Engine.apply(s, s.current, a); app.sel = []; app.resMode = false; closeModal(); setState(ns); }
   catch (e) { if (e.game) { toast(esc(e.message), 'err'); Sound.error(); } else throw e; }
 }
 
@@ -601,7 +604,7 @@ function fly(html, fromSnap, toRect, delay = 0, o = {}) {
   const el = document.createElement('div'); el.className = 'flyer';
   el.style.cssText = `left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px;font-size:${o.fs || fromSnap.fs}`;
   el.innerHTML = html;
-  el.querySelectorAll('.deal,.afford,.fp').forEach(n => n.classList.remove('deal', 'afford', 'fp')); el.querySelectorAll('.fpc').forEach(n => n.remove());
+  el.querySelectorAll('.deal,.afford').forEach(n => n.classList.remove('deal', 'afford'));
   fx.appendChild(el);
   const dx = b.x + b.w / 2 - (a.x + a.w / 2), dy = b.y + b.h / 2 - (a.y + a.h / 2);
   const end = Math.max(.18, Math.min(1, b.w / a.w, b.h / a.h));
@@ -662,6 +665,11 @@ function animateLast(s, snap) {
 function tokenClick(c) {
   const s = app.state;
   if (!isMyTurn() || s.phase !== 'play') { if (s.phase === 'play' && app.mode !== 'host') toast('Wait for your turn'); return; }
+  if (c === GOLD) {
+    if (!app.resMode && !Engine.canReserve(s, s.players[s.current])) { toast(s.players[s.current].reserved.length >= Engine.MAX_RESERVE ? 'You can hold at most 3 reserved worlds' : 'Nothing left to reserve'); Sound.error(); return; }
+    app.resMode = !app.resMode; app.sel = []; Sound.tick(); renderGame(); return;
+  }
+  app.resMode = false;
   const sel = app.sel; const cnt = sel.filter(x => x === c).length;
   if (cnt === 1 && sel.length === 1) {
     if (s.bank[c] >= 4) sel.push(c);
@@ -967,7 +975,7 @@ function renderHostLobby() {
 function showPartySetup() {
   Cast.stop();
   $('#app').innerHTML = `<div class="screen join party"><button class="back" data-act="back">← Menu</button>${screenTools()}
-    <div class="logo-wrap small"><h1 class="logo">${Theme.t.title}</h1></div>
+    <div class="logo-wrap small"><h1 class="logo">${Theme.logo()}</h1></div>
     <div class="glass joinform"><h2 class="h-title">Play together on phones</h2>
       <p class="hint center">Start a room here. The others join on their own phones. Every phone needs internet.</p>
       <label>Your name<input class="field" id="pname" maxlength="14" value="${esc(store.get('starbloom-name', ''))}" placeholder="e.g. Maya" autocomplete="nickname"></label>
@@ -1032,7 +1040,7 @@ function showJoin(code = '') {
   Cast.stop();
   cleanupNet(); resetView(); app.mode = null;
   $('#app').innerHTML = `<div class="screen join"><button class="back" data-act="back">← Menu</button>${screenTools()}
-    <div class="logo-wrap small"><h1 class="logo">${Theme.t.title}</h1></div>
+    <div class="logo-wrap small"><h1 class="logo">${Theme.logo()}</h1></div>
     <div class="glass joinform">
       <label>Your name<input class="field" id="jname" maxlength="14" value="${esc(store.get('starbloom-name', ''))}" placeholder="e.g. Maya" autocomplete="nickname"></label>
       <label>Room code<input class="field code-in" id="jcode" maxlength="4" value="${esc(code)}" placeholder="ABCD" autocapitalize="characters" autocomplete="off"></label>
@@ -1128,7 +1136,7 @@ function renderPhoneLobby() {
   const captain = c.seats.length && captainSeat(c.seats) === app.seat;
   const status = { connecting: 'Connecting to the room…', reconnecting: 'Reconnecting…', notfound: `Looking for room ${esc(c.code)}… make sure the room is open on the TV or the host’s phone.`, connected: '' }[c.status] || '';
   $('#app').innerHTML = `<div class="screen plobby"><button class="back" data-act="back">← Leave</button>${screenTools()}
-    <div class="logo-wrap small"><h1 class="logo">${Theme.t.title}</h1><p class="tagline">Room ${esc(c.code)}</p></div>
+    <div class="logo-wrap small"><h1 class="logo">${Theme.logo()}</h1><p class="tagline">Room ${esc(c.code)}</p></div>
     <div class="glass seats">
       ${status ? `<p class="hint center"><span class="spinner sm"></span> ${status}</p>` : `<h2>You're in, ${esc(c.name)}!</h2>`}
       <div class="seatlist">${c.seats.map((x, i) => `<div class="seat ${i === app.seat ? 'me' : ''}">${avatarHTML(i, x.name)}<span class="nm">${esc(x.name)}</span>${x.bot ? '<span class="tag">bot</span>' : ''}${i === app.seat ? '<span class="tag you">you</span>' : ''}</div>`).join('')}</div>
@@ -1153,11 +1161,11 @@ const ACT = {
   bank(el) { tokenClick(el.dataset.color); },
   unsel(el) { app.sel.splice(+el.dataset.i, 1); renderGame(); },
   take() { act({ type: 'take', colors: app.sel.slice() }); },
-  clear() { app.sel = []; renderGame(); },
+  clear() { app.sel = []; app.resMode = false; renderGame(); },
   pass() { act({ type: 'pass' }); },
-  card(el) { openCardModal({ src: 'board', tier: +el.dataset.tier, slot: +el.dataset.slot }); },
+  card(el) { if (app.resMode) return act({ type: 'reserve', tier: +el.dataset.tier, slot: +el.dataset.slot }); openCardModal({ src: 'board', tier: +el.dataset.tier, slot: +el.dataset.slot }); },
   rcard(el) { openCardModal({ src: 'reserve', id: el.dataset.id }); },
-  deck(el) { openDeckModal(+el.dataset.tier); },
+  deck(el) { if (app.resMode) return act({ type: 'reserve', tier: +el.dataset.tier, deck: true }); openDeckModal(+el.dataset.tier); },
   buy() { const r = app.modal?.ref; if (!r) return; act(r.src === 'board' ? { type: 'buy', from: 'board', tier: r.tier, slot: r.slot } : { type: 'buy', from: 'reserve', id: r.id }); },
   reserve() { const r = app.modal?.ref; if (!r) return; act({ type: 'reserve', tier: r.tier, slot: r.slot }); },
   reserveDeck() { const t = app.modal?.tier; if (!t) return; act({ type: 'reserve', tier: t, deck: true }); },

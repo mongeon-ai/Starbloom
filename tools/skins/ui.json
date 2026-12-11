@@ -1,0 +1,21 @@
+{
+ "made": "2026-12-11",
+ "model": "gpt_image_2_6",
+ "why": "the first backgrounds were asked \"dark and calm\" and came out ~5x darker than the mockups the owner liked; these use each theme's board mockup as image_references",
+ "reference": {
+  "arcanum": "mockups/arcanum-board-1.png",
+  "tengriheim": "mockups/tengri-board-1.png",
+  "hyperbloom": "mockups/hyper-board-1.png"
+ },
+ "outputs": {
+  "bg": "skins/<theme>/bg.webp 1920x1080 q78 (16:9, 2k)",
+  "panel": "skins/<theme>/panel.webp 900x600 q85 (3:2), CSS border-image slice 60",
+  "logo": "skins/<theme>/logo.webp alpha-cropped, max 1200x400 (3:2, transparent)"
+ },
+ "prompts": {
+  "bg": "Paint ONLY the background scenery of the reference game screen, with every game element removed (no cards, panels, buttons, coins, tokens, text). Same style and brightness as the reference. Scene per theme: arcanum = red velvet curtains, gold alchemical sigil top right, altar table bottom right with candles, books, armillary sphere, incense, eye-in-triangle cloth; tengriheim = starry steppe night, green/violet aurora, birch with autumn leaves on the left, knotwork rocks, cow skull, yurt, red rune banners, campfire, two riders; hyperbloom = rainbow liquid waves round the edges, fractal spiral vortex top centre, golden temple corridor with lotus flowers bottom right. Middle/left calmer so cards stay readable; edges full of detail. 16:9.",
+  "panel": "A single empty game UI panel seen straight on, filling the image edge to edge, symmetrical, nothing inside (no text/icons). arcanum = dark burgundy leather, thin antique gold filigree border, gold corner flourishes; tengriheim = midnight-blue frost interior, carved bronze/dark wood knotwork border with a crest centred on the top edge; hyperbloom = black-indigo with faint glowing flower-of-life lines, thin rainbow neon border, sacred-geometry corner ornaments.",
+  "logo": "Game title logo, the single word <TITLE> spelled exactly, transparent background, no other text. arcanum = engraved antique gold Roman-occult serif capitals with gold sigil flourishes; tengriheim = carved ivory-and-gold Norse-Turkic capitals with bronze knotwork emblems; hyperbloom = fat bubbly 1960s psychedelic lettering, melting drips, rainbow gradient magenta to cyan, thick dark outline."
+ },
+ "raw": "skins-raw/ui/ (not in git); the old dark backgrounds are skins-raw/<theme>/bg.png"
+}

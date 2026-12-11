@@ -116,7 +116,7 @@ const Cast = (() => {
   }
   function idle(msg = 'Getting the garden ready…') {
     resetView(); app.mode = null; app.host = null; app.tvMusic = 0;
-    $('#app').innerHTML = `<div class="screen title tvwait"><div class="logo-wrap"><h1 class="logo">${Theme.t.title}</h1><p class="tagline">${Theme.t.tagline}</p></div><p class="hint">${esc(msg)}</p></div>`;
+    $('#app').innerHTML = `<div class="screen title tvwait"><div class="logo-wrap"><h1 class="logo">${Theme.logo()}</h1><p class="tagline">${Theme.t.tagline}</p></div><p class="hint">${esc(msg)}</p></div>`;
     Gfx.apply(); Music.sync();
   }
   function bootTV() {
