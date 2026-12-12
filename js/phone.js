@@ -206,9 +206,9 @@ const Phone = (() => {
       <div class="top">${s.players.map((q, i) => pill(s, q, i, seat)).join('')}${roundTag(s)}
         <button class="ib" data-act="menu" aria-label="Menu">☰</button></div>
       <div class="pick"><div class="col labels"><span>Take</span></div>${bank(s, p, my)}</div>
-      <div class="sps n${s.spirits.length}">${s.spirits.map(id => spirit(SPIRITS[id], b, { attrs: `data-anim="spirit-${id}" data-act="spiritInfo" data-id="${id}"` })).join('')}</div>
-      <div class="rows">${board(s, p, my)}</div>
       <div class="mine"><div class="col labels"><span class="${lim != null && held >= lim ? 'full' : ''}">Seeds${lim != null ? ` <b>${held}/${lim}</b>` : ''}</span><span>Worlds</span></div>${hold(p, seat, b)}</div>
+      <div class="rows">${board(s, p, my)}</div>
+      <div class="sps n${s.spirits.length}">${s.spirits.map(id => spirit(SPIRITS[id], b, { attrs: `data-anim="spirit-${id}" data-act="spiritInfo" data-id="${id}"` })).join('')}</div>
       <div class="rv"><span class="l">Saved</span>${[0, 1, 2].map(i => { const id = p.reserved[i]; return !id ? '<div class="rc e"></div>' : hide ? hidden(id) : saved(CARDS[id], my && Engine.canAfford(p, id), mine); }).join('')}</div>
       ${(b2 => `<div class="act ${b2 ? '' : 'none'} ${isMyTurn() ? 'mineturn' : ''}">${b2}</div>`)(bar(s))}
       <div id="fx"></div></div>`;
