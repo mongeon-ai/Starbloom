@@ -202,7 +202,8 @@ const Phone = (() => {
   function html(s) {
     const seat = owner(s), p = s.players[seat], b = Engine.bonuses(p), mine = viewerSeat() === seat, my = mine && isMyTurn() && s.phase === 'play';
     const lim = isFinite(Engine.seedLimit(s)) ? Engine.seedLimit(s) : null, held = Engine.tokenTotal(p), hide = !mine && s.players.filter(q => !q.bot).length > 1;
-    return `<div class="phone1" style="${style()}">
+    const pc = AVATARS[s.players[s.current].avatar % 4][1], dk = f => '#' + [1, 3, 5].map(i => Math.round(parseInt(pc.slice(i, i + 2), 16) * f + 14 * (1 - f)).toString(16).padStart(2, '0')).join('');
+    return `<div class="phone1" style="${style()};--pc:${dk(.55)};--pcg:${pc}66">
       <div class="top">${s.players.map((q, i) => pill(s, q, i, seat)).join('')}${roundTag(s)}
         <button class="ib" data-act="menu" aria-label="Menu">☰</button></div>
       <div class="pick">${bank(s, p, my)}</div>

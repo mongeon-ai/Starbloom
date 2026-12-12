@@ -799,3 +799,11 @@ html[data-theme=hyperbloom] .phone1 .act.mineturn .btn { color: #3a0a5a; }
 @keyframes holdPress { from { transform: scale(1); filter: brightness(1); } to { transform: scale(.9); filter: brightness(1.45) drop-shadow(0 0 10px #fff); } }
 .nope { animation: nope .35s ease-in-out !important; }
 @keyframes nope { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+
+/* ---------- the turn pill and the action bar take the current player's colour, darkened ---------- */
+.phone1 .pl.on, .phone1 .act.mineturn { background: var(--pc, var(--turn-bg)); color: #fff; }
+.phone1 .pl.on { box-shadow: 0 0 calc(10px*var(--k)) var(--pcg, var(--turn-glow)); }
+@keyframes turnGlow { 50% { box-shadow: 0 0 calc(18px*var(--k)) var(--pcg, var(--turn-glow)), 0 0 0 1.5px var(--pcg, var(--turn-glow)); } }
+.phone1 .act.mineturn .btn { background: #fff; color: #10121f; }
+.phone1 .act.mineturn .btn.go { background: rgba(0,0,0,.45); color: #fff; }
+.phone1 .act.mineturn .why, .phone1 .act.mineturn .say { color: #fff; }
