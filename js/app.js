@@ -562,13 +562,13 @@ function announceTurn(s, hadPrev) {
   const key = s.current + ':' + s.round;
   if (key === app.turnKey) return; app.turnKey = key;
   const p = s.players[s.current];
-  const delay = hadPrev ? Math.max(950, (app.spotUntil || 0) - Date.now() + 100) : 600; // "Your turn!" waits for the move card
+  const delay = hadPrev ? Math.max(950, (app.spotUntil || 0) - Date.now() + 100) : 600; // the turn sound waits for the move card; phones get no banner (the coloured pill says whose turn it is)
   setTimeout(() => {
     if (app.state !== s && app.state?.current !== s.current) return;
     if (app.mode === 'phone') {
-      if (s.current === app.seat && !app.pending) { banner('Your turn!'); navigator.vibrate?.([70, 50, 70]); Sound.turn(); }
+      if (s.current === app.seat && !app.pending) { navigator.vibrate?.([70, 50, 70]); Sound.turn(); }
     } else if (!p.bot || app.mode === 'host') {
-      if (!Cast.on()) banner(`${esc(p.name)}`, p.bot ? 'bot is playing' : 'your turn'); Sound.turn();
+      if (!Cast.on() && app.layout === 'stage') banner(`${esc(p.name)}`, p.bot ? 'bot is playing' : 'your turn'); Sound.turn();
     }
   }, delay);
 }
