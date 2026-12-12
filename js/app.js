@@ -1068,7 +1068,7 @@ function partyResume() {
   partyStart({ code: p.code, limit: p.limit, goal: p.goal, state: p.state, seats: p.seats.map((x, i) => ({ ...x, connected: x.bot || i === 0 })) });
 }
 /* Someone opened a TV room on a phone: let that phone play too. The room and everyone in it stay. */
-const canHostPlay = () => { const h = app.host; return !!h && !h.party && !h.started && !app.tv && !Cast.on() && h.seats.length < 4 && Math.min(screen.width, screen.height) < 900; };
+const canHostPlay = () => { const h = app.host; return !!h && !h.party && !h.started && !app.tv && !Cast.on() && h.seats.length < 4 && Math.min(screen.width, screen.height) < 900 && navigator.maxTouchPoints > 0 && !Gfx.tv(); }; // a phone hosting, never a TV (TV browsers often report a small screen)
 const hostPlayHTML = () => canHostPlay() ? `<div class="hostplay"><input class="field" id="hname" maxlength="14" value="${esc(store.get('starbloom-name', ''))}" placeholder="Your name" aria-label="Your name" autocomplete="nickname"><button class="btn gold" data-act="hostPlay">Play on this device too</button></div>` : '';
 function hostPlay() {
   if (!canHostPlay()) return;
