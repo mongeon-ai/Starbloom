@@ -126,6 +126,9 @@ function scored(s, seat, id, p) { if (s.events) s.events.push({ r: s.round, s: s
 /* Most seeds a player may hold. null means no limit; games saved before this was an option use 10. */
 function seedLimit(s) { return s.maxSeeds === undefined ? MAX_TOKENS : s.maxSeeds === null ? Infinity : s.maxSeeds; }
 const LIMITS = [null, 10, 12, 15];
+/* Radiance that starts the final round. Games saved before this was an option use 15. */
+const GOALS = [15, 20, 30, 40];
+function goal(s) { return GOALS.includes(s.goal) ? s.goal : WIN_POINTS; }
 function newGame(players, seed, opts = {}) {
   seed = seed ?? ((Math.random() * 4294967296) >>> 0);
   const rng = mulberry32(seed); const n = players.length;
@@ -137,7 +140,7 @@ function newGame(players, seed, opts = {}) {
     board[t] = decks[t].splice(0, 4);
   }
   return {
-    seq: 0, seed, maxSeeds: LIMITS.includes(opts.maxSeeds) ? opts.maxSeeds : MAX_TOKENS, bank, decks, board,
+    seq: 0, seed, maxSeeds: LIMITS.includes(opts.maxSeeds) ? opts.maxSeeds : MAX_TOKENS, goal: GOALS.includes(opts.goal) ? opts.goal : WIN_POINTS, bank, decks, board,
     spirits: shuffle(Object.keys(SPIRITS), rng).slice(0, n + 1),
     players: players.map((p, i) => ({ name: p.name, bot: !!p.bot, avatar: i, tokens: zero(TOKENS), cards: [], reserved: [], spirits: [] })),
     current: 0, round: 1, phase: 'play', finalRound: false, winners: null,
@@ -240,7 +243,7 @@ function awardSpirit(s, p, id) {
 }
 function endTurn(s) {
   const p = s.players[s.current];
-  if (!s.finalRound && points(p) >= WIN_POINTS) { s.finalRound = true; s.last.triggeredFinal = true; log(s, `${p.name} reached ${WIN_POINTS}★ — final round!`); }
+  if (!s.finalRound && points(p) >= goal(s)) { s.finalRound = true; s.last.triggeredFinal = true; log(s, `${p.name} reached ${goal(s)}★ — final round!`); }
   s.phase = 'play';
   /* everyone had to pass in a row: nobody can ever move again, so the game ends here */
   s.passes = s.last.type === 'pass' ? (s.passes || 0) + 1 : 0;
@@ -292,7 +295,7 @@ function botAction(s) {
     const card = CARDS[c.id];
     let v = card.points * 3 + 1.2;
     for (const sid of s.spirits) { const r = SPIRITS[sid].req[card.color]; if (r && b[card.color] < r) v += 1.2; }
-    if (myPts + card.points >= WIN_POINTS) v += 50;
+    if (myPts + card.points >= goal(s)) v += 50;
     if (c.src === 'reserve') v += 0.8;
     let short = 0, spend = 0;
     for (const col of COLORS) { const need = Math.max(0, (card.cost[col] || 0) - b[col]); spend += need; short += Math.max(0, need - p.tokens[col]); }
@@ -337,5 +340,5 @@ function botAction(s) {
 
 const Engine = { COLORS, GOLD, TOKENS, CINFO, CARDS, SPIRITS, ROMAN, TIER_NAMES, WIN_POINTS, MAX_TOKENS, MAX_RESERVE,
   newGame, apply, botAction, bonuses, points, tokenTotal, payment, canAfford, validateTake, requiredDistinct, canReserve,
-  hasAnyMove, seedLimit, LIMITS, standings, mulberry32 };
+  hasAnyMove, seedLimit, LIMITS, goal, GOALS, standings, mulberry32 };
 if (typeof module !== 'undefined') module.exports = Engine;

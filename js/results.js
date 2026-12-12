@@ -76,11 +76,11 @@ const Results = (() => {
 
   function chart(s, rows) {
     const W = 640, H = 230, L = 34, R = 124, T = 14, B = 40, n = s.round;
-    const top = Math.max(Engine.WIN_POINTS + 1, ...rows.map(r => r[n]));
+    const G = Engine.goal(s), top = Math.max(G + 1, ...rows.map(r => r[n]));
     const x = r => L + (W - L - R) * r / n, y = v => T + (H - T - B) * (1 - v / top);
     let g = '';
-    for (const v of [0, 5, 10]) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="rc-grid"/><text x="${L - 7}" y="${y(v) + 5}" text-anchor="end">${v}</text>`;
-    g += `<line x1="${L}" x2="${W - R}" y1="${y(15)}" y2="${y(15)}" class="rc-goal"/><text x="${L - 7}" y="${y(15) + 5}" text-anchor="end">15</text>`;
+    for (const v of G > 20 ? [0, 10, 20, 30].filter(v => v < G) : [0, 5, 10]) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="rc-grid"/><text x="${L - 7}" y="${y(v) + 5}" text-anchor="end">${v}</text>`;
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(G)}" y2="${y(G)}" class="rc-goal"/><text x="${L - 7}" y="${y(G) + 5}" text-anchor="end">${G}</text>`;
     const step = Math.max(1, Math.ceil(n / 6));
     for (let r = 0; r <= n; r += step) g += `<text x="${x(r)}" y="${H - 14}" text-anchor="middle">${r}</text>`;
     g += `<text x="${W - R + 26}" y="${H - 14}">round</text>`;
@@ -110,7 +110,7 @@ const Results = (() => {
 
   function html(s, buttons) {
     const st = Engine.standings(s), bs = st.map(x => breakdown(s, x.i)), rows = race(s);
-    const max = Math.max(Engine.WIN_POINTS, ...bs.map(b => b.pts));
+    const max = Math.max(Engine.goal(s), ...bs.map(b => b.pts));
     const names = s.winners.map(i => esc(s.players[i].name));
     const rank = k => st.findIndex(x => x.pts === st[k].pts && x.cards === st[k].cards) + 1;
     const bars = bs.map((b, k) => `<div class="rs-row ${s.winners.includes(b.i) ? 'win' : ''}">
@@ -129,7 +129,7 @@ const Results = (() => {
         <p class="rs-why">${esc(reason(s, st))}</p></div>
       <div class="rs-top"><section class="rs-panel"><h3>Where the points came from</h3>${bars}
           <div class="rs-legend">${SRC.map(q => `<span><i style="background:${q.color}"></i>${q.name}</span>`).join('')}</div></section>
-        ${rows ? `<section class="rs-panel"><h3>The race to 15 ★</h3>${chart(s, rows)}</section>` : ''}</div>
+        ${rows ? `<section class="rs-panel"><h3>The race to ${Engine.goal(s)} ★</h3>${chart(s, rows)}</section>` : ''}</div>
       <div class="rs-hls">${highlights(s, bs, rows)}</div>
       <h3 class="rs-h3">Every scoring world and spirit</h3>
       <div class="rs-cols">${cols}</div>

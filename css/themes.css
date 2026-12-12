@@ -123,3 +123,19 @@ html[data-theme=hyperbloom]:not(.gfx-fast) :is(.phone1 .k, .phone1 .stk, .phone1
 html[data-theme=hyperbloom]:not(.gfx-fast) .phone1 .rw:nth-child(2) .k { animation-delay: -2.4s; }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme=hyperbloom] body::before, html[data-theme=hyperbloom] * { animation-duration: 0s !important; } }
+
+/* ---------- Hyperbloom: the pictures themselves breathe, drift and shimmer (colours stay readable) ---------- */
+@keyframes hbArt {
+  0%, 100% { transform: scale(1.08) rotate(0deg) translate(0, 0); filter: hue-rotate(0deg) saturate(1.15); }
+  25% { transform: scale(1.15, 1.09) rotate(1.6deg) translate(-2%, 1.2%); filter: hue-rotate(16deg) saturate(1.4) brightness(1.08); }
+  50% { transform: scale(1.1, 1.17) rotate(-.8deg) translate(1%, -1.8%); filter: hue-rotate(-10deg) saturate(1.25); }
+  75% { transform: scale(1.17, 1.1) rotate(-1.8deg) translate(1.8%, 1%); filter: hue-rotate(-18deg) saturate(1.45) brightness(1.1); } }
+@keyframes hbSheen { to { transform: rotate(360deg); } }
+html[data-theme=hyperbloom]:not(.gfx-fast) :is(.phone1 .k .art, .phone1 .sp > img.art, .card .art, .spirit .art) { animation: hbArt 7s ease-in-out infinite; transform-origin: 50% 45%; }
+html[data-theme=hyperbloom]:not(.gfx-fast) :is(.phone1 .k:nth-child(2n) .art, .card:nth-child(2n) .art) { animation-duration: 8.3s; animation-delay: -2.2s; }
+html[data-theme=hyperbloom]:not(.gfx-fast) :is(.phone1 .k:nth-child(3n) .art, .card:nth-child(3n) .art) { animation-duration: 6.1s; animation-delay: -4.1s; animation-direction: reverse; }
+/* a slow rainbow swirl washes over each picture */
+html[data-theme=hyperbloom]:not(.gfx-fast) .phone1 .k:not(.void)::before { content: ''; position: absolute; inset: -40%; z-index: 1; pointer-events: none;
+  background: conic-gradient(rgba(255,61,110,.0), rgba(255,61,110,.28), rgba(255,210,58,0), rgba(25,200,255,.3), rgba(177,77,255,0), rgba(125,255,58,.24), rgba(255,61,110,0));
+  mix-blend-mode: soft-light; animation: hbSheen 9s linear infinite; }
+html[data-theme=hyperbloom]:not(.gfx-fast) .phone1 .k:nth-child(2n)::before { animation-duration: 12s; animation-direction: reverse; }

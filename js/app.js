@@ -335,7 +335,7 @@ function selectionHTML() {
 }
 function statusHTML() {
   const s = app.state, p = s.players[s.current];
-  let left = `<span class="roundchip">Round ${s.round}</span>${s.finalRound && s.phase !== 'over' ? '<span class="badge-final">Final round</span>' : ''}`;
+  let left = `<span class="roundchip">Round ${s.round}${Engine.goal(s) !== Engine.WIN_POINTS ? ` · ${Engine.goal(s)} ★ to win` : ''}</span>${s.finalRound && s.phase !== 'over' ? '<span class="badge-final">Final round</span>' : ''}`;
   if (s.phase === 'over') return left + `<span class="who">The gardens are complete</span><button class="btn gold" data-act="results">Results</button>`;
   if (app.mode === 'phone' && app.pending) return left + `<span class="hint">Sending…</span>`;
   if (isMyTurn()) {
@@ -362,7 +362,7 @@ function saveParty() {
   const h = app.host; if (!party() || !h.code) return;
   const old = store.get('starbloom-party', null), live = h.started && app.state;
   if (!live && old && old.state && old.state.phase !== 'over' && old.code !== h.code) return; // keep an unfinished game until a new one starts
-  store.set('starbloom-party', { code: h.code, seats: h.seats.filter((x, i) => live || x.bot || i === 0).map(x => ({ name: x.name, cid: x.cid, bot: x.bot })), limit: h.limit, state: live ? app.state : null });
+  store.set('starbloom-party', { code: h.code, seats: h.seats.filter((x, i) => live || x.bot || i === 0).map(x => ({ name: x.name, cid: x.cid, bot: x.bot })), limit: h.limit, goal: h.goal, state: live ? app.state : null });
 }
 function showTitle() {
   if (party() && store.get('starbloom-party', null)?.code === app.host.code) store.del('starbloom-party');
@@ -400,6 +400,11 @@ function savedLimit() { const v = store.get('starbloom-limit', null); return okL
 const limitName = v => v === null ? 'No limit' : String(v);
 const limitHTML = (cur, act) => `<div class="optrow"><span>Seed limit</span><div class="seg">${Engine.LIMITS.map(v => `<button class="${v === cur ? 'on' : ''}" ${v === cur ? 'aria-pressed="true"' : ''} data-act="${act}" data-v="${v === null ? '' : v}">${limitName(v)}</button>`).join('')}</div></div>`;
 const limitOf = el => el.dataset.v === '' ? null : +el.dataset.v;
+/* points to win: same idea, 15 by default */
+function savedGoal() { const v = store.get('starbloom-goal', null); return Engine.GOALS.includes(v) ? v : Engine.WIN_POINTS; }
+const goalHTML = (cur, act) => `<div class="optrow"><span>Points to win</span><div class="seg">${Engine.GOALS.map(v => `<button class="${v === cur ? 'on' : ''}" ${v === cur ? 'aria-pressed="true"' : ''} data-act="${act}" data-v="${v}">${v} ★</button>`).join('')}</div></div>`;
+function hostSetGoal(v) { const h = app.host; if (!h || h.started || !Engine.GOALS.includes(v)) return; h.goal = v; store.set('starbloom-goal', v); hostRefresh(); }
+const curGoal = () => app.state ? Engine.goal(app.state) : app.host && app.host.goal ? app.host.goal : app.client && app.client.goal ? app.client.goal : savedGoal();
 function hostSetLimit(v) { const h = app.host; if (!h || h.started || !okLimit(v)) return; h.limit = v; store.set('starbloom-limit', v); hostRefresh(); }
 function showLocalSetup() {
   Cast.stop();
@@ -408,7 +413,7 @@ function showLocalSetup() {
     <div class="setup-list glass">${setup.players.map((p, i) => `<div class="setup-row ${p.kind === 'off' ? 'off' : ''}">
       ${avatarHTML(i, p.name)}<input class="field" data-i="${i}" maxlength="14" value="${esc(p.name)}" ${p.kind === 'off' ? 'disabled' : ''} aria-label="Player ${i + 1} name">
       <div class="seg">${['human', 'bot', 'off'].map(k => `<button class="${p.kind === k ? 'on' : ''}" data-act="kind" data-i="${i}" data-k="${k}">${{ human: 'Player', bot: 'Bot', off: '—' }[k]}</button>`).join('')}</div>
-    </div>`).join('')}${limitHTML(savedLimit(), 'limitLocal')}</div>
+    </div>`).join('')}${limitHTML(savedLimit(), 'limitLocal')}${goalHTML(savedGoal(), 'goalLocal')}</div>
     <button class="btn gold xl" data-act="startLocal">Begin</button></div>`;
 }
 function startLocal() {
@@ -416,7 +421,7 @@ function startLocal() {
   if (ps.length < 2) { toast('You need at least 2 players', 'err'); Sound.error(); return; }
   store.set('starbloom-setup', setup.players);
   app.mode = 'local'; resetView(); keepAwake();
-  setState(Engine.newGame(ps.map(p => ({ name: p.name.trim() || 'Gardener', bot: p.kind === 'bot' })), undefined, { maxSeeds: savedLimit() }));
+  setState(Engine.newGame(ps.map(p => ({ name: p.name.trim() || 'Gardener', bot: p.kind === 'bot' })), undefined, { maxSeeds: savedLimit(), goal: savedGoal() }));
 }
 function resumeLocal() {
   const s = store.get('starbloom-local', null); if (!s) return showTitle();
@@ -431,7 +436,7 @@ function rulesHTML() {
   return `<div class="modal rules"><button class="x" data-act="closeModal">✕</button>
     <h2>How to play</h2>
     <p class="lead">You are cosmic gardeners. Gather starseeds, grow worlds, and attract constellation spirits.
-    The first gardener to reach <b>15 ★ Radiance</b> triggers the final round — finish the round, and the most radiant garden wins (tie: fewest worlds).</p>
+    The first gardener to reach <b>${curGoal()} ★ Radiance</b> triggers the final round — finish the round, and the most radiant garden wins (tie: fewest worlds).</p>
     <div class="legend">${TOKENS.map(c => `<div data-c="${c}">${Art.gem(c)}<b>${CINFO[c].name}</b><small>${CINFO[c].desc}</small></div>`).join('')}</div>
     <div class="rules-grid">
       <div><h3>On your turn, do one thing</h3><ul>
@@ -441,7 +446,7 @@ function rulesHTML() {
         <li><b>Grow a world</b> — pay its seed cost, from the table or your reserve.</li></ul></div>
       <div><h3>Worlds</h3><p>Each world you grow gives a <b>permanent seed</b> of its kind: a discount on every future world. Many give ★ Radiance too.</p>
         <h3>Constellation spirits</h3><p>When your worlds match a spirit's requirements, it visits you at the end of your turn: <b>+3 ★</b>.</p>
-        <h3>Seed limit</h3><p>${lim === null ? "There is no limit on how many seeds you can hold." : `Hold at most ${lim} seeds at the end of your turn.`} You can change this before a game starts.</p></div>
+        <h3>Seed limit</h3><p>${lim === null ? "There is no limit on how many seeds you can hold." : `Hold at most ${lim} seeds at the end of your turn.`} You can change this, and the points to win, before a game starts.</p></div>
     </div></div>`;
 }
 
@@ -549,7 +554,7 @@ function soundFor(s) {
   else if (L.type === 'reserve') Sound.reserve();
   else if (L.type === 'discard') Sound.tick();
   if (L.spirit) setTimeout(() => Sound.spirit(), 550);
-  if (L.triggeredFinal) setTimeout(() => { Sound.final(); if (!app.spotted) banner('Final round!', `${esc(s.players[L.seat].name)} reached 15 ★`); }, 900);
+  if (L.triggeredFinal) setTimeout(() => { Sound.final(); if (!app.spotted) banner('Final round!', `${esc(s.players[L.seat].name)} reached ${Engine.goal(s)} ★`); }, 900);
 }
 function announceTurn(s, hadPrev) {
   if (s.phase === 'over') return;
@@ -853,7 +858,7 @@ function cleanupNet() {
 function hostStart() {
   if (!netOK()) return;
   cleanupNet(); resetView(); app.mode = 'host-lobby'; keepAwake();
-  app.host = { peer: null, code: null, seats: [], conns: new Map(), started: false, status: 'connecting', limit: savedLimit() };
+  app.host = { peer: null, code: null, seats: [], conns: new Map(), started: false, status: 'connecting', limit: savedLimit(), goal: savedGoal() };
   hostOpen(); renderHostLobby();
   if (isLocalHost()) findLanBase().then(b => { app.lanBase = b; if (app.mode === 'host-lobby') renderHostLobby(); });
 }
@@ -917,6 +922,7 @@ function hostOnMsg(conn, m) {
   } else if (m.t === 'start' && seat === captainSeat(h.seats)) hostBeginGame();
   else if (m.t === 'addbot' && seat === captainSeat(h.seats)) hostAddBot();
   else if (m.t === 'limit' && seat === captainSeat(h.seats)) hostSetLimit(m.v);
+  else if (m.t === 'goal' && seat === captainSeat(h.seats)) hostSetGoal(m.v);
   else if (m.t === 'rematch' && seat === captainSeat(h.seats) && app.state?.phase === 'over') hostBeginGame();
 }
 function hostOnClose(conn) {
@@ -936,7 +942,7 @@ function hostBroadcast() {
   for (const [cid, conn] of h.conns) {
     if (!conn.open) continue;
     const seat = h.seats.findIndex(x => x.cid === cid);
-    try { conn.send({ t: 'sync', code: h.code, started: h.started, limit: h.limit, seats, seat, theme: Theme.id, state: h.started ? app.state : null }); } catch { }
+    try { conn.send({ t: 'sync', code: h.code, started: h.started, limit: h.limit, goal: h.goal, seats, seat, theme: Theme.id, state: h.started ? app.state : null }); } catch { }
   }
 }
 function hostAddBot() {
@@ -955,7 +961,7 @@ function hostBeginGame() {
   const h = app.host; if (!h) return;
   if (h.seats.length < 2) { toast('Need at least 2 players', 'err'); Sound.error(); return; }
   h.started = true; app.mode = h.party ? 'phone' : 'host'; resetView(); if (h.party) app.seat = 0;
-  setState(Engine.newGame(h.seats.map(x => ({ name: x.name, bot: x.bot })), undefined, { maxSeeds: h.limit }));
+  setState(Engine.newGame(h.seats.map(x => ({ name: x.name, bot: x.bot })), undefined, { maxSeeds: h.limit, goal: h.goal }));
 }
 function hostToLobby() { const h = app.host; if (!h) return showTitle(); clearTimeout(app.botTimer); h.started = false; h.seats = h.seats.filter((x, i) => x.bot || x.connected || (h.party && i === 0)); app.mode = h.party ? 'phone-host' : 'host-lobby'; resetView(); saveParty(); hostRefresh(); }
 
@@ -990,7 +996,7 @@ function renderHostLobby() {
           if (!x) return `<div class="seat empty"><span class="avatar ghost">+</span><span>Waiting for a player…</span></div>`;
           return `<div class="seat">${avatarHTML(i, x.name)}<span class="nm">${esc(x.name)}</span>${x.bot ? '<span class="tag">bot</span>' : i === captainSeat(h.seats) ? '<span class="tag cap">captain</span>' : ''}${!x.bot && !x.connected ? '<span class="tag off">offline</span>' : ''}<button class="iconbtn sm" data-act="kick" data-i="${i}" title="Remove">✕</button></div>`;
         }).join('')}</div>
-        ${hostPlayHTML()}${limitHTML(h.limit, 'limitHost')}
+        ${hostPlayHTML()}${limitHTML(h.limit, 'limitHost')}${goalHTML(h.goal, 'goalHost')}
         <div class="row"><button class="btn" data-act="hostAddBot" ${h.seats.length >= 4 ? 'disabled' : ''}>+ Add bot</button>
           <button class="btn gold" data-act="hostStartGame" ${h.seats.length < 2 ? 'disabled' : ''}>Start game</button></div>
         <p class="hint">The first phone to join is the <b>captain</b> and can start the game from their phone.</p>
@@ -1014,11 +1020,11 @@ function partyGo() {
   if (!name) { toast('Enter your name', 'err'); return; }
   if (!netOK()) return;
   store.set('starbloom-name', name);
-  partyStart({ seats: [{ name, cid: getCid(), bot: false, connected: true }], limit: savedLimit() });
+  partyStart({ seats: [{ name, cid: getCid(), bot: false, connected: true }], limit: savedLimit(), goal: savedGoal() });
 }
 function partyStart(o) {
   Cast.stop(); cleanupNet(); clearJoinLink(); resetView(); app.mode = 'phone-host'; app.seat = 0; keepAwake();
-  app.host = { peer: null, code: o.code || null, seats: o.seats, conns: new Map(), started: false, status: 'connecting', limit: o.limit, party: true };
+  app.host = { peer: null, code: o.code || null, seats: o.seats, conns: new Map(), started: false, status: 'connecting', limit: o.limit, goal: o.goal || savedGoal(), party: true };
   if (o.state) {
     app.host.started = true; app.mode = 'phone'; hostOpen(); setState(o.state);
   } else { hostOpen(); renderPartyLobby(); }
@@ -1027,7 +1033,7 @@ function partyStart(o) {
 function partyResume() {
   const p = store.get('starbloom-party', null); if (!p) return showTitle();
   if (!netOK()) return;
-  partyStart({ code: p.code, limit: p.limit, state: p.state, seats: p.seats.map((x, i) => ({ ...x, connected: x.bot || i === 0 })) });
+  partyStart({ code: p.code, limit: p.limit, goal: p.goal, state: p.state, seats: p.seats.map((x, i) => ({ ...x, connected: x.bot || i === 0 })) });
 }
 /* Someone opened a TV room on a phone: let that phone play too. The room and everyone in it stay. */
 const canHostPlay = () => { const h = app.host; return !!h && !h.party && !h.started && !app.tv && !Cast.on() && h.seats.length < 4 && Math.min(screen.width, screen.height) < 900; };
@@ -1057,7 +1063,7 @@ function renderPartyLobby() {
       ${url && (navigator.share || navigator.clipboard) ? '<button class="btn" data-act="partyShare">Send the link</button>' : ''}</div>
     <div class="glass seats"><h2>Gardeners <small>${h.seats.length}/4</small></h2>
       <div class="seatlist">${h.seats.map((x, i) => `<div class="seat ${i === 0 ? 'me' : ''}">${avatarHTML(i, x.name)}<span class="nm">${esc(x.name)}</span>${x.bot ? '<span class="tag">bot</span>' : ''}${i === 0 ? '<span class="tag you">you</span>' : `<button class="iconbtn sm" data-act="kick" data-i="${i}" title="Remove">✕</button>`}</div>`).join('')}</div>
-      ${limitHTML(h.limit, 'limitHost')}
+      ${limitHTML(h.limit, 'limitHost')}${goalHTML(h.goal, 'goalHost')}
       <div class="row"><button class="btn" data-act="hostAddBot" ${h.seats.length >= 4 ? 'disabled' : ''}>+ Add bot</button><button class="btn gold" data-act="hostStartGame" ${h.seats.length < 2 ? 'disabled' : ''}>Start game</button></div>
       <p class="hint center">Keep this page open and your phone unlocked while you play. It runs the game.</p></div></div>`;
 }
@@ -1146,7 +1152,7 @@ function clientOnMsg(m) {
   const c = app.client;
   if (m.t === 'pong') { c.pong = Date.now(); return; }
   if (m.t === 'sync') {
-    c.seats = m.seats || []; c.limit = m.limit; c.started = m.started; app.seat = m.seat;
+    c.seats = m.seats || []; c.limit = m.limit; c.goal = m.goal; c.started = m.started; app.seat = m.seat;
     if (m.theme && Theme.follow(m.theme)) { Art.reset(); Music.retheme(); } // a joined phone shows the room's theme
     if (m.started && m.state) {
       if (app.mode !== 'phone') { app.mode = 'phone'; resetView(); }
@@ -1168,7 +1174,7 @@ function renderPhoneLobby() {
     <div class="glass seats">
       ${status ? `<p class="hint center"><span class="spinner sm"></span> ${status}</p>` : `<h2>You're in, ${esc(c.name)}!</h2>`}
       <div class="seatlist">${c.seats.map((x, i) => `<div class="seat ${i === app.seat ? 'me' : ''}">${avatarHTML(i, x.name)}<span class="nm">${esc(x.name)}</span>${x.bot ? '<span class="tag">bot</span>' : ''}${i === app.seat ? '<span class="tag you">you</span>' : ''}</div>`).join('')}</div>
-      ${c.status === 'connected' ? (captain ? `${c.limit === undefined ? '' : limitHTML(c.limit, 'limitPhone')}<div class="row"><button class="btn" data-act="phoneAddBot" ${c.seats.length >= 4 ? 'disabled' : ''}>+ Add bot</button><button class="btn gold" data-act="phoneStart" ${c.seats.length < 2 ? 'disabled' : ''}>Start game</button></div><p class="hint">You're the captain — start when everyone has joined.</p>` : `${c.limit === undefined ? '' : `<p class="hint center">Seed limit: ${limitName(c.limit).toLowerCase()}</p>`}<p class="hint center">Waiting for the captain to start…</p>`) : ''}
+      ${c.status === 'connected' ? (captain ? `${c.limit === undefined ? '' : limitHTML(c.limit, 'limitPhone')}${c.goal ? goalHTML(c.goal, 'goalPhone') : ''}<div class="row"><button class="btn" data-act="phoneAddBot" ${c.seats.length >= 4 ? 'disabled' : ''}>+ Add bot</button><button class="btn gold" data-act="phoneStart" ${c.seats.length < 2 ? 'disabled' : ''}>Start game</button></div><p class="hint">You're the captain — start when everyone has joined.</p>` : `${c.limit === undefined ? '' : `<p class="hint center">Seed limit: ${limitName(c.limit).toLowerCase()}${c.goal ? ` · ${c.goal} ★ to win` : ''}</p>`}<p class="hint center">Waiting for the captain to start…</p>`) : ''}
     </div></div>`;
 }
 
@@ -1186,6 +1192,9 @@ const ACT = {
   limitLocal(el) { store.set('starbloom-limit', limitOf(el)); showLocalSetup(); },
   limitHost(el) { hostSetLimit(limitOf(el)); },
   limitPhone(el) { clientSend({ t: 'limit', v: limitOf(el) }); },
+  goalLocal(el) { store.set('starbloom-goal', +el.dataset.v); showLocalSetup(); },
+  goalHost(el) { hostSetGoal(+el.dataset.v); },
+  goalPhone(el) { clientSend({ t: 'goal', v: +el.dataset.v }); },
   bank(el) { tokenClick(el.dataset.color); },
   unsel(el) { app.sel.splice(+el.dataset.i, 1); renderGame(); },
   take() { act({ type: 'take', colors: app.sel.slice() }); },
@@ -1213,7 +1222,7 @@ const ACT = {
   fullscreen: toggleFullscreen,
   gfx() { Gfx.cycle(); if (app.state) renderGame(); openMenu(); },
   quit() { if (app.mode === 'local' || confirm(app.mode === 'phone' && !party() ? 'Leave this game?' : 'End the game for everyone?')) showTitle(); },
-  again() { const s = app.state; if (!s) return; resetView(); setState(Engine.newGame(s.players.map(p => ({ name: p.name, bot: p.bot })), undefined, { maxSeeds: Engine.seedLimit(s) === Infinity ? null : Engine.seedLimit(s) })); },
+  again() { const s = app.state; if (!s) return; resetView(); setState(Engine.newGame(s.players.map(p => ({ name: p.name, bot: p.bot })), undefined, { maxSeeds: Engine.seedLimit(s) === Infinity ? null : Engine.seedLimit(s), goal: Engine.goal(s) })); },
   rematch: () => hostBeginGame(), toLobby: hostToLobby,
   hostAddBot, hostStartGame: () => hostBeginGame(), kick(el) { hostKick(+el.dataset.i); },
   joinGo, phoneStart() { clientSend({ t: 'start' }); }, phoneAddBot() { clientSend({ t: 'addbot' }); },

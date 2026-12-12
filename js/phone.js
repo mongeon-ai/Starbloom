@@ -174,7 +174,7 @@ const Phone = (() => {
   }
   function bar(s) {
     const p = s.players[s.current];
-    const round = `Round ${s.round}${s.finalRound && s.phase !== 'over' ? ' · <b>Final round</b>' : ''}`;
+    const round = `Round ${s.round}${Engine.goal(s) !== Engine.WIN_POINTS ? ` · ${Engine.goal(s)}★` : ''}${s.finalRound && s.phase !== 'over' ? ' · <b>Final round</b>' : ''}`;
     const say = (big, small) => `<div class="say"><b>${big}</b><small>${small}</small></div>`;
     if (s.phase === 'over') return say('The gardens are complete', round) + '<button class="btn" data-act="results">Results</button>';
     if (app.mode === 'phone' && app.pending) return say('Sending…', round);

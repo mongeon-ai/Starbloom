@@ -89,7 +89,7 @@ const Cast = (() => {
     const s = app.state, p = s.players[s.current], over = s.phase === 'over';
     return `<div class="screen casting"><div class="screen-tools">${fsBtnHTML()}${Music.btn()}<button class="iconbtn" data-act="menu" title="Menu">☰</button></div>
       <div class="glass castbox"><div class="castic">${ICON}</div><h2>Playing on the TV</h2>
-        <p>Room <b>${esc(app.host.code || '')}</b> · Round ${s.round} · ${over ? 'game over' : `${esc(p.name)}’s turn`}</p>
+        <p>Room <b>${esc(app.host.code || '')}</b> · Round ${s.round}${Engine.goal(s) !== Engine.WIN_POINTS ? ` · ${Engine.goal(s)} ★ to win` : ''} · ${over ? 'game over' : `${esc(p.name)}’s turn`}</p>
         <p class="hint">Leave this window open. It runs the game.</p>
         <div class="row">${over ? '<button class="btn gold" data-act="rematch">Rematch</button>' : ''}<button class="btn" data-act="cast">Stop casting</button></div></div></div>`;
   }
