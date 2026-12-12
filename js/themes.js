@@ -140,6 +140,7 @@ const THEMES = {
 
 /* ---------- runtime: switch the names, colours, fonts and pictures ---------- */
 const Theme = (() => {
+  const ver = f => { const v = (window.SKINV || {})[f]; return v ? `?v=${v}` : ""; };
   const base = {
     cinfo: JSON.parse(JSON.stringify(CINFO)), tiers: { ...TIER_NAMES },
     cards: Object.fromEntries(Object.values(CARDS).map(c => [c.id, c.name])),
@@ -195,9 +196,10 @@ const Theme = (() => {
     loadFonts: () => Object.values(THEMES).forEach(T => T.fonts && fonts.call(null, T, true)),
     get id() { return cur.id; }, get t() { return cur; },
     painted: () => !!cur.painted,
-    pic: key => `skins/${cur.id}/${key}.webp`,
+    /* the upload adds skins/v.js: a fingerprint per picture, so a repainted one is fetched again (the host caches pictures for days) */
+    pic: key => `skins/${cur.id}/${key}.webp${ver(`${cur.id}/${key}.webp`)}`,
     /* the painted title logo, or the name in the theme font */
-    logo: () => cur.painted ? `<img class="logo-img" src="skins/${cur.id}/logo.webp" alt="${cur.title}">` : cur.title,
-    music: () => cur.track ? `skins/${cur.id}/${cur.track}` : '',
+    logo: () => cur.painted ? `<img class="logo-img" src="skins/${cur.id}/logo.webp${ver(`${cur.id}/logo.webp`)}" alt="${cur.title}">` : cur.title,
+    music: () => cur.track ? `skins/${cur.id}/${cur.track}${ver(`${cur.id}/${cur.track}`)}` : '',
   };
 })();

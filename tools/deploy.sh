@@ -18,6 +18,10 @@ trap 'rm -rf "$TMP"' EXIT
 git archive HEAD | tar -x -C "$TMP"
 sed -i 's|<meta charset="utf-8">|&\n  <meta name="robots" content="noindex">|I' "$TMP/index.html"
 sed -i -E "s#(src|href)=\"((css|js)/[^\"?]+)\"#\1=\"\2?v=$REV\"#g" "$TMP/index.html"
+# pictures and music: a fingerprint per file (its git blob id), so only a changed one is fetched again
+git ls-files -s skins | awk '{ sub(/^skins\//, "", $4); printf "%s\"%s\":\"%s\"", (n++ ? "," : "window.SKINV={"), $4, substr($2, 1, 8) } END { print "};" }' > "$TMP/skins/v.js"
+sed -i "s|<script src=\"js/themes.js|<script src=\"skins/v.js?v=$REV\"></script>\n&|" "$TMP/index.html"
+grep -q 'skins/v.js' "$TMP/index.html" || { echo "picture versions not added"; exit 1; }
 grep -q 'noindex' "$TMP/index.html" || { echo "noindex not added"; exit 1; }
 grep -q "js/app.js?v=$REV" "$TMP/index.html" || { echo "version stamp not added"; exit 1; }
 
