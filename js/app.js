@@ -537,11 +537,10 @@ function setState(ns) {
   if (changed && app.modal && !['rules', 'menu', 'garden', 'spiritInfo', 'moves'].includes(app.modal.kind)) closeModal();
   renderGame();
   if (app.modal?.kind === 'garden') Phone.openGarden(app.modal.i); else if (app.modal?.kind === 'spiritInfo') Phone.openSpiritInfo(app.modal.id); else if (app.modal?.kind === 'moves') Phone.openMoves();
-  /* on a player's own phone, another player's move pops up as a card for a moment */
-  app.spotted = !!(prev && ns.last && changed && Phone.watch() && ns.last.seat !== app.seat && ns.phase !== 'over' && !Cast.on());
-  if (app.spotted) app.spotUntil = Phone.spot(ns, 600);
+  /* phones show no move pop-ups: the chips and cards flying say what happened (the TV keeps its move line) */
+  app.spotted = false;
   if (prev && ns.last && changed) { if (snap) animateLast(ns, snap); soundFor(ns); }
-  if (changed && ns.last && ns.log.length && ns.phase !== 'over' && !Cast.on() && !app.spotted) toast(esc(ns.log[ns.log.length - 1]));
+  if (changed && ns.last && ns.log.length && ns.phase !== 'over' && !Cast.on() && app.layout === 'stage') toast(esc(ns.log[ns.log.length - 1]));
   if (app.mode === 'local') { if (ns.phase === 'over') store.del('starbloom-local'); else store.set('starbloom-local', ns); }
   if (hosting()) { hostBroadcast(); saveParty(); }
   announceTurn(ns, !!prev);
