@@ -154,9 +154,11 @@ const Phone = (() => {
   }
   /* seeds are real chips in stacks: the top of each stack is where flights start and land */
   const chip = (c, i, cls = '', anim = '') => `<i class="ch ${cls}" style="--i:${i}" ${anim ? `data-anim="${anim}"` : ''}>${tokenHTML(c, null)}</i>`;
-  function stack(c, n, up, anim) {
+  /* chips still flying in (app.incoming) are drawn but hidden until they land */
+  function stack(c, n, up, anim, key) {
+    const inc = key ? Math.min(app.incoming[key] || 0, n) : 0;
     let h = '';
-    for (let i = 0; i < n + up; i++) h += chip(c, i, i >= n ? 'up' : '', i === n + up - 1 ? anim : '');
+    for (let i = 0; i < n + up; i++) h += chip(c, i, i >= n ? 'up' : i >= n - inc ? `inc" data-inc="${key}` : '', i === n + up - 1 ? anim : '');
     return `<div class="stk" style="--cd:${CINFO[c].dark}">${h || chip(c, 0, 'ghost', anim)}</div>`;
   }
   /* the pick area at the top: one stack per colour; chips I picked float up off their stack */
@@ -164,12 +166,12 @@ const Phone = (() => {
     return TOKENS.map(c => {
       const sel = app.sel.filter(x => x === c).length, res = c === GOLD && app.resMode && s.bank[c] > 0 ? 1 : 0, up = sel + res;
       return `<div class="col ${up ? 'sel' : ''} ${my && (c === GOLD ? Engine.canReserve(s, p) : s.bank[c] - sel > 0) ? 'can' : ''}" data-c="${c}" data-act="bank" data-color="${c}" aria-label="${CINFO[c].name}: ${s.bank[c]} left">
-        ${stack(c, s.bank[c] - up, up, `bank-${c}`)}</div>`;
+        ${stack(c, s.bank[c] - up, up, `bank-${c}`, `bank-${c}`)}</div>`;
     }).join('');
   }
   /* my holding area at the bottom: my chips, and the worlds I grew */
   function hold(p, seat, b) {
-    return TOKENS.map(c => `<div class="col" data-c="${c}">${stack(c, p.tokens[c], 0, `ptok-${seat}-${c}`)}
+    return TOKENS.map(c => `<div class="col" data-c="${c}">${stack(c, p.tokens[c], 0, `ptok-${seat}-${c}`, `ptok-${seat}-${c}`)}
       ${c === GOLD ? '<span class="n ghost"></span>' : `<span class="n w ${b[c] ? '' : 'no'}" data-anim="pbon-${seat}-${c}">${b[c]}</span>`}</div>`).join('');
   }
   function bar(s) {

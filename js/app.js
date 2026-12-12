@@ -18,7 +18,7 @@ const app = {
   mode: null,          // 'local' | 'host' | 'phone' | null
   layout: 'stage',     // 'stage' (TV/tablet) | 'compact' (phone)
   state: null, seat: null, sel: [], scale: 1,
-  prevBoard: null, turnKey: null, host: null, client: null,
+  prevBoard: null, turnKey: null, host: null, client: null, incoming: {},
   botTimer: null, modal: null, discard: null, pending: false, resMode: false, overShown: false,
 };
 
@@ -428,7 +428,7 @@ function resumeLocal() {
   Cast.stop();
   app.mode = 'local'; resetView(); keepAwake(); setState(s);
 }
-function resetView() { clearTimeout(app.spotT); clearTimeout(app.spotT2); app.spotUntil = 0; if (typeof Phone !== "undefined") Phone.hideSpot(true); app.state = null; app.lastSeat = null; app.prevBoard = null; app.sel = []; app.resMode = false; app.turnKey = null; app.overShown = false; app.pending = false; closeModal(); }
+function resetView() { landAll(); clearTimeout(app.spotT); clearTimeout(app.spotT2); app.spotUntil = 0; if (typeof Phone !== "undefined") Phone.hideSpot(true); app.state = null; app.lastSeat = null; app.prevBoard = null; app.sel = []; app.resMode = false; app.turnKey = null; app.overShown = false; app.pending = false; closeModal(); }
 
 function rulesHTML() {
   const cur = app.state ? Engine.seedLimit(app.state) : app.host ? app.host.limit : app.client && app.client.limit !== undefined ? app.client.limit : savedLimit();
@@ -533,6 +533,7 @@ function setState(ns) {
   app.state = ns;
   if (app.sel.length && (Engine.validateTake(ns, app.sel) && app.sel.some(c => ns.bank[c] < app.sel.filter(x => x === c).length) || !isMyTurn() || ns.phase !== 'play')) app.sel = [];
   if (app.resMode && (!isMyTurn() || ns.phase !== 'play' || changed)) app.resMode = false;
+  if (snap && prev && ns.last && changed) expectChips(ns, snap);
   if (changed && app.modal && !['rules', 'menu', 'garden', 'spiritInfo', 'moves'].includes(app.modal.kind)) closeModal();
   renderGame();
   if (app.modal?.kind === 'garden') Phone.openGarden(app.modal.i); else if (app.modal?.kind === 'spiritInfo') Phone.openSpiritInfo(app.modal.id); else if (app.modal?.kind === 'moves') Phone.openMoves();
@@ -600,6 +601,22 @@ function act(a) {
   catch (e) { if (e.game) { toast(esc(e.message), 'err'); Sound.error(); } else throw e; }
 }
 
+/* phones: chips that will fly into a stack stay hidden there until each one lands */
+function expectChips(s, snap) {
+  if (app.layout === 'stage') return;
+  const L = s.last, inc = app.incoming, add = (k, n) => { if (n > 0) inc[k] = (inc[k] || 0) + n; };
+  if (L.type === 'take') L.colors.forEach(c => add(`ptok-${L.seat}-${c}`, 1));
+  if (L.type === 'reserve' && L.gold) add(`ptok-${L.seat}-${GOLD}`, 1);
+  if (L.type === 'buy') TOKENS.forEach(c => snap[`ptok-${L.seat}-${c}`] && add(`bank-${c}`, Math.min(L.pay?.[c] || 0, 3)));
+  if (L.type === 'discard') TOKENS.forEach(c => snap[`ptok-${L.seat}-${c}`] && add(`bank-${c}`, Math.min(L.tokens?.[c] || 0, 3)));
+  clearTimeout(app.incomingT); app.incomingT = setTimeout(landAll, 3200); // a flight that never started must not leave a chip hidden
+}
+function land(k) {
+  if (!app.incoming[k]) return;
+  if (--app.incoming[k] <= 0) delete app.incoming[k];
+  const el = $(`.ch.inc[data-inc="${k}"]`); if (el) el.classList.remove('inc');
+}
+function landAll() { clearTimeout(app.incomingT); app.incoming = {}; $$('.ch.inc').forEach(el => el.classList.remove('inc')); }
 function fly(html, fromSnap, toRect, delay = 0, o = {}) {
   const fx = $('#fx'); if (!fx || !fromSnap || !toRect) return;
   const box = fx.getBoundingClientRect(); const sc = app.layout === 'stage' ? app.scale : 1;
@@ -623,7 +640,7 @@ function fly(html, fromSnap, toRect, delay = 0, o = {}) {
       { transform: `translate(${cx}px,${cy}px) scale(2.7) rotate(-8deg)`, offset: .42 },
       { transform: `translate(${cx}px,${cy + 6}px) scale(2.6) rotate(4deg)`, offset: .62 },
       { transform: `translate(${dx0}px,${dy0}px) scale(${Math.max(.4, b.w / a.w)})`, offset: 1 },
-    ], { duration: 1450, delay, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'both' }).onfinish = () => { el.remove(); burst(b, o.color); };
+    ], { duration: 1450, delay, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'both' }).onfinish = () => { el.remove(); if (o.land) land(o.land); burst(b, o.color); };
     return;
   }
   if (o.lift === 'away') {
@@ -633,7 +650,7 @@ function fly(html, fromSnap, toRect, delay = 0, o = {}) {
       { transform: `translate(0,${-a.h * .7}px) scale(1.45) rotate(-10deg)`, offset: .3 },
       { transform: `translate(0,${-a.h * .8}px) scale(1.5) rotate(6deg)`, offset: .42 },
       { transform: `translate(${dx0}px,${dy0}px) scale(.45) rotate(0)`, opacity: .5, offset: 1 },
-    ], { duration: 1100, delay, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'both' }).onfinish = () => { el.remove(); burst(b, o.color); };
+    ], { duration: 1100, delay, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'both' }).onfinish = () => { el.remove(); if (o.land) land(o.land); burst(b, o.color); };
     return;
   }
   const anim = el.animate([
@@ -641,7 +658,7 @@ function fly(html, fromSnap, toRect, delay = 0, o = {}) {
     { transform: `translate(${dx * .45}px,${dy * .45 - (o.card ? 60 : 90)}px) scale(${o.card ? 1.08 : 1.3}) rotate(${o.card ? -5 : 25}deg)`, opacity: 1, offset: .45 },
     { transform: `translate(${dx}px,${dy}px) scale(${end}) rotate(0)`, opacity: .2 },
   ], { duration: o.card ? 900 : 720, delay, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both' });
-  anim.onfinish = () => { el.remove(); burst(b, o.color); };
+  anim.onfinish = () => { el.remove(); if (o.land) land(o.land); burst(b, o.color); };
 }
 function burst(b, color = '#ffe9a8') {
   const fx = $('#fx'); if (!fx) return;
@@ -666,25 +683,25 @@ function animateLast(s, snap) {
   switch (L.type) {
     case 'take': {
       const n = L.colors.length;
-      L.colors.forEach((c, i) => { const to = rect(`ptok-${seat}-${c}`); tokFly(c, snap[`bank-${c}`], to || panel, i * 140, { lift: lift(), spread: i - (n - 1) / 2 }); });
+      L.colors.forEach((c, i) => { const to = rect(`ptok-${seat}-${c}`); tokFly(c, snap[`bank-${c}`], to || panel, i * 140, { lift: lift(), spread: i - (n - 1) / 2, land: `ptok-${seat}-${c}` }); });
       break;
     }
     case 'reserve': {
       const src = L.fromDeck ? snap[`deck-${L.tier}`] : snap[`card-${L.cardId}`];
       if (src) fly(src.html, src, rect(`card-${L.cardId}`) || panel, 0, { card: true, color: '#fff' });
-      if (L.gold) { const to = rect(`ptok-${seat}-${GOLD}`); tokFly(GOLD, snap[`bank-${GOLD}`], to || panel, 260, { lift: lift() }); }
+      if (L.gold) { const to = rect(`ptok-${seat}-${GOLD}`); tokFly(GOLD, snap[`bank-${GOLD}`], to || panel, 260, { lift: lift(), land: `ptok-${seat}-${GOLD}` }); }
       break;
     }
     case 'buy': {
       const card = CARDS[L.cardId]; const src = snap[`card-${L.cardId}`];
       if (src) fly(src.html, src, rect(`pbon-${seat}-${card.color}`) || panel, 0, { card: true, color: CINFO[card.color].hex });
       let k = 0;
-      TOKENS.forEach(c => { for (let n = 0; n < Math.min(L.pay?.[c] || 0, 3); n++) tokFly(c, snap[`ptok-${seat}-${c}`], rect(`bank-${c}`), 200 + (k++) * 90); });
+      TOKENS.forEach(c => { for (let n = 0; n < Math.min(L.pay?.[c] || 0, 3); n++) tokFly(c, snap[`ptok-${seat}-${c}`], rect(`bank-${c}`), 200 + (k++) * 90, { land: `bank-${c}` }); });
       break;
     }
     case 'discard': {
       let k = 0;
-      TOKENS.forEach(c => { for (let n = 0; n < Math.min(L.tokens?.[c] || 0, 3); n++) tokFly(c, snap[`ptok-${seat}-${c}`], rect(`bank-${c}`), (k++) * 90); });
+      TOKENS.forEach(c => { for (let n = 0; n < Math.min(L.tokens?.[c] || 0, 3); n++) tokFly(c, snap[`ptok-${seat}-${c}`], rect(`bank-${c}`), (k++) * 90, { land: `bank-${c}` }); });
       break;
     }
   }

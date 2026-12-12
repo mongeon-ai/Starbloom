@@ -755,3 +755,4 @@ html.resmode .phone1 .pick .col[data-c=gold] .ch:last-child { animation: resPuls
 .phone1 .k .c1 { padding: calc(2px*var(--k)) calc(1.5px*var(--k)) calc(2.5px*var(--k)); border-radius: 99px; background: rgba(5,7,18,.74); }
 .phone1 .k .c1 b { text-shadow: 0 1px 2px #000; }
 .phone1 .k .q4 .c1 { padding-left: 0; padding-right: 0; margin: 0 calc(.4px*var(--k)); }
+.phone1 .ch.inc { visibility: hidden; }
