@@ -1245,7 +1245,28 @@ const ACT = {
   joinGo, phoneStart() { clientSend({ t: 'start' }); }, phoneAddBot() { clientSend({ t: 'addbot' }); },
   phoneRematch() { clientSend({ t: 'rematch' }); closeModal(); },
 };
+/* hold a world for half a second to grow it straight away (a short tap still opens its card) */
+const HOLD_MS = 480;
+let hold = null;
+function holdEnd() { if (!hold) return; clearTimeout(hold.t); hold.el.classList.remove('holding'); hold = null; }
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('[data-act="card"],[data-act="rcard"]'); holdEnd();
+  const s = app.state; if (!el || !s || app.resMode || !isMyTurn() || s.phase !== 'play' || (e.button && e.button !== 0)) return;
+  const vs = viewerSeat(); const me = vs != null ? s.players[vs] : null; if (!me) return;
+  const board = el.dataset.act === 'card', id = board ? s.board[+el.dataset.tier]?.[+el.dataset.slot] : el.dataset.id; if (!id) return;
+  hold = { el, x: e.clientX, y: e.clientY, t: setTimeout(() => {
+    const h = hold; holdEnd(); app.skipClick = Date.now();
+    if (!Engine.canAfford(me, id)) { Sound.error(); el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope'); return; }
+    if (navigator.vibrate) navigator.vibrate(18);
+    act(board ? { type: 'buy', from: 'board', tier: +h.el.dataset.tier, slot: +h.el.dataset.slot } : { type: 'buy', from: 'reserve', id });
+  }, HOLD_MS) };
+  el.classList.add('holding');
+});
+document.addEventListener('pointermove', e => { if (hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 12) holdEnd(); });
+['pointerup', 'pointercancel', 'scroll'].forEach(t => document.addEventListener(t, holdEnd, true));
+document.addEventListener('contextmenu', e => { if (e.target.closest('[data-act="card"],[data-act="rcard"]')) e.preventDefault(); });
 document.addEventListener('click', e => {
+  if (app.skipClick && Date.now() - app.skipClick < 700) { app.skipClick = 0; return; } // the click that ends a long hold
   Sound.unlock(); Music.sync();
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const f = ACT[el.dataset.act]; if (f) { f(el, e); }

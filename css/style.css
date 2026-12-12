@@ -792,3 +792,10 @@ html[data-theme=hyperbloom] .phone1 .act.mineturn .btn { color: #3a0a5a; }
 .phone1 .mine .n.w.no::before { border-radius: 0; inset: 0; }
 .phone1 .mine .lim { align-self: center; font: 800 calc(11px*var(--k) + 2px)/1 Inter; color: #c9cfee; }
 .phone1 .mine .lim.full { color: #ffb3a1; }
+
+/* ---------- hold a world to grow it ---------- */
+[data-act="card"], [data-act="rcard"] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.holding { animation: holdPress .48s ease-in forwards !important; z-index: 5; }
+@keyframes holdPress { from { transform: scale(1); filter: brightness(1); } to { transform: scale(.9); filter: brightness(1.45) drop-shadow(0 0 10px #fff); } }
+.nope { animation: nope .35s ease-in-out !important; }
+@keyframes nope { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
