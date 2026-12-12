@@ -189,7 +189,7 @@ const Phone = (() => {
     const on = s.current === i && s.phase !== 'over', me = on && isMyTurn() && !q.bot;
     const doing = !on ? '' : app.mode === 'phone' && app.pending && me ? 'sending…' : s.phase === 'discard' ? 'returning seeds' : s.phase === 'spirit' ? 'choosing a spirit' : me ? '' : q.bot ? 'thinking…' : 'choosing…';
     const name = me && (app.mode === 'phone' || s.players.filter(x => !x.bot).length < 2) ? 'Your turn' : esc(q.name) + (me ? '’s turn' : '');
-    return `<button class="pl ${on ? 'on' : ''} ${me ? 'me' : ''} ${i === seat ? 'self' : ''} ${offline(i) ? 'off' : ''}" data-anim="player-${i}" data-act="garden" data-i="${i}" aria-label="${esc(q.name)}: ${Engine.points(q)} points. See garden">${avatarHTML(q.avatar, q.name)}${on ? `<span class="who"><i>${name}</i>${doing ? `<small>${doing}</small>` : ''}</span>` : ''}<b>${Engine.points(q)}</b></button>`;
+    return `<button class="pl ${on ? 'on' : ''} ${me ? 'me' : ''} ${i === seat ? 'self' : ''} ${offline(i) ? 'off' : ''}" data-anim="player-${i}" data-act="garden" data-i="${i}" aria-label="${esc(q.name)}: ${Engine.points(q)} points. See garden">${avatarHTML(q.avatar, q.name)}${on && !(me && name === 'Your turn' && !doing) ? `<span class="who"><i>${name}</i>${doing ? `<small>${doing}</small>` : ''}</span>` : ''}<b>${Engine.points(q)}</b></button>`;
   }
   function roundTag(s) {
     if (s.phase === 'over') return '<span class="rd"><b>Game over</b></span>';
