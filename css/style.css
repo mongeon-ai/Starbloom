@@ -809,3 +809,12 @@ html[data-theme=hyperbloom] .phone1 .act.mineturn .btn { color: #3a0a5a; }
 .phone1 .act.mineturn .why, .phone1 .act.mineturn .say { color: #fff; }
 .phone1 .mine .n.w.pop { animation: plusPop .45s cubic-bezier(.2,.9,.3,1.4); }
 @keyframes plusPop { 40% { transform: scale(1.35); filter: brightness(1.6); } }
+
+/* ---------- phones: stacks seen from above at an angle: every chip is an ellipse, only the top one shows its face, the rest show their rims ---------- */
+.phone1 .stk { --sq: .56; height: calc(5.4em * var(--sq) + 6*var(--st, .5em)); }
+.phone1 .pick .stk { --st: .5em; } .phone1 .mine .stk { --st: .58em; }
+.phone1 .ch .token { transform: scaleY(var(--sq, .56)); transform-origin: 50% 100%;
+  box-shadow: 0 calc(var(--st, .5em) / var(--sq, .56)) 0 var(--cd), 0 calc(var(--st, .5em) / var(--sq, .56) + .12em) 0 rgba(0,0,0,.55), 0 1.2em .9em rgba(0,0,0,.45) !important; }
+.phone1 .ch .token::after { background: radial-gradient(ellipse at 50% 15%, rgba(255,255,255,.35), transparent 45%); }
+.phone1 .ch.ghost::after { transform: scaleY(var(--sq, .56)); transform-origin: 50% 100%; }
+.phone1 .ch.up .token { box-shadow: 0 calc(var(--st, .5em) / var(--sq, .56)) 0 var(--cd), 0 0 0 .18em #fff, 0 2.4em 1.6em rgba(0,0,0,.6) !important; }
