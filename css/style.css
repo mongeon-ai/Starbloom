@@ -775,7 +775,7 @@ html.resmode .phone1 .pick .col[data-c=gold] .ch:last-child { animation: resPuls
   background: rgba(16,20,44,.96); box-shadow: 0 8px 28px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); animation: actUp .22s cubic-bezier(.2,.9,.3,1.2); }
 .phone1 .act.mineturn { background: var(--turn-bg); color: var(--turn-ink); }
 @keyframes actUp { from { transform: translateY(30%); opacity: 0; } }
-html[data-theme=hyperbloom] { --turn-bg: linear-gradient(100deg, #b14dff, #ff3dc8 50%, #19c8ff); --turn-ink: #fff; --turn-glow: rgba(200, 80, 255, .6); }
+html[data-theme=hyperbloom] { --turn-bg: #9b4dff; --turn-ink: #fff; --turn-glow: rgba(155, 77, 255, .55); }
 html[data-theme=hyperbloom] .phone1 .rd.fin b { color: #ff7ae0; }
 html[data-theme=hyperbloom] .phone1 .act.mineturn .btn.go { background: #1a0630; color: #fff; }
 html[data-theme=hyperbloom] .phone1 .act.mineturn .btn { color: #3a0a5a; }
