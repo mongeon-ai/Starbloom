@@ -105,11 +105,6 @@ html[data-theme]:not([data-theme=starbloom]) .phone1 .sp .pt { text-shadow: 0 1p
 html[data-theme]:not([data-theme=starbloom]) .phone1 .mine, html[data-theme]:not([data-theme=starbloom]) .phone1 .rv, html[data-theme]:not([data-theme=starbloom]) .phone1 .pick { background: rgba(0, 0, 0, .72); border-radius: 12px; }
 
 /* ---------- Hyperbloom: everything breathes and melts (not on slow devices) ---------- */
-html[data-theme=hyperbloom]:not(.gfx-fast) body::before { content: ''; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
-  background: url(../skins/hyperbloom/bg.webp) center / cover; animation: hbMelt 26s ease-in-out infinite alternate; will-change: transform; }
-@keyframes hbMelt {
-  0% { transform: scale(1) rotate(0); } 25% { transform: scale(1.08, 1.02) rotate(2deg); }
-  50% { transform: scale(1.03, 1.1) rotate(-1.5deg); } 75% { transform: scale(1.1, 1.04) rotate(1deg); } 100% { transform: scale(1.05) rotate(-2.5deg); } }
 @keyframes hbWave {
   0%, 100% { translate: 0 0; rotate: 0deg; scale: 1 1; }
   25% { translate: 0 -2px; rotate: .9deg; scale: 1.018 .986; }
@@ -122,7 +117,7 @@ html[data-theme=hyperbloom]:not(.gfx-fast) :is(.phone1 .k, .phone1 .stk, .phone1
 html[data-theme=hyperbloom]:not(.gfx-fast) :is(.phone1 .k, .phone1 .stk, .phone1 .sp, .card, .pile, .panel, .menu .btn):nth-child(3n) { animation-duration: 4.6s; animation-delay: -3.1s; }
 html[data-theme=hyperbloom]:not(.gfx-fast) .phone1 .rw:nth-child(2) .k { animation-delay: -2.4s; }
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme=hyperbloom] body::before, html[data-theme=hyperbloom] * { animation-duration: 0s !important; } }
+  html[data-theme] body::before, html[data-theme=hyperbloom] * { animation-duration: 0s !important; } }
 
 /* ---------- Hyperbloom: the pictures themselves breathe, drift and shimmer (colours stay readable) ---------- */
 @keyframes hbArt {
@@ -144,3 +139,21 @@ html[data-theme=hyperbloom]:not(.gfx-fast) .phone1 .k:nth-child(2n)::before { an
 html[data-theme]:not([data-theme=starbloom]) .phone1 { isolation: isolate; }
 html[data-theme]:not([data-theme=starbloom]) .phone1::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgba(4, 3, 12, .55); }
 html[data-theme=hyperbloom] .phone1::before { background: rgba(6, 2, 14, .66); }
+
+/* ---------- in a game: a calm energy field instead of the painting (title and menus keep the painting) ---------- */
+html[data-theme]:not([data-theme=starbloom]) { --f1: rgba(120, 60, 200, .22); --f2: rgba(30, 140, 190, .16); --fbase: #06050d; }
+html[data-theme=arcanum] { --f1: rgba(170, 30, 32, .4); --f2: rgba(210, 160, 70, .2); --fbase: #080404; }
+html[data-theme=tengriheim] { --f1: rgba(30, 170, 170, .34); --f2: rgba(70, 120, 240, .28); --fbase: #040811; }
+html[data-theme=hyperbloom] { --f1: rgba(210, 40, 190, .36); --f2: rgba(20, 160, 230, .3); --fbase: #06020c; }
+html[data-theme]:not([data-theme=starbloom]):has(.phone1, #stage) { background: var(--fbase); }
+html[data-theme]:not([data-theme=starbloom]):has(.phone1, #stage) body { background: none; }
+html[data-theme]:not([data-theme=starbloom]):has(.phone1, #stage) body::before { content: ''; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at 50% 45%, rgba(255,255,255,.05) 0 1px, transparent 1.5px 44px),
+    radial-gradient(ellipse 55% 45% at 30% 32%, var(--f1), transparent 70%),
+    radial-gradient(ellipse 52% 42% at 72% 70%, var(--f2), transparent 70%),
+    var(--fbase);
+  animation: fieldBreathe 18s ease-in-out infinite alternate; will-change: transform; }
+@keyframes fieldBreathe { from { transform: scale(1) rotate(0deg); opacity: .85; } to { transform: scale(1.08) rotate(4deg); opacity: 1; } }
+html[data-theme]:not([data-theme=starbloom]):has(.phone1, #stage) .phone1::before { background: rgba(4, 3, 12, .15); }
+.gfx-fast[data-theme]:has(.phone1, #stage) body::before, .gfx-smooth[data-theme]:has(.phone1, #stage) body::before { animation: none; }
