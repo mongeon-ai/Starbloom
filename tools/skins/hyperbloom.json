@@ -552,7 +552,9 @@
    "key": "token-star",
    "aspect_ratio": "1:1",
    "background": "transparent",
-   "prompt": "Single round game token on a transparent background: a round rainbow sun token, radiant, every colour. Top-down view, soft lighting, centered, fills 92% of the frame, nothing else, no text."
+   "prompt": "Single round game token on a transparent background, matching the style of the reference tokens but darker and metallic: a black-chrome coin with an oil-slick rainbow-metal finish made of exactly these five colours: red-magenta, cyan, acid green, silvery white, ultraviolet purple, swirling together like molten metal. Centre: a five-petal metal flower, each petal one colour, on the dark chrome. Saturated, glossy, high contrast, top-down view, centered, fills the frame edge to edge, nothing else, no text.",
+   "references": "skins-raw/hyperbloom/ref-5tokens.png (the five other Hyperbloom tokens side by side, role image_references)",
+   "note": "2026-12-12 owner: a metallic colour combining the 5 seed colours. Option 6 of 8 (skins-raw/hyperbloom/star-options/); alpha-cropped to fill the square. The old rainbow sun is star-options/token-star-original.png."
   },
   {
    "key": "bg",

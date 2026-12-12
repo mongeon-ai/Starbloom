@@ -107,7 +107,7 @@ const THEMES = {
       aurora: { name: 'Vine',    hex: '#7dff3a', light: '#dcffc4', dark: '#1d5a04', desc: 'the vine of the soul' },
       lunar:  { name: 'Crystal', hex: '#f0f4ff', light: '#ffffff', dark: '#7d87b8', desc: 'clear light' },
       nebula: { name: 'Spiral',  hex: '#b14dff', light: '#ead0ff', dark: '#320a5c', desc: 'the turning tunnel' },
-      star:   { name: 'Rainbow', hex: '#ffd23a', light: '#fff3b8', dark: '#9a5a00', desc: 'every colour, wild' },
+      star:   { name: 'Rainbow', hex: '#d6c2ff', light: '#f3ecff', dark: '#33224f', desc: 'every colour in one metal, wild' },
     },
     tiers: { 1: 'Come-Up', 2: 'Peak', 3: 'Breakthrough' },
     spirits: ['The Jester', 'The Machine Elves', 'The Mantis', 'The Ophanim', 'The Seraph', 'The Blue Lady', 'The Cosmic Serpent', 'The Gatekeeper', 'The Tentacled Ones', 'Mother Aya'],
