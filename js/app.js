@@ -608,15 +608,31 @@ function expectChips(s, snap) {
   if (L.type === 'take') L.colors.forEach(c => add(`ptok-${L.seat}-${c}`, 1));
   if (L.type === 'reserve' && L.gold) add(`ptok-${L.seat}-${GOLD}`, 1);
   if (L.type === 'buy') TOKENS.forEach(c => snap[`ptok-${L.seat}-${c}`] && add(`bank-${c}`, Math.min(L.pay?.[c] || 0, 3)));
+  const bk = CARDS[L.cardId] && `pbon-${L.seat}-${CARDS[L.cardId].color}`; // the worlds count goes up when the card lands on it
+  if (L.type === 'buy' && bk && snap[bk] && snap[`card-${L.cardId}`]) add(bk, 1);
   if (L.type === 'discard') TOKENS.forEach(c => snap[`ptok-${L.seat}-${c}`] && add(`bank-${c}`, Math.min(L.tokens?.[c] || 0, 3)));
   clearTimeout(app.incomingT); app.incomingT = setTimeout(landAll, 3200); // a flight that never started must not leave a chip hidden
 }
 function land(k) {
   if (!app.incoming[k]) return;
   if (--app.incoming[k] <= 0) delete app.incoming[k];
+  if (k.startsWith('pbon-')) { showBon(k, true); return; }
   const el = $(`.ch.inc[data-inc="${k}"]`); if (el) el.classList.remove('inc');
 }
-function landAll() { clearTimeout(app.incomingT); app.incoming = {}; $$('.ch.inc').forEach(el => el.classList.remove('inc')); }
+/* a worlds count drawn lower while its card is still flying: show the real value (minus any still in the air) */
+function showBon(k, pop) {
+  const n = $(`[data-anim="${k}"]`); if (!n) return;
+  const v = +n.dataset.real - (app.incoming[k] || 0);
+  n.textContent = v; n.classList.toggle('no', v === 0);
+  if (pop) { n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); }
+}
+function landAll() {
+  clearTimeout(app.incomingT);
+  const ks = Object.keys(app.incoming).filter(k => k.startsWith('pbon-'));
+  app.incoming = {};
+  $$('.ch.inc').forEach(el => el.classList.remove('inc'));
+  ks.forEach(k => showBon(k, false));
+}
 function fly(html, fromSnap, toRect, delay = 0, o = {}) {
   const fx = $('#fx'); if (!fx || !fromSnap || !toRect) return;
   const box = fx.getBoundingClientRect(); const sc = app.layout === 'stage' ? app.scale : 1;
@@ -694,7 +710,7 @@ function animateLast(s, snap) {
     }
     case 'buy': {
       const card = CARDS[L.cardId]; const src = snap[`card-${L.cardId}`];
-      if (src) fly(src.html, src, rect(`pbon-${seat}-${card.color}`) || panel, 0, { card: true, color: CINFO[card.color].hex });
+      if (src) fly(src.html, src, rect(`pbon-${seat}-${card.color}`) || panel, 0, { card: true, color: CINFO[card.color].hex, land: `pbon-${seat}-${card.color}` });
       let k = 0;
       TOKENS.forEach(c => { for (let n = 0; n < Math.min(L.pay?.[c] || 0, 3); n++) tokFly(c, snap[`ptok-${seat}-${c}`], rect(`bank-${c}`), 200 + (k++) * 90, { land: `bank-${c}` }); });
       break;

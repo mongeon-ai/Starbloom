@@ -165,7 +165,7 @@ const Phone = (() => {
   /* my holding area at the bottom: my chips, and the worlds I grew */
   function hold(p, seat, b, lim) {
     return TOKENS.map(c => `<div class="col" data-c="${c}">${stack(c, p.tokens[c], 0, `ptok-${seat}-${c}`, `ptok-${seat}-${c}`)}
-      ${c === GOLD ? lim || '<span class="n ghost"></span>' : `<span class="n w ${b[c] ? '' : 'no'}" data-anim="pbon-${seat}-${c}">${b[c]}</span>`}</div>`).join('');
+      ${c === GOLD ? lim || '<span class="n ghost"></span>' : (v => `<span class="n w ${v ? '' : 'no'}" data-anim="pbon-${seat}-${c}" data-real="${b[c]}">${v}</span>`)(b[c] - Math.min(app.incoming[`pbon-${seat}-${c}`] || 0, b[c]))}</div>`).join('');
   }
   /* the bottom bar shows only when there is something to press; whose turn it is lives in the top bar */
   function bar(s) {

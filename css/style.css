@@ -807,3 +807,5 @@ html[data-theme=hyperbloom] .phone1 .act.mineturn .btn { color: #3a0a5a; }
 .phone1 .act.mineturn .btn { background: #fff; color: #10121f; }
 .phone1 .act.mineturn .btn.go { background: rgba(0,0,0,.45); color: #fff; }
 .phone1 .act.mineturn .why, .phone1 .act.mineturn .say { color: #fff; }
+.phone1 .mine .n.w.pop { animation: plusPop .45s cubic-bezier(.2,.9,.3,1.4); }
+@keyframes plusPop { 40% { transform: scale(1.35); filter: brightness(1.6); } }
