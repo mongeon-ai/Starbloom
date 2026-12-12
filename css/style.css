@@ -756,3 +756,29 @@ html.resmode .phone1 .pick .col[data-c=gold] .ch:last-child { animation: resPuls
 .phone1 .k .c1 b { text-shadow: 0 1px 2px #000; }
 .phone1 .k .q4 .c1 { padding-left: 0; padding-right: 0; margin: 0 calc(.4px*var(--k)); }
 .phone1 .ch.inc { visibility: hidden; }
+
+/* ---------- phones: whose turn lives in the top bar; the bottom bar floats up only when there is something to press ---------- */
+:root { --turn-bg: #f6d47a; --turn-ink: #1c1400; --turn-glow: rgba(246,212,122,.55); }
+.phone1 .top { gap: calc(4px*var(--k)); }
+.phone1 .pl { flex: none; margin-right: 0; min-width: 0; transition: background .3s; }
+.phone1 .pl.on { background: var(--turn-bg); color: var(--turn-ink); box-shadow: 0 0 calc(12px*var(--k)) var(--turn-glow); flex: 0 1 auto; }
+.phone1 .pl.on.me { animation: turnGlow 1.8s ease-in-out infinite; }
+@keyframes turnGlow { 50% { box-shadow: 0 0 calc(22px*var(--k)) var(--turn-glow), 0 0 0 2px var(--turn-glow); } }
+.phone1 .pl .who { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; margin-left: calc(5px*var(--k)); text-align: left; line-height: 1.05; }
+.phone1 .pl .who i { font: 800 calc(12px*var(--k) + 1px)/1.1 Inter; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(92px*var(--k)); }
+.phone1 .pl .who small { font: 600 calc(9px*var(--k) + 1px)/1.1 Inter; opacity: .8; white-space: nowrap; }
+.phone1 .rd { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; flex: none; padding: 0 calc(4px*var(--k)); color: #c9cfee; line-height: 1.1; }
+.phone1 .rd b { font: 800 calc(10px*var(--k) + 2px)/1.1 Inter; white-space: nowrap; } .phone1 .rd small { font: 600 calc(9px*var(--k) + 1px)/1.1 Inter; opacity: .8; }
+.phone1 .rd.fin b { color: var(--turn-bg); }
+.phone1 .ib { margin-left: 0; }
+.phone1 .act { position: absolute; left: 6px; right: 6px; bottom: calc(6px + env(safe-area-inset-bottom)); z-index: 40; height: auto; min-height: calc(26px*var(--k) + 20px); border-radius: 14px; padding: 6px 8px; border-top: 0;
+  background: rgba(16,20,44,.96); box-shadow: 0 8px 28px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); animation: actUp .22s cubic-bezier(.2,.9,.3,1.2); }
+.phone1 .act.mineturn { background: var(--turn-bg); color: var(--turn-ink); }
+@keyframes actUp { from { transform: translateY(30%); opacity: 0; } }
+html[data-theme=hyperbloom] { --turn-bg: linear-gradient(100deg, #b14dff, #ff3dc8 50%, #19c8ff); --turn-ink: #fff; --turn-glow: rgba(200, 80, 255, .6); }
+html[data-theme=hyperbloom] .phone1 .rd.fin b { color: #ff7ae0; }
+html[data-theme=hyperbloom] .phone1 .act.mineturn .btn.go { background: #1a0630; color: #fff; }
+html[data-theme=hyperbloom] .phone1 .act.mineturn .btn { color: #3a0a5a; }
+.phone1 .act.none { display: none; }
+.phone1 .pl.on { min-width: 0; overflow: hidden; } .phone1 .pl .who { flex: 0 1 auto; overflow: hidden; } .phone1 .pl .who i, .phone1 .pl .who small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; } .phone1 .pl > b, .phone1 .pl > .avatar { flex: none; } .phone1 .pl > b { margin-left: calc(6px*var(--k)); }
+.phone1 .pl .who i, .phone1 .pl .who small { text-transform: none; font-variant: normal; letter-spacing: 0; } .phone1 .top { padding: 0 4px; gap: calc(3px*var(--k)); } .phone1 .pl:not(.on) { padding-right: calc(7px*var(--k)); } .phone1 .pl:not(.on) > b { margin-left: calc(4px*var(--k)); } .phone1 .pl > b { margin-left: calc(5px*var(--k)); }

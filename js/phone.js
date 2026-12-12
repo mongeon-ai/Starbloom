@@ -67,13 +67,6 @@ const Phone = (() => {
     if (p) h += `<b class="rpts">+${p}★</b>`;
     return h;
   }
-  /* the bottom bar keeps the last move by someone else until the next one; tap it for the list */
-  function lastBtn(s) {
-    if (!watch()) return '';
-    const t = turns(s, 1)[0]; if (!t || t.seat === app.seat || !s.players[t.seat]) return '';
-    const p = s.players[t.seat];
-    return `<button class="recap" data-act="moves" data-anim="recap" aria-label="${esc(p.name)} ${VERB[t.type] || ''}. See recent moves">${avatarHTML(p.avatar, p.name, 'xs')}<span class="rcq"><small>${VERB[t.type] || ''}</small><span class="ri">${recap(t, 'bar')}</span></span></button>`;
-  }
   /* the pop-up card after someone else's move */
   function spotHTML(s, t) {
     const p = s.players[t.seat], d = CARDS[t.cardId], k = size().k;
@@ -174,28 +167,35 @@ const Phone = (() => {
     return TOKENS.map(c => `<div class="col" data-c="${c}">${stack(c, p.tokens[c], 0, `ptok-${seat}-${c}`, `ptok-${seat}-${c}`)}
       ${c === GOLD ? '<span class="n ghost"></span>' : `<span class="n w ${b[c] ? '' : 'no'}" data-anim="pbon-${seat}-${c}">${b[c]}</span>`}</div>`).join('');
   }
+  /* the bottom bar shows only when there is something to press; whose turn it is lives in the top bar */
   function bar(s) {
     const p = s.players[s.current];
-    const round = `Round ${s.round}${Engine.goal(s) !== Engine.WIN_POINTS ? ` · ${Engine.goal(s)}★` : ''}${s.finalRound && s.phase !== 'over' ? ' · <b>Final round</b>' : ''}`;
-    const say = (big, small) => `<div class="say"><b>${big}</b><small>${small}</small></div>`;
-    if (s.phase === 'over') return say('The gardens are complete', round) + '<button class="btn" data-act="results">Results</button>';
-    if (app.mode === 'phone' && app.pending) return say('Sending…', round);
-    if (!isMyTurn()) {
-      const doing = s.phase === 'discard' ? `is returning ${s.discardNeed} seed${s.discardNeed > 1 ? 's' : ''}…` : s.phase === 'spirit' ? 'is choosing a spirit…' : p.bot ? 'is thinking…' : 'is choosing…';
-      const rc = lastBtn(s);
-      return rc + say(esc(p.name), rc && s.finalRound ? `<b>Final round</b> · ${doing}` : `${doing} · ${round}`);
-    }
+    const say = (big, small) => `<div class="say"><b>${big}</b>${small ? `<small>${small}</small>` : ''}</div>`;
+    if (s.phase === 'over') return say('The gardens are complete') + '<button class="btn go" data-act="results">Results</button>';
+    if (!isMyTurn() || (app.mode === 'phone' && app.pending)) return '';
     if (app.resMode) return say('Reserve', 'Tap a world, or a deck for a hidden one') + '<button class="btn" data-act="clear">Cancel</button>';
     if (app.sel.length) {
       const err = Engine.validateTake(s, app.sel);
       return `<div class="chips">${app.sel.map((c, i) => `<button class="chip" data-act="unsel" data-i="${i}" aria-label="Remove ${CINFO[c].name}">${tokenHTML(c, null)}</button>`).join('')}</div>
         <small class="why">${err ? app.sel.length < 3 ? 'Pick 3 different or 2 alike' : esc(err) : ''}</small><button class="btn" data-act="clear">Clear</button><button class="btn go" data-act="take" ${err ? 'disabled' : ''}>Gather</button>`;
     }
-    const who = app.mode === 'phone' ? 'Your turn' : esc(p.name) + '’s turn';
-    if (s.phase === 'discard') return say('Too many seeds', round) + `<button class="btn go" data-act="openDiscard">Return ${s.discardNeed}</button>`;
-    if (s.phase === 'spirit') return say('Choose a spirit', round) + '<button class="btn go" data-act="openSpirit">Choose</button>';
-    const rc = lastBtn(s);
-    return rc + say(who, rc && s.finalRound ? '<b>Final round</b> · Tap seeds or a card' : `Tap seeds or a card · ${round}`) + (Engine.hasAnyMove(s, p) ? '' : '<button class="btn go" data-act="pass">Pass</button>');
+    if (s.phase === 'discard') return say('Too many seeds') + `<button class="btn go" data-act="openDiscard">Return ${s.discardNeed}</button>`;
+    if (s.phase === 'spirit') return say('Choose a spirit') + '<button class="btn go" data-act="openSpirit">Choose</button>';
+    if (!Engine.hasAnyMove(s, p)) return say('No move left') + '<button class="btn go" data-act="pass">Pass</button>';
+    return '';
+  }
+  /* top bar: the player whose turn it is lights up and says so */
+  function pill(s, q, i, seat) {
+    const on = s.current === i && s.phase !== 'over', me = on && isMyTurn() && !q.bot;
+    const doing = !on ? '' : app.mode === 'phone' && app.pending && me ? 'sending…' : s.phase === 'discard' ? 'returning seeds' : s.phase === 'spirit' ? 'choosing a spirit' : me ? '' : q.bot ? 'thinking…' : 'choosing…';
+    const name = me && (app.mode === 'phone' || s.players.filter(x => !x.bot).length < 2) ? 'Your turn' : esc(q.name) + (me ? '’s turn' : '');
+    return `<button class="pl ${on ? 'on' : ''} ${me ? 'me' : ''} ${i === seat ? 'self' : ''} ${offline(i) ? 'off' : ''}" data-anim="player-${i}" data-act="garden" data-i="${i}" aria-label="${esc(q.name)}: ${Engine.points(q)} points. See garden">${avatarHTML(q.avatar, q.name)}${on ? `<span class="who"><i>${name}</i>${doing ? `<small>${doing}</small>` : ''}</span>` : ''}<b>${Engine.points(q)}</b></button>`;
+  }
+  function roundTag(s) {
+    if (s.phase === 'over') return '<span class="rd"><b>Game over</b></span>';
+    const tight = s.players.length > 3, G = Engine.goal(s);
+    const g = G !== Engine.WIN_POINTS ? `<small>${G}★${tight ? '' : ' wins'}</small>` : '';
+    return s.finalRound ? `<span class="rd fin"><b>${tight ? 'Final' : 'Final round'}</b>${g}</span>` : `<span class="rd"><b>${tight ? 'R' : 'Round '}${s.round}</b>${g}</span>`;
   }
   const offline = i => (app.host && app.host.seats[i] && !app.host.seats[i].bot && !app.host.seats[i].connected) || (app.mode === 'phone' && app.client && app.client.seats[i] && !app.client.seats[i].on);
 
@@ -203,14 +203,14 @@ const Phone = (() => {
     const seat = owner(s), p = s.players[seat], b = Engine.bonuses(p), mine = viewerSeat() === seat, my = mine && isMyTurn() && s.phase === 'play';
     const lim = isFinite(Engine.seedLimit(s)) ? Engine.seedLimit(s) : null, held = Engine.tokenTotal(p), hide = !mine && s.players.filter(q => !q.bot).length > 1;
     return `<div class="phone1" style="${style()}">
-      <div class="top">${s.players.map((q, i) => `<button class="pl ${s.current === i && s.phase !== 'over' ? 'on' : ''} ${i === seat ? 'self' : ''} ${offline(i) ? 'off' : ''}" data-anim="player-${i}" data-act="garden" data-i="${i}" aria-label="${esc(q.name)}: ${Engine.points(q)} points. See garden">${avatarHTML(q.avatar, q.name)}<b>${Engine.points(q)}</b></button>`).join('')}
+      <div class="top">${s.players.map((q, i) => pill(s, q, i, seat)).join('')}${roundTag(s)}
         <button class="ib" data-act="menu" aria-label="Menu">☰</button></div>
       <div class="pick"><div class="col labels"><span>Take</span></div>${bank(s, p, my)}</div>
       <div class="sps n${s.spirits.length}">${s.spirits.map(id => spirit(SPIRITS[id], b, { attrs: `data-anim="spirit-${id}" data-act="spiritInfo" data-id="${id}"` })).join('')}</div>
       <div class="rows">${board(s, p, my)}</div>
       <div class="mine"><div class="col labels"><span class="${lim != null && held >= lim ? 'full' : ''}">Seeds${lim != null ? ` <b>${held}/${lim}</b>` : ''}</span><span>Worlds</span></div>${hold(p, seat, b)}</div>
       <div class="rv"><span class="l">Saved</span>${[0, 1, 2].map(i => { const id = p.reserved[i]; return !id ? '<div class="rc e"></div>' : hide ? hidden(id) : saved(CARDS[id], my && Engine.canAfford(p, id), mine); }).join('')}</div>
-      <div class="act ${isMyTurn() ? 'mineturn' : ''}">${bar(s)}</div>
+      ${(b2 => `<div class="act ${b2 ? '' : 'none'} ${isMyTurn() ? 'mineturn' : ''}">${b2}</div>`)(bar(s))}
       <div id="fx"></div></div>`;
   }
   /* ---------- pop-ups ---------- */
