@@ -68,7 +68,7 @@ const Art = (() => {
       <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1430"/><stop offset=".5" stop-color="#4a3a6a"/><stop offset="1" stop-color="#120e22"/></linearGradient>
       <radialGradient id="spbg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1d1b4a"/><stop offset=".6" stop-color="#0b0a22"/><stop offset="1" stop-color="#05040f"/></radialGradient>`;
     let syms = '';
-    for (const c of TOKENS) syms += `<symbol id="seed-${c}" viewBox="0 0 100 100">${Theme.painted() ? `<image href="${Theme.pic('token-' + c)}" x="-4" y="-4" width="108" height="108"/>` : seedShape(c)}</symbol>`;
+    for (const c of TOKENS) syms += `<symbol id="seed-${c}" viewBox="0 0 100 100">${Theme.painted() ? `<image href="${Theme.pic('token-' + c)}" x="0" y="0" width="100" height="100"/>` : seedShape(c)}</symbol>`;
     spriteInner = `<defs>${defs}</defs>${syms}`;
     const old = document.getElementById('sprite'); if (old) old.remove();
     const svg = `<svg id="sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>${defs}</defs>${syms}</svg>`;
