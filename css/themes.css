@@ -144,16 +144,15 @@ html[data-theme=hyperbloom] .phone1::before { background: rgba(6, 2, 14, .66); }
 html[data-theme]:not([data-theme=starbloom]) { --f1: rgba(120, 60, 200, .22); --f2: rgba(30, 140, 190, .16); --fbase: #06050d; }
 html[data-theme=arcanum] { --f1: rgba(170, 30, 32, .4); --f2: rgba(210, 160, 70, .2); --fbase: #080404; }
 html[data-theme=tengriheim] { --f1: rgba(30, 170, 170, .34); --f2: rgba(70, 120, 240, .28); --fbase: #040811; }
-html[data-theme=hyperbloom] { --f1: rgba(210, 40, 190, .36); --f2: rgba(20, 160, 230, .3); --fbase: #06020c; }
+html[data-theme=hyperbloom] { --f1: rgba(160, 40, 200, .26); --f2: rgba(20, 120, 200, .16); --fbase: #05020a; }
 html[data-theme]:not([data-theme=starbloom]):has(.phone1, #stage) { background: var(--fbase); }
 html[data-theme]:not([data-theme=starbloom]):has(.phone1, #stage) body { background: none; }
 html[data-theme]:not([data-theme=starbloom]):has(.phone1, #stage) body::before { content: ''; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
   background:
-    repeating-radial-gradient(circle at 50% 45%, rgba(255,255,255,.05) 0 1px, transparent 1.5px 44px),
     radial-gradient(ellipse 55% 45% at 30% 32%, var(--f1), transparent 70%),
     radial-gradient(ellipse 52% 42% at 72% 70%, var(--f2), transparent 70%),
     var(--fbase);
-  animation: fieldBreathe 18s ease-in-out infinite alternate; will-change: transform; }
-@keyframes fieldBreathe { from { transform: scale(1) rotate(0deg); opacity: .85; } to { transform: scale(1.08) rotate(4deg); opacity: 1; } }
+  animation: fieldBreathe 30s ease-in-out infinite alternate; will-change: transform; }
+@keyframes fieldBreathe { from { transform: scale(1) translate(0, 0); opacity: .8; } to { transform: scale(1.06) translate(2%, -1.5%); opacity: 1; } }
 html[data-theme]:not([data-theme=starbloom]):has(.phone1, #stage) .phone1::before { background: rgba(4, 3, 12, .15); }
 .gfx-fast[data-theme]:has(.phone1, #stage) body::before, .gfx-smooth[data-theme]:has(.phone1, #stage) body::before { animation: none; }
