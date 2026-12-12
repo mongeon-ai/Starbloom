@@ -724,17 +724,19 @@ html.resmode .card:not(.empty):not(.mini), html.resmode .deck:not(.empty), html.
 .phone1 .pick, .phone1 .mine { display: grid; grid-template-columns: calc(47px*var(--k)) repeat(6, 1fr); padding: 2px 4px; }
 .phone1 .pick { padding-top: calc(4px*var(--k)); }
 .phone1 .pick .col { display: flex; justify-content: center; align-items: flex-end; height: calc(76px*var(--k)); font-size: calc(40px*var(--k)/5.4); border-radius: 12px; cursor: pointer; }
-.phone1 .mine .col { display: grid; grid-template-rows: calc(46px*var(--k)) calc(23px*var(--k)); grid-row-gap: 2px; align-items: end; justify-items: center; font-size: calc(27px*var(--k)/5.4); }
+.phone1 .mine .col { display: grid; grid-template-rows: calc(60px*var(--k)) calc(23px*var(--k)); grid-row-gap: 2px; align-items: end; justify-items: center; font-size: calc(34px*var(--k)/5.4); }
 .phone1 .col.labels { font-size: calc(11px*var(--k) + 1px); align-items: center; }
 .phone1 .pick .col.labels { justify-content: flex-start; align-items: center; cursor: default; }
 .phone1 .mine .labels span:first-child { align-self: center; }
 .phone1 .col.sel { background: none; box-shadow: none; }
 .phone1 .stk { position: relative; width: 5.4em; height: calc(5.4em + 6*var(--st, .6em)); }
-.phone1 .mine .stk { --st: .55em; }
+.phone1 .mine .stk { --st: .72em; }
 .phone1 .ch { position: absolute; left: 0; bottom: calc(var(--i) * var(--st, .6em)); font-style: normal; }
 .phone1 .ch .token { box-shadow: 0 .34em 0 var(--cd), 0 .55em .5em rgba(0,0,0,.5) !important; }
 html[data-theme]:not([data-theme=starbloom]) .phone1 .ch .token { border-radius: 50%; }
-.phone1 .ch.ghost { opacity: .2; filter: grayscale(1); }
+.phone1 .ch.ghost .token { visibility: hidden; }
+.phone1 .ch.ghost::after { content: ''; position: absolute; inset: .35em; border-radius: 50%; border: .22em dashed rgba(255,255,255,.28); }
+.phone1 .pick .ch.ghost::after { border-color: rgba(255,255,255,.2); }
 .phone1 .ch.ghost .token { box-shadow: none !important; }
 /* a chip I picked lifts off its stack, nearer to me */
 .phone1 .ch.up { bottom: calc(var(--i) * var(--st, .6em) + 1.4em); transform: scale(1.14); animation: chipUp .35s cubic-bezier(.2,.9,.3,1.3) both; z-index: 2; }

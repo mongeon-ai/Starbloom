@@ -63,7 +63,7 @@ const Sound = {
 /* ======================================================================= */
 const Gfx = {
   pref: store.get('starbloom-gfx', 'auto'),
-  slow: store.get('starbloom-slow', false), // remembered result of the speed check
+  slow: store.get('starbloom-slow2', false), // remembered result of the speed check
   checked: false,
   oldPhone() {
     const m = /(?:iPhone )?OS (\d+)_/.exec(navigator.userAgent);
@@ -85,7 +85,7 @@ const Gfx = {
   },
   cycle() {
     this.pref = { auto: 'smooth', smooth: 'fast', fast: 'high', high: 'auto' }[this.pref] || 'auto'; store.set('starbloom-gfx', this.pref);
-    if (this.pref === 'auto') { this.slow = this.slowTV = false; this.checked = false; store.del('starbloom-slow'); store.del('starbloom-slow-tv'); }
+    if (this.pref === 'auto') { this.slow = this.slowTV = false; this.checked = false; store.del('starbloom-slow2'); store.del('starbloom-slow-tv'); }
     this.apply();
   },
   label() { return { auto: 'Auto' + (this.fast() ? ' (fast)' : this.smooth() ? ' (smooth)' : ''), smooth: 'Smooth (best for casting)', fast: 'Fast', high: 'High' }[this.pref]; },
@@ -105,7 +105,7 @@ const Gfx = {
         if (t - t0 > 4000 || moved) { this.checked = false; return; } // the page was hidden meanwhile: no verdict
         const big = app.layout === 'stage' && Math.min(screen.width, screen.height) >= 600;
         if (Cast.on() || this.pref !== 'auto') return;
-        if (n / ((t - t0) / 1000) < (big ? 25 : 42)) { if (big) { this.slowTV = true; store.set('starbloom-slow-tv', true); } else { this.slow = true; store.set('starbloom-slow', true); } this.apply(); if (app.state) renderGame(); }
+        if (n / ((t - t0) / 1000) < (big ? 25 : 28)) { if (big) { this.slowTV = true; store.set('starbloom-slow-tv', true); } else { this.slow = true; store.set('starbloom-slow2', true); } this.apply(); if (app.state) renderGame(); }
       };
       requestAnimationFrame(tick);
     }, 3500);
@@ -527,7 +527,7 @@ function snapshot() {
 }
 function setState(ns) {
   const prev = app.state;
-  const snap = prev && $('#fx') && !Gfx.fast() ? snapshot() : null;
+  const snap = prev && $('#fx') && !(Gfx.fast() && (Gfx.tv() || Cast.on() || app.layout === 'stage')) ? snapshot() : null;
   if (prev && prev.seed !== ns.seed) { resetView(); }
   const changed = !prev || !prev.last || !ns.last || prev.last.seq !== ns.last.seq;
   app.state = ns;
