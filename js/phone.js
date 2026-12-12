@@ -152,14 +152,25 @@ const Phone = (() => {
       return card(CARDS[id], { ok: my && Engine.canAfford(me, id), deal, delay: first ? 120 + (n++) * 50 : 520, attrs: `data-anim="card-${id}" data-act="card" data-tier="${t}" data-slot="${slot}"` });
     }).join('')}</div>`).join('');
   }
-  function bank(s, p, seat, b, my) {
+  /* seeds are real chips in stacks: the top of each stack is where flights start and land */
+  const chip = (c, i, cls = '', anim = '') => `<i class="ch ${cls}" style="--i:${i}" ${anim ? `data-anim="${anim}"` : ''}>${tokenHTML(c, null)}</i>`;
+  function stack(c, n, up, anim) {
+    let h = '';
+    for (let i = 0; i < n + up; i++) h += chip(c, i, i >= n ? 'up' : '', i === n + up - 1 ? anim : '');
+    return `<div class="stk" style="--cd:${CINFO[c].dark}">${h || chip(c, 0, 'ghost', anim)}</div>`;
+  }
+  /* the pick area at the top: one stack per colour; chips I picked float up off their stack */
+  function bank(s, p, my) {
     return TOKENS.map(c => {
-      const sel = app.sel.filter(x => x === c).length, res = c === GOLD && app.resMode, shown = s.bank[c] - sel - (res && s.bank[c] > 0 ? 1 : 0);
-      return `<div class="col ${sel || res ? 'sel' : ''} ${my && (c === GOLD ? Engine.canReserve(s, p) : shown > 0) ? 'can' : ''}" data-c="${c}" data-act="bank" data-color="${c}">
-        <div class="pile2" data-anim="bank-${c}">${tokenHTML(c, shown)}${sel ? `<span class="selbadge">+${sel}</span>` : res && s.bank[c] > 0 ? '<span class="selbadge">+1</span>' : ''}</div>
-        <span class="n ${p.tokens[c] ? '' : 'no'}" data-anim="ptok-${seat}-${c}">${p.tokens[c]}</span>
-        ${c === GOLD ? '<span class="n ghost"></span>' : `<span class="n w ${b[c] ? '' : 'no'}" data-anim="pbon-${seat}-${c}">${b[c]}</span>`}</div>`;
+      const sel = app.sel.filter(x => x === c).length, res = c === GOLD && app.resMode && s.bank[c] > 0 ? 1 : 0, up = sel + res;
+      return `<div class="col ${up ? 'sel' : ''} ${my && (c === GOLD ? Engine.canReserve(s, p) : s.bank[c] - sel > 0) ? 'can' : ''}" data-c="${c}" data-act="bank" data-color="${c}" aria-label="${CINFO[c].name}: ${s.bank[c]} left">
+        ${stack(c, s.bank[c] - up, up, `bank-${c}`)}</div>`;
     }).join('');
+  }
+  /* my holding area at the bottom: my chips, and the worlds I grew */
+  function hold(p, seat, b) {
+    return TOKENS.map(c => `<div class="col" data-c="${c}">${stack(c, p.tokens[c], 0, `ptok-${seat}-${c}`)}
+      ${c === GOLD ? '<span class="n ghost"></span>' : `<span class="n w ${b[c] ? '' : 'no'}" data-anim="pbon-${seat}-${c}">${b[c]}</span>`}</div>`).join('');
   }
   function bar(s) {
     const p = s.players[s.current];
@@ -192,9 +203,10 @@ const Phone = (() => {
     return `<div class="phone1" style="${style()}">
       <div class="top">${s.players.map((q, i) => `<button class="pl ${s.current === i && s.phase !== 'over' ? 'on' : ''} ${i === seat ? 'self' : ''} ${offline(i) ? 'off' : ''}" data-anim="player-${i}" data-act="garden" data-i="${i}" aria-label="${esc(q.name)}: ${Engine.points(q)} points. See garden">${avatarHTML(q.avatar, q.name)}<b>${Engine.points(q)}</b></button>`).join('')}
         <button class="ib" data-act="menu" aria-label="Menu">☰</button></div>
+      <div class="pick"><div class="col labels"><span>Take</span></div>${bank(s, p, my)}</div>
       <div class="sps n${s.spirits.length}">${s.spirits.map(id => spirit(SPIRITS[id], b, { attrs: `data-anim="spirit-${id}" data-act="spiritInfo" data-id="${id}"` })).join('')}</div>
       <div class="rows">${board(s, p, my)}</div>
-      <div class="mine"><div class="col labels"><span>Take</span><span class="${lim != null && held >= lim ? 'full' : ''}">Seeds${lim != null ? ` <b>${held}/${lim}</b>` : ''}</span><span>Worlds</span></div>${bank(s, p, seat, b, my)}</div>
+      <div class="mine"><div class="col labels"><span class="${lim != null && held >= lim ? 'full' : ''}">Seeds${lim != null ? ` <b>${held}/${lim}</b>` : ''}</span><span>Worlds</span></div>${hold(p, seat, b)}</div>
       <div class="rv"><span class="l">Saved</span>${[0, 1, 2].map(i => { const id = p.reserved[i]; return !id ? '<div class="rc e"></div>' : hide ? hidden(id) : saved(CARDS[id], my && Engine.canAfford(p, id), mine); }).join('')}</div>
       <div class="act ${isMyTurn() ? 'mineturn' : ''}">${bar(s)}</div>
       <div id="fx"></div></div>`;

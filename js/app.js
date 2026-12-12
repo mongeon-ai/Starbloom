@@ -608,6 +608,29 @@ function fly(html, fromSnap, toRect, delay = 0, o = {}) {
   fx.appendChild(el);
   const dx = b.x + b.w / 2 - (a.x + a.w / 2), dy = b.y + b.h / 2 - (a.y + a.h / 2);
   const end = Math.max(.18, Math.min(1, b.w / a.w, b.h / a.h));
+  const dx0 = b.x + b.w / 2 - (a.x + a.w / 2), dy0 = b.y + b.h / 2 - (a.y + a.h / 2);
+  if (o.lift === 'me') {
+    /* my chip: up off its stack, close to the camera in the middle of the screen, then down into my chips */
+    const cx = box.width / sc / 2 + (o.spread || 0) * a.w * 2.6 - (a.x + a.w / 2), cy = box.height / sc * .42 - (a.y + a.h / 2);
+    el.animate([
+      { transform: 'translate(0,0) scale(1)', offset: 0 },
+      { transform: `translate(0,${-a.h * .5}px) scale(1.25)`, offset: .12 },
+      { transform: `translate(${cx}px,${cy}px) scale(2.7) rotate(-8deg)`, offset: .42 },
+      { transform: `translate(${cx}px,${cy + 6}px) scale(2.6) rotate(4deg)`, offset: .62 },
+      { transform: `translate(${dx0}px,${dy0}px) scale(${Math.max(.4, b.w / a.w)})`, offset: 1 },
+    ], { duration: 1450, delay, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'both' }).onfinish = () => { el.remove(); burst(b, o.color); };
+    return;
+  }
+  if (o.lift === 'away') {
+    /* someone else's chip: lifts off the stack, then flies off to them */
+    el.animate([
+      { transform: 'translate(0,0) scale(1)', offset: 0 },
+      { transform: `translate(0,${-a.h * .7}px) scale(1.45) rotate(-10deg)`, offset: .3 },
+      { transform: `translate(0,${-a.h * .8}px) scale(1.5) rotate(6deg)`, offset: .42 },
+      { transform: `translate(${dx0}px,${dy0}px) scale(.45) rotate(0)`, opacity: .5, offset: 1 },
+    ], { duration: 1100, delay, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'both' }).onfinish = () => { el.remove(); burst(b, o.color); };
+    return;
+  }
   const anim = el.animate([
     { transform: 'translate(0,0) scale(1) rotate(0)', opacity: 1 },
     { transform: `translate(${dx * .45}px,${dy * .45 - (o.card ? 60 : 90)}px) scale(${o.card ? 1.08 : 1.3}) rotate(${o.card ? -5 : 25}deg)`, opacity: 1, offset: .45 },
@@ -631,15 +654,20 @@ function animateLast(s, snap) {
   const L = s.last, seat = L.seat;
   const rect = k => { const el = $(`[data-anim="${k}"]`); return el ? el.getBoundingClientRect() : null; };
   const panel = rect(`player-${seat}`);
-  const tokFly = (c, from, to, d) => { if (from) fly(tokenHTML(c, null), from, to, d, { color: CINFO[c].hex }); };
+  const tokFly = (c, from, to, d, o = {}) => { if (from) fly(tokenHTML(c, null), from, to, d, Object.assign({ color: CINFO[c].hex }, o)); };
+  /* phones: taken chips lift off the pick area; mine come close to the camera, others' fly to that player */
+  const mine = app.mode === 'phone' ? seat === app.seat : !s.players[seat].bot;
+  const lift = () => app.layout === 'stage' ? '' : mine ? 'me' : 'away';
   switch (L.type) {
-    case 'take':
-      L.colors.forEach((c, i) => tokFly(c, snap[`bank-${c}`], rect(`ptok-${seat}-${c}`) || panel, i * 120));
+    case 'take': {
+      const n = L.colors.length;
+      L.colors.forEach((c, i) => { const to = rect(`ptok-${seat}-${c}`); tokFly(c, snap[`bank-${c}`], to || panel, i * 140, { lift: lift(), spread: i - (n - 1) / 2 }); });
       break;
+    }
     case 'reserve': {
       const src = L.fromDeck ? snap[`deck-${L.tier}`] : snap[`card-${L.cardId}`];
       if (src) fly(src.html, src, rect(`card-${L.cardId}`) || panel, 0, { card: true, color: '#fff' });
-      if (L.gold) tokFly(GOLD, snap[`bank-${GOLD}`], rect(`ptok-${seat}-${GOLD}`) || panel, 260);
+      if (L.gold) { const to = rect(`ptok-${seat}-${GOLD}`); tokFly(GOLD, snap[`bank-${GOLD}`], to || panel, 260, { lift: lift() }); }
       break;
     }
     case 'buy': {
