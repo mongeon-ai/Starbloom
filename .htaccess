@@ -1,0 +1,6 @@
+# the page names every css/js file with ?v=<commit>; the page itself must never be cached, or a reload keeps the old game
+<FilesMatch "\.html$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
